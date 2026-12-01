@@ -1,2014 +1,1746 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎄 Réveillon du 24 Décembre à Ingré</title>
-  <style>
-    :root {
-      --bg: #f8f5f0;
-      --surface: #ffffff;
-      --surface-soft: #f1ebe2;
-      --ink: #241f1c;
-      --ink-muted: #5c524b;
-      --line: #e4dacd;
-      --crimson: #a82c22;
-      --crimson-dark: #7e1e16;
-      --crimson-tint: #fdf1ef;
-      --pine: #1e5949;
-      --pine-tint: #eaf5f1;
-      --amber: #b86f12;
-      --amber-tint: #fef5e6;
-      --rose: #ad2b22;
-      --rose-tint: #fdeceb;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-card: 0 4px 18px rgba(36, 31, 28, 0.06);
-      --shadow-float: 0 10px 28px rgba(36, 31, 28, 0.16);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.5;
-      padding-bottom: 112px;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
-    }
-
-    /* En-tête festif, compact & chaleureux */
-    .topbar {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(155deg, var(--crimson) 0%, var(--crimson-dark) 100%);
-      color: #fff;
-      padding: 20px 16px 30px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 8px 24px rgba(126, 30, 22, 0.24);
-    }
-
-    .topbar::before {
-      content: "✨ ❄️ ✨ ❄️ ✨";
-      position: absolute;
-      top: 7px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 0.85rem;
-      letter-spacing: 8px;
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
-    .topbar-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .topbar-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      margin-bottom: 8px;
-    }
-
-    .topbar h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
-    }
-
-    .topbar p {
-      font-size: 0.94rem;
-      opacity: 0.94;
-    }
-
-    /* Conteneur principal remonté sous l'en-tête */
-    .shell {
-      max-width: 720px;
-      margin: -12px auto 0;
-      padding: 0 12px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 15px;
-      margin-bottom: 13px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .card-note {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
-
-    /* Sélecteur de foyer */
-    .identity-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .identity-status {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--pine);
-      background: var(--pine-tint);
-      padding: 4px 10px;
-      border-radius: 999px;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .identity-status.empty {
-      color: var(--amber);
-      background: var(--amber-tint);
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    /* >= 16px sur mobile pour éviter le zoom automatique */
-    select,
-    input[type="text"],
-    input[type="number"],
-    input[type="url"],
-    textarea {
-      width: 100%;
-      min-height: 48px;
-      padding: 11px 12px;
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-md);
-      font-size: 16px;
-      font-family: inherit;
-      color: var(--ink);
-      background: var(--surface);
-      transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
-    }
-
-    textarea {
-      min-height: 84px;
-      resize: vertical;
-    }
-
-    select:focus,
-    input:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 3px rgba(168, 44, 34, 0.13);
-    }
-
-    /* Indicateurs clés (3 cartes festives) */
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 13px;
-    }
-
-    .kpi-card {
-      background: linear-gradient(180deg, #ffffff 0%, #fcf9f4 100%);
-      border: 1.5px solid var(--line);
-      border-radius: 16px;
-      padding: 11px 6px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-    }
-
-    .kpi-emoji {
-      font-size: 1.25rem;
-      line-height: 1.2;
-    }
-
-    .kpi-value {
-      font-size: 1.38rem;
-      font-weight: 800;
-      color: var(--crimson);
-      line-height: 1.2;
-      margin-top: 2px;
-    }
-
-    .kpi-value.is-ok {
-      color: var(--pine);
-    }
-
-    .kpi-value.is-warn {
-      color: var(--amber);
-    }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin-top: 2px;
-    }
-
-    .kpi-sub {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--pine);
-      margin-top: 2px;
-    }
-
-    /* Navigation par onglets */
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      background: var(--surface-soft);
-      border: 1.5px solid var(--line);
-      border-radius: 16px;
-      padding: 5px;
-      margin-bottom: 13px;
-    }
-
-    .nav-tab {
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      font-size: 0.85rem;
-      font-weight: 800;
-      min-height: 50px;
-      padding: 8px 4px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      white-space: normal;
-      line-height: 1.2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      touch-action: manipulation;
-    }
-
-    .nav-tab.active {
-      background: var(--surface);
-      color: var(--crimson);
-      box-shadow: 0 3px 10px rgba(36, 31, 28, 0.11);
-      border: 1.5px solid #e7c8c3;
-    }
-
-    .nav-tab:active {
-      transform: scale(0.96);
-    }
-
-    /* Grilles & boutons dynamiques */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 11px;
-    }
-
-    @media (min-width: 520px) {
-      .grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 11px;
-    }
-
-    .btn {
-      border: none;
-      border-radius: var(--radius-md);
-      font-family: inherit;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 48px;
-      transition: transform 0.12s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      user-select: none;
-      touch-action: manipulation;
-    }
-
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    .btn.is-pop {
-      transform: scale(0.95);
-      box-shadow: 0 0 0 4px rgba(168, 44, 34, 0.24);
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(155deg, var(--crimson) 0%, var(--crimson-dark) 100%);
-      color: #fff;
-      padding: 12px 14px;
-      font-size: 0.96rem;
-      box-shadow: 0 4px 14px rgba(126, 30, 22, 0.24);
-    }
-
-    .btn-pine {
-      background: var(--pine);
-      color: #fff;
-      padding: 10px 13px;
-      font-size: 0.9rem;
-    }
-
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--ink);
-      border: 1.5px solid var(--line);
-      padding: 8px 12px;
-      font-size: 0.88rem;
-    }
-
-    /* Raccourcis festifs pour alimenter les contributions sans taper */
-    .quick-picks-label {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--pine);
-      margin-bottom: 8px;
-    }
-
-    .quick-picks-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 13px;
-    }
-
-    .quick-pick-btn {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--line);
-      color: var(--ink);
-      border-radius: 999px;
-      min-height: 44px;
-      padding: 7px 13px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .quick-pick-btn:active {
-      transform: scale(0.95);
-      background: var(--crimson-tint);
-      border-color: var(--crimson);
-      color: var(--crimson-dark);
-    }
-
-    /* Sélecteur de quantité + / - */
-    .qty-stepper {
-      display: grid;
-      grid-template-columns: 48px 1fr 48px;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .qty-step-btn {
-      min-height: 48px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 1.25rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.1s ease, background-color 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .qty-step-btn:active {
-      transform: scale(0.94);
-      background: var(--crimson-tint);
-    }
-
-    .qty-stepper input[type="number"] {
-      text-align: center;
-      font-weight: 800;
-      padding: 11px 6px;
-    }
-
-    /* Statuts de présence */
-    .choice-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .choice-btn {
-      min-height: 50px;
-      padding: 9px 6px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.86rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      transition: transform 0.12s ease, all 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .choice-btn:active {
-      transform: scale(0.95);
-    }
-
-    .choice-btn.selected-yes {
-      background: var(--pine-tint);
-      border-color: var(--pine);
-      color: var(--pine);
-    }
-
-    .choice-btn.selected-maybe {
-      background: var(--amber-tint);
-      border-color: var(--amber);
-      color: var(--amber);
-    }
-
-    .choice-btn.selected-no {
-      background: var(--rose-tint);
-      border-color: var(--rose);
-      color: var(--rose);
-    }
-
-    /* Bilan chaises */
-    .chairs-alert {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: var(--radius-md);
-      font-size: 0.88rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .chairs-alert.ok {
-      background: var(--pine-tint);
-      color: var(--pine);
-      border: 1px solid #bfe2d6;
-    }
-
-    .chairs-alert.warn {
-      background: var(--amber-tint);
-      color: var(--amber);
-      border: 1px solid #f2cf94;
-    }
-
-    .chair-chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .chair-chip {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* Filtres contributions */
-    .filter-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      color: var(--ink-muted);
-      border-radius: 999px;
-      min-height: 42px;
-      padding: 6px 13px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .chip:active {
-      transform: scale(0.95);
-    }
-
-    .chip.active {
-      background: var(--pine);
-      border-color: var(--pine);
-      color: #fff;
-    }
-
-    /* Menu dépliant (accordéon) pour la liste d'enfant */
-    .accordion-card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-lg);
-      margin-bottom: 13px;
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-    }
-
-    .accordion-trigger {
-      width: 100%;
-      min-height: 60px;
-      background: linear-gradient(180deg, #ffffff 0%, #fcf8f2 100%);
-      border: none;
-      padding: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background-color 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .accordion-trigger:active {
-      background: var(--surface-soft);
-    }
-
-    .accordion-trigger-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .accordion-sub {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .accordion-chevron {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--crimson-tint);
-      color: var(--crimson-dark);
-      border: 1.5px solid #ecc6c1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      font-weight: 800;
-      flex-shrink: 0;
-      transition: transform 0.2s ease, background-color 0.15s ease;
-    }
-
-    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
-      transform: rotate(180deg);
-      background: var(--crimson);
-      color: #fff;
-      border-color: var(--crimson);
-    }
-
-    .accordion-body {
-      padding: 14px 15px 16px;
-      border-top: 1px solid var(--line);
-    }
-
-    /* Groupes & cartes d'éléments */
-    .section-block {
-      margin-bottom: 13px;
-    }
-
-    .section-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--pine);
-      margin-bottom: 7px;
-      padding: 0 2px;
-    }
-
-    .entry-card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 13px;
-      margin-bottom: 7px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(36, 31, 28, 0.04);
-    }
-
-    .entry-card.is-mine {
-      border-left: 4px solid var(--crimson);
-      background: var(--crimson-tint);
-    }
-
-    .entry-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .qty-badge {
-      display: inline-block;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      color: var(--crimson-dark);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 1px 7px;
-      border-radius: 6px;
-      margin-right: 5px;
-    }
-
-    .entry-sub {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
-
-    .action-group {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-action {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1.5px solid var(--line);
-      background: var(--surface-soft);
-      font-size: 0.96rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: manipulation;
-    }
-
-    .icon-action:active {
-      transform: scale(0.94);
-    }
-
-    .icon-action.delete {
-      background: var(--rose-tint);
-      border-color: #f3c8c3;
-    }
-
-    /* Liste des foyers */
-    .foyer-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .foyer-item:last-child {
-      border-bottom: none;
-    }
-
-    .foyer-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .foyer-desc {
-      font-size: 0.79rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .status-tag {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .tag-yes { background: var(--pine-tint); color: var(--pine); }
-    .tag-maybe { background: var(--amber-tint); color: var(--amber); }
-    .tag-no { background: var(--rose-tint); color: var(--rose); }
-    .tag-wait { background: var(--surface-soft); color: var(--ink-muted); }
-
-    /* Fiches enfants */
-    .kid-card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .kid-name {
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: var(--crimson-dark);
-    }
-
-    .kid-wish-text {
-      background: var(--surface-soft);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      white-space: pre-line;
-      margin: 8px 0;
-    }
-
-    .kid-taken {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--pine);
-      background: var(--pine-tint);
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .kid-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    /* Tiroir modal */
-    .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(36, 31, 28, 0.5);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 120;
-    }
-
-    .sheet-backdrop.open {
-      display: flex;
-    }
-
-    .sheet-panel {
-      width: 100%;
-      max-width: 720px;
-      background: var(--surface);
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      padding: 18px 16px 36px;
-      max-height: 85vh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      box-shadow: var(--shadow-float);
-    }
-
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .sheet-close {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .snackbar {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 200;
-      box-shadow: var(--shadow-float);
-      max-width: 92vw;
-      text-align: center;
-    }
-
-    .snackbar.show {
-      opacity: 1;
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--ink-muted);
-      padding: 24px 14px;
-      font-size: 0.9rem;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>🎄 Réveillon du 24 Décembre à Ingré</title>
+<style>
+:root {
+--bg: #f8f5f0;
+--surface: #ffffff;
+--surface-soft: #f1ebe2;
+--ink: #241f1c;
+--ink-muted: #6c625b;
+--line: #e4dacd;
+--crimson: #a82c22;
+--crimson-dark: #7e1e16;
+--crimson-tint: #fdf1ef;
+--pine: #1e5949;
+--pine-tint: #eaf5f1;
+--amber: #b86f12;
+--amber-tint: #fef5e6;
+--rose: #ad2b22;
+--rose-tint: #fdeceb;
+--radius-lg: 18px;
+--radius-md: 12px;
+--radius-sm: 8px;
+--shadow-card: 0 4px 18px rgba(36, 31, 28, 0.05);
+--shadow-float: 0 10px 28px rgba(36, 31, 28, 0.14);
+}
+
+*, *::before, *::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+background: var(--bg);
+color: var(--ink);
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+line-height: 1.45;
+padding-bottom: 96px;
+-webkit-tap-highlight-color: transparent;
+}
+
+/* En-tête compact & chaleureux */
+.topbar {
+background: linear-gradient(155deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+color: #fff;
+padding: 20px 16px 28px;
+border-bottom-left-radius: 24px;
+border-bottom-right-radius: 24px;
+box-shadow: 0 8px 24px rgba(126, 30, 22, 0.22);
+}
+
+.topbar-inner {
+max-width: 720px;
+margin: 0 auto;
+text-align: center;
+}
+
+.topbar-pill {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+background: rgba(255, 255, 255, 0.16);
+border: 1px solid rgba(255, 255, 255, 0.24);
+padding: 4px 12px;
+border-radius: 999px;
+font-size: 0.76rem;
+font-weight: 700;
+letter-spacing: 0.3px;
+margin-bottom: 8px;
+}
+
+.topbar h1 {
+font-size: 1.42rem;
+font-weight: 800;
+letter-spacing: -0.01em;
+margin-bottom: 4px;
+}
+
+.topbar p {
+font-size: 0.86rem;
+opacity: 0.92;
+}
+
+/* Conteneur principal remonté sous l'en-tête */
+.shell {
+max-width: 720px;
+margin: -12px auto 0;
+padding: 0 14px;
+}
+
+.card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: var(--radius-lg);
+padding: 15px;
+margin-bottom: 12px;
+box-shadow: var(--shadow-card);
+}
+
+.card-head {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+margin-bottom: 10px;
+}
+
+.card-title {
+font-size: 0.98rem;
+font-weight: 800;
+color: var(--ink);
+display: flex;
+align-items: center;
+gap: 7px;
+}
+
+.card-note {
+font-size: 0.81rem;
+color: var(--ink-muted);
+margin-bottom: 12px;
+}
+
+/* Sélecteur de foyer */
+.identity-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+margin-bottom: 8px;
+}
+
+.identity-status {
+font-size: 0.76rem;
+font-weight: 700;
+color: var(--pine);
+background: var(--pine-tint);
+padding: 3px 9px;
+border-radius: 999px;
+white-space: nowrap;
+}
+
+.identity-status.empty {
+color: var(--amber);
+background: var(--amber-tint);
+}
+
+label {
+display: block;
+font-size: 0.8rem;
+font-weight: 700;
+color: var(--ink-muted);
+margin-bottom: 5px;
+}
+
+select,
+input[type="text"],
+input[type="number"],
+input[type="url"],
+textarea {
+width: 100%;
+padding: 10px 12px;
+border: 1.5px solid var(--line);
+border-radius: var(--radius-md);
+font-size: 0.94rem;
+font-family: inherit;
+color: var(--ink);
+background: var(--surface);
+transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+textarea {
+min-height: 76px;
+resize: vertical;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+outline: none;
+border-color: var(--crimson);
+box-shadow: 0 0 0 3px rgba(168, 44, 34, 0.1);
+}
+
+/* Indicateurs clés (3 cartes compactes) */
+.kpi-row {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 9px;
+margin-bottom: 12px;
+}
+
+.kpi-card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 15px;
+padding: 11px 8px;
+text-align: center;
+box-shadow: var(--shadow-card);
+}
+
+.kpi-emoji {
+font-size: 1.2rem;
+line-height: 1.2;
+}
+
+.kpi-value {
+font-size: 1.32rem;
+font-weight: 800;
+color: var(--crimson);
+line-height: 1.2;
+margin-top: 2px;
+}
+
+.kpi-value.is-ok {
+color: var(--pine);
+}
+
+.kpi-value.is-warn {
+color: var(--amber);
+}
+
+.kpi-label {
+font-size: 0.72rem;
+font-weight: 700;
+color: var(--ink-muted);
+margin-top: 2px;
+}
+
+.kpi-sub {
+font-size: 0.67rem;
+font-weight: 600;
+color: var(--pine);
+margin-top: 2px;
+}
+
+/* Navigation par onglets */
+.nav-tabs {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 4px;
+background: var(--surface-soft);
+border: 1px solid var(--line);
+border-radius: 15px;
+padding: 4px;
+margin-bottom: 12px;
+}
+
+.nav-tab {
+border: none;
+background: transparent;
+color: var(--ink-muted);
+font-size: 0.82rem;
+font-weight: 700;
+padding: 9px 6px;
+border-radius: 11px;
+cursor: pointer;
+transition: all 0.15s;
+white-space: nowrap;
+}
+
+.nav-tab.active {
+background: var(--surface);
+color: var(--crimson);
+box-shadow: 0 2px 8px rgba(36, 31, 28, 0.08);
+}
+
+/* Grilles & boutons */
+.grid-2 {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin-bottom: 11px;
+}
+
+.grid-3 {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+margin-bottom: 11px;
+}
+
+.btn {
+border: none;
+border-radius: var(--radius-md);
+font-family: inherit;
+font-weight: 700;
+cursor: pointer;
+transition: transform 0.08s, background-color 0.15s, opacity 0.15s;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+text-decoration: none;
+}
+
+.btn:active {
+transform: scale(0.99);
+}
+
+.btn-primary {
+width: 100%;
+background: var(--crimson);
+color: #fff;
+padding: 12px 14px;
+font-size: 0.93rem;
+}
+
+.btn-primary:hover {
+background: var(--crimson-dark);
+}
+
+.btn-pine {
+background: var(--pine);
+color: #fff;
+padding: 9px 12px;
+font-size: 0.82rem;
+}
+
+.btn-soft {
+background: var(--surface-soft);
+color: var(--ink);
+border: 1px solid var(--line);
+padding: 7px 11px;
+font-size: 0.8rem;
+}
+
+/* Statuts de présence */
+.choice-group {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+margin-bottom: 12px;
+}
+
+.choice-btn {
+padding: 9px 6px;
+border-radius: var(--radius-md);
+border: 1.5px solid var(--line);
+background: var(--surface);
+color: var(--ink);
+font-size: 0.82rem;
+font-weight: 700;
+cursor: pointer;
+text-align: center;
+}
+
+.choice-btn.selected-yes {
+background: var(--pine-tint);
+border-color: var(--pine);
+color: var(--pine);
+}
+
+.choice-btn.selected-maybe {
+background: var(--amber-tint);
+border-color: var(--amber);
+color: var(--amber);
+}
+
+.choice-btn.selected-no {
+background: var(--rose-tint);
+border-color: var(--rose);
+color: var(--rose);
+}
+
+/* Bilan chaises */
+.chairs-alert {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 10px 12px;
+border-radius: var(--radius-md);
+font-size: 0.84rem;
+font-weight: 700;
+margin-bottom: 10px;
+}
+
+.chairs-alert.ok {
+background: var(--pine-tint);
+color: var(--pine);
+border: 1px solid #bfe2d6;
+}
+
+.chairs-alert.warn {
+background: var(--amber-tint);
+color: var(--amber);
+border: 1px solid #f2cf94;
+}
+
+.chair-chip-list {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+}
+
+.chair-chip {
+background: var(--surface-soft);
+border: 1px solid var(--line);
+border-radius: 999px;
+padding: 4px 10px;
+font-size: 0.77rem;
+font-weight: 600;
+color: var(--ink);
+}
+
+/* Filtres contributions */
+.filter-strip {
+display: flex;
+gap: 6px;
+overflow-x: auto;
+padding-bottom: 6px;
+margin-bottom: 10px;
+scrollbar-width: none;
+}
+
+.filter-strip::-webkit-scrollbar {
+display: none;
+}
+
+.chip {
+background: var(--surface);
+border: 1px solid var(--line);
+color: var(--ink-muted);
+border-radius: 999px;
+padding: 6px 12px;
+font-size: 0.79rem;
+font-weight: 700;
+white-space: nowrap;
+cursor: pointer;
+}
+
+.chip.active {
+background: var(--pine);
+border-color: var(--pine);
+color: #fff;
+}
+
+/* Groupes & cartes d'éléments */
+.section-block {
+margin-bottom: 12px;
+}
+
+.section-label {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 0.88rem;
+font-weight: 800;
+color: var(--pine);
+margin-bottom: 7px;
+padding: 0 2px;
+}
+
+.entry-card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 14px;
+padding: 11px 13px;
+margin-bottom: 7px;
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 10px;
+box-shadow: 0 2px 8px rgba(36, 31, 28, 0.03);
+}
+
+.entry-card.is-mine {
+border-left: 4px solid var(--crimson);
+background: var(--crimson-tint);
+}
+
+.entry-title {
+font-size: 0.92rem;
+font-weight: 700;
+color: var(--ink);
+}
+
+.qty-badge {
+display: inline-block;
+background: var(--surface-soft);
+border: 1px solid var(--line);
+color: var(--crimson-dark);
+font-size: 0.74rem;
+font-weight: 800;
+padding: 1px 7px;
+border-radius: 6px;
+margin-right: 5px;
+}
+
+.entry-sub {
+font-size: 0.77rem;
+color: var(--ink-muted);
+margin-top: 3px;
+}
+
+.action-group {
+display: flex;
+gap: 5px;
+flex-shrink: 0;
+}
+
+.icon-action {
+width: 34px;
+height: 34px;
+border-radius: 9px;
+border: 1px solid var(--line);
+background: var(--surface-soft);
+font-size: 0.9rem;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+
+.icon-action.delete {
+background: var(--rose-tint);
+border-color: #f3c8c3;
+}
+
+/* Liste des foyers */
+.foyer-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+padding: 10px 0;
+border-bottom: 1px solid var(--line);
+}
+
+.foyer-item:last-child {
+border-bottom: none;
+}
+
+.foyer-title {
+font-size: 0.89rem;
+font-weight: 700;
+color: var(--ink);
+}
+
+.foyer-desc {
+font-size: 0.77rem;
+color: var(--ink-muted);
+margin-top: 1px;
+}
+
+.status-tag {
+padding: 4px 10px;
+border-radius: 999px;
+font-size: 0.73rem;
+font-weight: 700;
+white-space: nowrap;
+}
+
+.tag-yes { background: var(--pine-tint); color: var(--pine); }
+.tag-maybe { background: var(--amber-tint); color: var(--amber); }
+.tag-no { background: var(--rose-tint); color: var(--rose); }
+.tag-wait { background: var(--surface-soft); color: var(--ink-muted); }
+
+/* Fiches enfants */
+.kid-card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: var(--radius-lg);
+padding: 14px;
+margin-bottom: 10px;
+box-shadow: var(--shadow-card);
+}
+
+.kid-name {
+font-size: 1rem;
+font-weight: 800;
+color: var(--crimson-dark);
+}
+
+.kid-wish-text {
+background: var(--surface-soft);
+border-radius: var(--radius-md);
+padding: 10px 12px;
+font-size: 0.87rem;
+white-space: pre-line;
+margin: 8px 0;
+}
+
+.kid-taken {
+font-size: 0.79rem;
+font-weight: 700;
+color: var(--pine);
+background: var(--pine-tint);
+display: inline-block;
+padding: 3px 9px;
+border-radius: 999px;
+margin-bottom: 6px;
+}
+
+.kid-footer {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-top: 8px;
+}
+
+/* Tiroir modal */
+.sheet-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(36, 31, 28, 0.48);
+display: none;
+align-items: flex-end;
+justify-content: center;
+z-index: 120;
+}
+
+.sheet-backdrop.open {
+display: flex;
+}
+
+.sheet-panel {
+width: 100%;
+max-width: 720px;
+background: var(--surface);
+border-top-left-radius: 22px;
+border-top-right-radius: 22px;
+padding: 18px 16px 28px;
+max-height: 88vh;
+overflow-y: auto;
+box-shadow: var(--shadow-float);
+}
+
+.sheet-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 14px;
+}
+
+.sheet-close {
+width: 32px;
+height: 32px;
+border-radius: 50%;
+border: none;
+background: var(--surface-soft);
+font-size: 1rem;
+cursor: pointer;
+}
+
+.snackbar {
+position: fixed;
+bottom: 20px;
+left: 50%;
+transform: translateX(-50%);
+background: var(--ink);
+color: #fff;
+padding: 10px 16px;
+border-radius: 999px;
+font-size: 0.83rem;
+font-weight: 700;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.2s;
+z-index: 200;
+box-shadow: var(--shadow-float);
+max-width: 92vw;
+text-align: center;
+}
+
+.snackbar.show {
+opacity: 1;
+}
+
+.empty-state {
+text-align: center;
+color: var(--ink-muted);
+padding: 24px 14px;
+font-size: 0.88rem;
+}
+
+.hidden {
+display: none !important;
+}
+</style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-pill">🎄 24 Décembre • Ingré</div>
-      <h1>✨ Réveillon en Famille 🎄</h1>
-      <p>Présences, chaises, cadeaux adultes (~10 €) &amp; listes des enfants</p>
-    </div>
-  </header>
-
-  <main class="shell">
-
-    <!-- Sélection du foyer -->
-    <section class="card">
-      <div class="identity-bar">
-        <span class="card-title">👨‍👩‍👧‍👦 Mon foyer</span>
-        <span class="identity-status empty" id="foyerBadge">Non sélectionné</span>
-        <button type="button" class="btn btn-soft" id="refreshBtn" onclick="pulseBtn(this); loadData(true)">🔄 Sync</button>
-      </div>
-      <label for="foyerSelect">Choisissez votre foyer pour enregistrer et mettre à jour vos infos</label>
-      <select id="foyerSelect" onchange="onSelectFoyer()">
-        <option value="">-- Sélectionner mon foyer --</option>
-      </select>
-    </section>
-
-    <!-- Indicateurs essentiels -->
-    <section class="kpi-row" aria-label="Indicateurs de la soirée">
-      <div class="kpi-card">
-        <div class="kpi-emoji">🥂</div>
-        <div class="kpi-value" id="kpiConvives">0</div>
-        <div class="kpi-label">Convives</div>
-        <div class="kpi-sub" id="kpiConvivesDetail">0 ad. • 0 enf.</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-emoji">🎁</div>
-        <div class="kpi-value" id="kpiCadeaux">0</div>
-        <div class="kpi-label">Cadeaux ~10 €</div>
-        <div class="kpi-sub">Adultes présents</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-emoji">🪑</div>
-        <div class="kpi-value" id="kpiChaisesManquantes">0</div>
-        <div class="kpi-label">Chaises à trouver</div>
-        <div class="kpi-sub" id="kpiChaisesDetail">0 / 0 apportées</div>
-      </div>
-    </section>
-
-    <!-- Navigation -->
-    <nav class="nav-tabs" role="tablist">
-      <button type="button" class="nav-tab active" id="tabContrib" onclick="switchTab('contrib')">🍽️ Apéro &amp; Déco</button>
-      <button type="button" class="nav-tab" id="tabPresence" onclick="switchTab('presence')">✅ Présences</button>
-      <button type="button" class="nav-tab" id="tabEnfants" onclick="switchTab('enfants')">🧸 Listes Enfants</button>
-    </nav>
-
-    <!-- ONGLET 1 : CONTRIBUTIONS -->
-    <section id="panelContrib">
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 8px;">🎄 Ajouter une contribution de fête</div>
-
-        <div class="quick-picks-label">✨ Raccourcis rapides (touchez pour remplir)</div>
-        <div class="quick-picks-grid" role="group" aria-label="Raccourcis rapides de contributions">
-          <button type="button" class="quick-pick-btn" onclick="applyQuickPick('🥂 À boire', 'Bouteille de crémant', 1, this)">🥂 Crémant</button>
-          <button type="button" class="quick-pick-btn" onclick="applyQuickPick('🥂 À boire', 'Jus de fruits / softs', 2, this)">🧃 Jus / Softs</button>
-          <button type="button" class="quick-pick-btn" onclick="applyQuickPick('🍢 Salé (apéro)', 'Verrines apéritives', 1, this)">🍢 Verrines</button>
-          <button type="button" class="quick-pick-btn" onclick="applyQuickPick('🍢 Salé (apéro)', 'Toasts / gougères / chips', 2, this)">🧀 Toasts / Apéro</button>
-          <button type="button" class="quick-pick-btn" onclick="applyQuickPick('🍰 Sucré / Dessert', 'Bûche ou gâteau de Noël', 1, this)">🍰 Gâteau / Bûche</button>
-          <button type="button" class="quick-pick-btn" onclick="applyQuickPick('🪑 Mobilier (chaises…)', 'Chaises pliantes', 2, this)">🪑 Chaises</button>
-          <button type="button" class="quick-pick-btn" onclick="applyQuickPick('✨ Accessoires & Déco', 'Serviettes / nappe / bougies', 1, this)">✨ Déco / Serviettes</button>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="catSelect">Catégorie</label>
-            <select id="catSelect">
-              <option value="🥂 À boire">🥂 À boire</option>
-              <option value="🍢 Salé (apéro)">🍢 Salé (apéro)</option>
-              <option value="🍰 Sucré / Dessert">🍰 Sucré / Dessert</option>
-              <option value="🪑 Mobilier (chaises…)">🪑 Mobilier (chaises…)</option>
-              <option value="✨ Accessoires & Déco">✨ Accessoires &amp; Déco</option>
-            </select>
-          </div>
-          <div>
-            <label for="qtyInput">Quantité</label>
-            <div class="qty-stepper">
-              <button type="button" class="qty-step-btn" aria-label="Diminuer la quantité" onclick="stepQty('qtyInput', -1)">−</button>
-              <input type="number" id="qtyInput" value="1" min="1" max="100" />
-              <button type="button" class="qty-step-btn" aria-label="Augmenter la quantité" onclick="stepQty('qtyInput', 1)">+</button>
-            </div>
-          </div>
-        </div>
-        <div style="margin-bottom: 12px;">
-          <label for="articleInput">Ce que vous apportez</label>
-          <input type="text" id="articleInput" placeholder="Ex : 2 bouteilles de crémant, verrines, nappe..." />
-        </div>
-        <button type="button" class="btn btn-primary" onclick="pulseBtn(this); addContribution()">🎁 Ajouter à la liste</button>
-      </div>
-
-      <div class="filter-strip" id="filterStrip">
-        <button type="button" class="chip active" onclick="setFilter('ALL', this)">Tout</button>
-        <button type="button" class="chip" onclick="setFilter('MINE', this)">⭐ Mon foyer</button>
-        <button type="button" class="chip" onclick="setFilter('🥂 À boire', this)">🥂 Boissons</button>
-        <button type="button" class="chip" onclick="setFilter('🍢 Salé (apéro)', this)">🍢 Salé</button>
-        <button type="button" class="chip" onclick="setFilter('🍰 Sucré / Dessert', this)">🍰 Sucré</button>
-        <button type="button" class="chip" onclick="setFilter('🪑 Mobilier (chaises…)', this)">🪑 Mobilier</button>
-        <button type="button" class="chip" onclick="setFilter('✨ Accessoires & Déco', this)">✨ Déco</button>
-      </div>
-
-      <div id="contributionsList"></div>
-    </section>
-
-    <!-- ONGLET 2 : PRÉSENCES, CHAISES & NOUVEL INVITÉ -->
-    <section id="panelPresence" class="hidden">
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 6px;">🎟️ Ma réponse &amp; mes chaises</div>
-        <p class="card-note">
-          Cadeau surprise (~10 €) : <strong>1 par adulte présent</strong>. Ajustez adultes, enfants et chaises proposées.
-        </p>
-
-        <div class="choice-group">
-          <button type="button" class="choice-btn" id="btnYes" onclick="setStatusChoice('Présent')">✅ Présent</button>
-          <button type="button" class="choice-btn" id="btnMaybe" onclick="setStatusChoice('À confirmer')">❓ À confirmer</button>
-          <button type="button" class="choice-btn" id="btnNo" onclick="setStatusChoice('Absent')">❌ Absent</button>
-        </div>
-
-        <div class="grid-3">
-          <div>
-            <label for="adultesInput">Adultes (= cadeaux)</label>
-            <input type="number" id="adultesInput" min="0" max="15" value="1" />
-          </div>
-          <div>
-            <label for="enfantsInput">Enfants</label>
-            <input type="number" id="enfantsInput" min="0" max="15" value="0" />
-          </div>
-          <div>
-            <label for="chaisesInput">Chaises apportées</label>
-            <input type="number" id="chaisesInput" min="0" max="30" value="0" />
-          </div>
-        </div>
-
-        <div style="margin-bottom: 12px;">
-          <label for="noteInput">Remarque (optionnel)</label>
-          <input type="text" id="noteInput" placeholder="Ex : arrivée vers 19h30, 2 chaises pliantes..." />
-        </div>
-
-        <button type="button" class="btn btn-primary" onclick="pulseBtn(this); savePresence()">Enregistrer ma réponse</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 8px;">🪑 Bilan des chaises</div>
-        <div id="chairsAlert" class="chairs-alert warn">Calcul en cours…</div>
-        <div id="chairsContributors" class="chair-chip-list"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 6px;">➕ Ajouter un nouvel invité</div>
-        <p class="card-note">Ajoutez un foyer solo ou en couple, avec ou sans enfant.</p>
-        <div class="grid-2">
-          <div>
-            <label for="guestPrenom">Prénom principal *</label>
-            <input type="text" id="guestPrenom" placeholder="Ex : Camille" />
-          </div>
-          <div>
-            <label for="guestConjoint">Conjoint(e) (optionnel)</label>
-            <input type="text" id="guestConjoint" placeholder="Ex : Lucas" />
-          </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label for="guestEnfants">Nombre d'enfants</label>
-            <input type="number" id="guestEnfants" min="0" max="15" value="0" />
-          </div>
-          <div>
-            <label for="guestStatut">Statut</label>
-            <select id="guestStatut">
-              <option value="Présent">Présent</option>
-              <option value="À confirmer">À confirmer</option>
-              <option value="En attente">En attente</option>
-              <option value="Absent">Absent</option>
-            </select>
-          </div>
-        </div>
-        <button type="button" class="btn btn-pine" style="width:100%; padding:11px;" onclick="pulseBtn(this); addGuest()">
-          Ajouter cet invité
-        </button>
-      </div>
-
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 8px;">📋 Tous les foyers</div>
-        <div id="foyersSummary"></div>
-      </div>
-    </section>
-
-    <!-- ONGLET 3 : LISTES DES ENFANTS -->
-    <section id="panelEnfants" class="hidden">
-      <div class="accordion-card">
-        <button
-          type="button"
-          class="accordion-trigger"
-          id="childFormTrigger"
-          aria-expanded="false"
-          aria-controls="childFormBody"
-          onclick="toggleChildForm()"
-        >
-          <span class="accordion-trigger-left">
-            <span class="card-title">🎁 Publier ou partager une liste d'enfant</span>
-            <span class="accordion-sub" id="childFormHint">Toucher pour ouvrir le formulaire</span>
-          </span>
-          <span class="accordion-chevron" aria-hidden="true">▾</span>
-        </button>
-
-        <div class="accordion-body hidden" id="childFormBody">
-          <p class="card-note">
-            Accès libre : chacun peut publier, compléter ou mettre à jour une liste (texte et/ou lien).
-          </p>
-
-          <div style="margin-bottom: 10px;">
-            <label for="kidNameInput">Prénom de l'enfant *</label>
-            <input type="text" id="kidNameInput" placeholder="Ex : Milo" />
-          </div>
-
-          <div style="margin-bottom: 10px;">
-            <label for="kidTextInput">Idées / liste (texte)</label>
-            <textarea id="kidTextInput" placeholder="Ex : jeu de société, livre, déguisement..."></textarea>
-          </div>
-
-          <div class="grid-2">
-            <div>
-              <label for="kidLinkInput">Lien web (facultatif)</label>
-              <input type="url" id="kidLinkInput" placeholder="https://..." />
-            </div>
-            <div>
-              <label for="kidTakenInput">Déjà pris / précision</label>
-              <input type="text" id="kidTakenInput" placeholder="Ex : livre déjà prévu" />
-            </div>
-          </div>
-
-          <button type="button" class="btn btn-primary" onclick="pulseBtn(this); addChildList()">Publier la liste</button>
-        </div>
-      </div>
-
-      <div id="childListsContainer"></div>
-    </section>
-
-  </main>
-
-  <!-- MODALE MODIFICATION CONTRIBUTION -->
-  <div class="sheet-backdrop" id="modalContrib">
-    <div class="sheet-panel">
-      <div class="sheet-head">
-        <strong>✏️ Modifier la contribution</strong>
-        <button type="button" class="sheet-close" onclick="closeModal('modalContrib')">✕</button>
-      </div>
-      <input type="hidden" id="editContribId" />
-      <div style="margin-bottom: 10px;">
-        <label for="editContribFoyer">Foyer</label>
-        <select id="editContribFoyer"></select>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label for="editContribCat">Catégorie</label>
-          <select id="editContribCat">
-            <option value="🥂 À boire">🥂 À boire</option>
-            <option value="🍢 Salé (apéro)">🍢 Salé (apéro)</option>
-            <option value="🍰 Sucré / Dessert">🍰 Sucré / Dessert</option>
-            <option value="🪑 Mobilier (chaises…)">🪑 Mobilier (chaises…)</option>
-            <option value="✨ Accessoires & Déco">✨ Accessoires &amp; Déco</option>
-          </select>
-        </div>
-        <div>
-          <label for="editContribQty">Quantité</label>
-          <input type="number" id="editContribQty" min="1" max="100" />
-        </div>
-      </div>
-      <div style="margin-bottom: 14px;">
-        <label for="editContribArticle">Article</label>
-        <input type="text" id="editContribArticle" />
-      </div>
-      <button type="button" class="btn btn-primary" onclick="pulseBtn(this); saveEditContrib()">Enregistrer</button>
-    </div>
-  </div>
-
-  <!-- MODALE MODIFICATION LISTE ENFANT -->
-  <div class="sheet-backdrop" id="modalChild">
-    <div class="sheet-panel">
-      <div class="sheet-head">
-        <strong>✏️ Modifier la liste enfant</strong>
-        <button type="button" class="sheet-close" onclick="closeModal('modalChild')">✕</button>
-      </div>
-      <input type="hidden" id="editChildId" />
-      <div style="margin-bottom: 10px;">
-        <label for="editChildName">Prénom de l'enfant</label>
-        <input type="text" id="editChildName" />
-      </div>
-      <div style="margin-bottom: 10px;">
-        <label for="editChildText">Idées / liste (texte)</label>
-        <textarea id="editChildText"></textarea>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label for="editChildLink">Lien web</label>
-          <input type="url" id="editChildLink" />
-        </div>
-        <div>
-          <label for="editChildTaken">Déjà pris / précision</label>
-          <input type="text" id="editChildTaken" />
-        </div>
-      </div>
-      <button type="button" class="btn btn-primary" onclick="pulseBtn(this); saveEditChild()">Enregistrer</button>
-    </div>
-  </div>
-
-  <div class="snackbar" id="snackbar"></div>
-
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzW2emyVwaX6LRehD8gFv1qaspFJLy5kAaipExGdBDJthALb6Fyos5zr7klEzsnvFj-PA/exec";
-    const CACHE_KEY = "noel24_ingre_cache_v4";
-    const FOYER_KEY = "noel24_ingre_foyer";
-
-    const INITIAL_FOYERS = [
-      { Foyer: "Charlotte & Mathieu", Statut: "Présent", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "Hôtes à Ingré" },
-      { Foyer: "Mamie Colette & Régis", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Isabelle (maman de Charlotte)", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Richard & Isabelle Defreitas", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Mamie Sylvie", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Papy Michel & Isabelle Votelet", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Amélia", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Mélanie", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Thomas Moret", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Amélie & Joy", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Parrain & Marraine", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Chloé", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Élise", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Olivier", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" }
-    ];
-
-    const CATEGORIES = [
-      "🥂 À boire",
-      "🍢 Salé (apéro)",
-      "🍰 Sucré / Dessert",
-      "🪑 Mobilier (chaises…)",
-      "✨ Accessoires & Déco"
-    ];
-
-    const appState = {
-      selectedFoyer: localStorage.getItem(FOYER_KEY) || "",
-      filter: "ALL",
-      statusChoice: "Présent",
-      childFormOpen: false,
-      foyers: structuredCloneSafe(INITIAL_FOYERS),
-      contributions: [],
-      listesEnfants: []
-    };
-
-    function structuredCloneSafe(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
-
-    function pulseBtn(el) {
-      if (!el) return;
-      el.classList.remove("is-pop");
-      void el.offsetWidth;
-      el.classList.add("is-pop");
-      setTimeout(() => el.classList.remove("is-pop"), 220);
-    }
-
-    function stepQty(inputId, delta) {
-      const inp = document.getElementById(inputId);
-      if (!inp) return;
-      const min = parseInt(inp.min || "1", 10);
-      const max = parseInt(inp.max || "100", 10);
-      const cur = parseInt(inp.value || String(min), 10);
-      const next = Math.min(max, Math.max(min, (isNaN(cur) ? min : cur) + delta));
-      inp.value = String(next);
-      pulseBtn(inp);
-    }
-
-    function applyQuickPick(category, article, qty, btnEl) {
-      pulseBtn(btnEl);
-      document.getElementById("catSelect").value = category;
-      document.getElementById("articleInput").value = article;
-      document.getElementById("qtyInput").value = String(qty || 1);
-      notify("✨ Rempli : " + article + " — touchez « Ajouter à la liste »");
-    }
-
-    function toggleChildForm(forceOpen = null) {
-      const nextState = typeof forceOpen === "boolean" ? forceOpen : !appState.childFormOpen;
-      appState.childFormOpen = nextState;
-      const trigger = document.getElementById("childFormTrigger");
-      const body = document.getElementById("childFormBody");
-      const hint = document.getElementById("childFormHint");
-      trigger.setAttribute("aria-expanded", String(nextState));
-      body.classList.toggle("hidden", !nextState);
-      hint.textContent = nextState ? "Toucher pour replier le formulaire" : "Toucher pour ouvrir le formulaire";
-      if (nextState) {
-        setTimeout(() => document.getElementById("kidNameInput").focus(), 80);
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const cached = readCache();
-      if (cached) {
-        if (Array.isArray(cached.foyers) && cached.foyers.length) appState.foyers = cached.foyers;
-        if (Array.isArray(cached.contributions)) appState.contributions = cached.contributions;
-        if (Array.isArray(cached.listesEnfants)) appState.listesEnfants = cached.listesEnfants;
-      }
-      renderFoyerSelectors();
-      syncFoyerBadge();
-      syncPresenceInputs();
-      renderAll();
-      loadData(false);
-    });
-
-    function readCache() {
-      try {
-        return JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-      } catch {
-        return null;
-      }
-    }
-
-    function writeCache() {
-      try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify({
-          foyers: appState.foyers,
-          contributions: appState.contributions,
-          listesEnfants: appState.listesEnfants
-        }));
-      } catch {
-        // Ignorer si quota localStorage plein
-      }
-    }
-
-    function notify(message) {
-      const el = document.getElementById("snackbar");
-      el.textContent = message;
-      el.classList.add("show");
-      clearTimeout(notify._timer);
-      notify._timer = setTimeout(() => el.classList.remove("show"), 2600);
-    }
-
-    function escapeHtml(value) {
-      return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function normalizeUrl(rawUrl) {
-      const trimmed = String(rawUrl || "").trim();
-      if (!trimmed) return "";
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return "https://" + trimmed;
-    }
-
-    function renderFoyerSelectors() {
-      const mainSel = document.getElementById("foyerSelect");
-      const editSel = document.getElementById("editContribFoyer");
-      const current = appState.selectedFoyer;
-
-      mainSel.innerHTML = '<option value="">-- Sélectionner mon foyer --</option>';
-      editSel.innerHTML = "";
-
-      appState.foyers.forEach(f => {
-        const o1 = document.createElement("option");
-        o1.value = f.Foyer;
-        o1.textContent = f.Foyer;
-        mainSel.appendChild(o1);
-
-        const o2 = document.createElement("option");
-        o2.value = f.Foyer;
-        o2.textContent = f.Foyer;
-        editSel.appendChild(o2);
-      });
-
-      if (current && appState.foyers.some(f => f.Foyer === current)) {
-        mainSel.value = current;
-      } else if (current) {
-        appState.selectedFoyer = "";
-        localStorage.removeItem(FOYER_KEY);
-      }
-    }
-
-    function syncFoyerBadge() {
-      const badge = document.getElementById("foyerBadge");
-      if (appState.selectedFoyer) {
-        badge.textContent = "✓ " + appState.selectedFoyer;
-        badge.classList.remove("empty");
-      } else {
-        badge.textContent = "Non sélectionné";
-        badge.classList.add("empty");
-      }
-    }
-
-    function onSelectFoyer() {
-      appState.selectedFoyer = document.getElementById("foyerSelect").value;
-      if (appState.selectedFoyer) {
-        localStorage.setItem(FOYER_KEY, appState.selectedFoyer);
-      } else {
-        localStorage.removeItem(FOYER_KEY);
-      }
-      syncFoyerBadge();
-      syncPresenceInputs();
-      renderAll();
-    }
-
-    function switchTab(tabName) {
-      const map = {
-        contrib: ["panelContrib", "tabContrib"],
-        presence: ["panelPresence", "tabPresence"],
-        enfants: ["panelEnfants", "tabEnfants"]
-      };
-      Object.entries(map).forEach(([key, [panelId, btnId]]) => {
-        const active = key === tabName;
-        document.getElementById(panelId).classList.toggle("hidden", !active);
-        document.getElementById(btnId).classList.toggle("active", active);
-      });
-    }
-
-    async function loadData(showFeedback = false) {
-      const btn = document.getElementById("refreshBtn");
-      if (btn) btn.disabled = true;
-      try {
-        const res = await fetch(SCRIPT_URL, { method: "GET", cache: "no-store" });
-        const data = await res.json();
-        if (data && data.status === "ok") {
-          if (Array.isArray(data.foyers) && data.foyers.length > 0) {
-            appState.foyers = data.foyers;
-          }
-          appState.contributions = Array.isArray(data.contributions) ? data.contributions : [];
-          appState.listesEnfants = Array.isArray(data.listesEnfants) ? data.listesEnfants : [];
-          writeCache();
-          renderFoyerSelectors();
-          syncFoyerBadge();
-          syncPresenceInputs();
-          renderAll();
-          if (showFeedback) notify("🔄 Données synchronisées");
-        }
-      } catch (err) {
-        console.error("Erreur chargement Google Sheet:", err);
-        if (showFeedback) notify("⚠️ Connexion impossible, cache affiché");
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    async function sendAction(payload) {
-      writeCache();
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        setTimeout(() => loadData(false), 1000);
-      } catch (err) {
-        console.error("Erreur envoi Google Sheet:", err);
-        notify("⚠️ Envoi différé : vérifiez la connexion");
-      }
-    }
-
-    function syncPresenceInputs() {
-      if (!appState.selectedFoyer) return;
-      const f = appState.foyers.find(x => x.Foyer === appState.selectedFoyer);
-      if (!f) return;
-
-      document.getElementById("adultesInput").value = Number(f.Adultes ?? 1);
-      document.getElementById("enfantsInput").value = Number(f.Enfants ?? 0);
-      document.getElementById("chaisesInput").value = Number(f.Chaises_Apportees ?? 0);
-      document.getElementById("noteInput").value = f.Note || "";
-
-      const st = f.Statut === "En attente" ? "Présent" : (f.Statut || "Présent");
-      setStatusChoice(st);
-    }
-
-    function setStatusChoice(status) {
-      appState.statusChoice = status;
-      document.getElementById("btnYes").className = "choice-btn" + (status === "Présent" ? " selected-yes" : "");
-      document.getElementById("btnMaybe").className = "choice-btn" + (status === "À confirmer" ? " selected-maybe" : "");
-      document.getElementById("btnNo").className = "choice-btn" + (status === "Absent" ? " selected-no" : "");
-    }
-
-    async function savePresence() {
-      if (!appState.selectedFoyer) {
-        notify("👆 Sélectionnez d'abord votre foyer en haut");
-        document.getElementById("foyerSelect").focus();
-        return;
-      }
-
-      const adultes = Math.max(0, parseInt(document.getElementById("adultesInput").value || "0", 10));
-      const enfants = Math.max(0, parseInt(document.getElementById("enfantsInput").value || "0", 10));
-      const chaisesApportees = Math.max(0, parseInt(document.getElementById("chaisesInput").value || "0", 10));
-      const note = document.getElementById("noteInput").value.trim();
-
-      const target = appState.foyers.find(x => x.Foyer === appState.selectedFoyer);
-      if (target) {
-        target.Statut = appState.statusChoice;
-        target.Adultes = adultes;
-        target.Enfants = enfants;
-        target.Chaises_Apportees = chaisesApportees;
-        target.Note = note;
-      }
-
-      renderAll();
-      notify("✅ Présence enregistrée");
-
-      await sendAction({
-        action: "update_presence",
-        foyer: appState.selectedFoyer,
-        statut: appState.statusChoice,
-        adultes,
-        enfants,
-        chaisesApportees,
-        note
-      });
-    }
-
-    async function addGuest() {
-      const prenomPrincipal = document.getElementById("guestPrenom").value.trim();
-      const prenomConjoint = document.getElementById("guestConjoint").value.trim();
-      const nbEnfants = Math.max(0, parseInt(document.getElementById("guestEnfants").value || "0", 10));
-      const statut = document.getElementById("guestStatut").value || "En attente";
-
-      if (!prenomPrincipal) {
-        notify("✍️ Indiquez au moins un prénom");
-        document.getElementById("guestPrenom").focus();
-        return;
-      }
-
-      const label = prenomConjoint ? `${prenomPrincipal} & ${prenomConjoint}` : prenomPrincipal;
-      const adultes = prenomConjoint ? 2 : 1;
-
-      if (!appState.foyers.some(f => f.Foyer === label)) {
-        appState.foyers.push({
-          ID_Foyer: "FOY_" + Date.now(),
-          Foyer: label,
-          Statut: statut,
-          Adultes: adultes,
-          Enfants: nbEnfants,
-          Chaises_Apportees: 0,
-          Note: ""
-        });
-      }
-
-      appState.selectedFoyer = label;
-      localStorage.setItem(FOYER_KEY, label);
-      document.getElementById("guestPrenom").value = "";
-      document.getElementById("guestConjoint").value = "";
-      document.getElementById("guestEnfants").value = "0";
-
-      renderFoyerSelectors();
-      syncFoyerBadge();
-      syncPresenceInputs();
-      renderAll();
-      notify("🎉 Invité ajouté : " + label);
-
-      await sendAction({
-        action: "add_foyer",
-        prenomPrincipal,
-        prenomConjoint,
-        nbEnfants,
-        statut,
-        chaisesApportees: 0,
-        note: ""
-      });
-    }
-
-    async function addContribution() {
-      if (!appState.selectedFoyer) {
-        notify("👆 Sélectionnez d'abord votre foyer en haut");
-        document.getElementById("foyerSelect").focus();
-        return;
-      }
-
-      const categorie = document.getElementById("catSelect").value;
-      const quantite = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10));
-      const article = document.getElementById("articleInput").value.trim();
-
-      if (!article) {
-        notify("✍️ Précisez ce que vous apportez");
-        document.getElementById("articleInput").focus();
-        return;
-      }
-
-      const tempId = "ITEM_" + Date.now();
-      appState.contributions.push({
-        ID: tempId,
-        Foyer: appState.selectedFoyer,
-        Categorie: categorie,
-        Article: article,
-        Quantite: quantite
-      });
-
-      document.getElementById("articleInput").value = "";
-      document.getElementById("qtyInput").value = "1";
-      renderAll();
-      notify("🎄 Ajouté à la liste");
-
-      await sendAction({
-        action: "add_item",
-        foyer: appState.selectedFoyer,
-        categorie,
-        article,
-        quantite
-      });
-    }
-
-    function openEditContrib(id) {
-      const item = appState.contributions.find(x => String(x.ID) === String(id));
-      if (!item) return;
-      document.getElementById("editContribId").value = item.ID;
-      document.getElementById("editContribFoyer").value = item.Foyer;
-      document.getElementById("editContribCat").value = item.Categorie;
-      document.getElementById("editContribQty").value = Number(item.Quantite || 1);
-      document.getElementById("editContribArticle").value = item.Article || "";
-      openModal("modalContrib");
-    }
-
-    async function saveEditContrib() {
-      const id = document.getElementById("editContribId").value;
-      const foyer = document.getElementById("editContribFoyer").value;
-      const categorie = document.getElementById("editContribCat").value;
-      const quantite = Math.max(1, parseInt(document.getElementById("editContribQty").value || "1", 10));
-      const article = document.getElementById("editContribArticle").value.trim();
-
-      if (!article) {
-        notify("✍️ Le libellé ne peut pas être vide");
-        return;
-      }
-
-      const item = appState.contributions.find(x => String(x.ID) === String(id));
-      if (item) {
-        item.Foyer = foyer;
-        item.Categorie = categorie;
-        item.Quantite = quantite;
-        item.Article = article;
-      }
-
-      closeModal("modalContrib");
-      renderAll();
-      notify("✏️ Modification enregistrée");
-
-      await sendAction({
-        action: "update_item",
-        id,
-        foyer,
-        categorie,
-        article,
-        quantite
-      });
-    }
-
-    async function deleteContrib(id) {
-      if (!confirm("Supprimer cette contribution ?")) return;
-      appState.contributions = appState.contributions.filter(x => String(x.ID) !== String(id));
-      renderAll();
-      notify("🗑️ Contribution supprimée");
-
-      await sendAction({
-        action: "delete_item",
-        id
-      });
-    }
-
-    function setFilter(filterKey, chipBtn) {
-      pulseBtn(chipBtn);
-      appState.filter = filterKey;
-      document.querySelectorAll("#filterStrip .chip").forEach(c => c.classList.remove("active"));
-      chipBtn.classList.add("active");
-      renderContributions();
-    }
-
-    async function addChildList() {
-      const enfant = document.getElementById("kidNameInput").value.trim();
-      const listeTexte = document.getElementById("kidTextInput").value.trim();
-      const lienWeb = normalizeUrl(document.getElementById("kidLinkInput").value);
-      const notePrise = document.getElementById("kidTakenInput").value.trim();
-
-      if (!enfant) {
-        notify("✍️ Indiquez le prénom de l'enfant");
-        document.getElementById("kidNameInput").focus();
-        return;
-      }
-      if (!listeTexte && !lienWeb) {
-        notify("✍️ Ajoutez une liste texte ou un lien web");
-        return;
-      }
-
-      const foyerPublie = appState.selectedFoyer || "Famille";
-      appState.listesEnfants.push({
-        ID: "LIST_" + Date.now(),
-        Enfant: enfant,
-        Foyer_Publie: foyerPublie,
-        Liste_Texte: listeTexte,
-        Lien_Web: lienWeb,
-        Note_Prise: notePrise
-      });
-
-      document.getElementById("kidNameInput").value = "";
-      document.getElementById("kidTextInput").value = "";
-      document.getElementById("kidLinkInput").value = "";
-      document.getElementById("kidTakenInput").value = "";
-
-      renderChildLists();
-      notify("🧸 Liste enfant publiée");
-
-      await sendAction({
-        action: "add_child_list",
-        enfant,
-        foyerPublie,
-        listeTexte,
-        lienWeb,
-        notePrise
-      });
-    }
-
-    function openEditChild(id) {
-      const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
-      if (!entry) return;
-      document.getElementById("editChildId").value = entry.ID;
-      document.getElementById("editChildName").value = entry.Enfant || "";
-      document.getElementById("editChildText").value = entry.Liste_Texte || "";
-      document.getElementById("editChildLink").value = entry.Lien_Web || "";
-      document.getElementById("editChildTaken").value = entry.Note_Prise || "";
-      openModal("modalChild");
-    }
-
-    async function saveEditChild() {
-      const id = document.getElementById("editChildId").value;
-      const enfant = document.getElementById("editChildName").value.trim();
-      const listeTexte = document.getElementById("editChildText").value.trim();
-      const lienWeb = normalizeUrl(document.getElementById("editChildLink").value);
-      const notePrise = document.getElementById("editChildTaken").value.trim();
-
-      if (!enfant) {
-        notify("✍️ Le prénom de l'enfant est requis");
-        return;
-      }
-
-      const foyerPublie = appState.selectedFoyer || "Famille";
-      const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
-      if (entry) {
-        entry.Enfant = enfant;
-        entry.Foyer_Publie = foyerPublie;
-        entry.Liste_Texte = listeTexte;
-        entry.Lien_Web = lienWeb;
-        entry.Note_Prise = notePrise;
-      }
-
-      closeModal("modalChild");
-      renderChildLists();
-      notify("✏️ Liste enfant mise à jour");
-
-      await sendAction({
-        action: "update_child_list",
-        id,
-        enfant,
-        foyerPublie,
-        listeTexte,
-        lienWeb,
-        notePrise
-      });
-    }
-
-    async function deleteChildList(id) {
-      if (!confirm("Supprimer cette liste enfant ?")) return;
-      appState.listesEnfants = appState.listesEnfants.filter(x => String(x.ID) !== String(id));
-      renderChildLists();
-      notify("🗑️ Liste supprimée");
-
-      await sendAction({
-        action: "delete_child_list",
-        id
-      });
-    }
-
-    function copyKidList(id) {
-      const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
-      if (!entry) return;
-      const parts = [`Liste de ${entry.Enfant}`];
-      if (entry.Liste_Texte) parts.push(entry.Liste_Texte);
-      if (entry.Lien_Web) parts.push("Lien : " + entry.Lien_Web);
-      if (entry.Note_Prise) parts.push("Note : " + entry.Note_Prise);
-      const text = parts.join("
-");
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => notify("📋 Liste copiée"))
-          .catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        notify("📋 Liste copiée");
-      } catch {
-        notify("Impossible de copier automatiquement");
-      }
-      document.body.removeChild(ta);
-    }
-
-    function openModal(modalId) {
-      document.getElementById(modalId).classList.add("open");
-    }
-
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.remove("open");
-    }
-
-    function computeMetrics() {
-      let adultesPresents = 0;
-      let enfantsPresents = 0;
-      let chaisesApportees = 0;
-      const chairContributors = [];
-
-      appState.foyers.forEach(f => {
-        const ad = Math.max(0, Number(f.Adultes || 0));
-        const enf = Math.max(0, Number(f.Enfants || 0));
-        const ch = Math.max(0, Number(f.Chaises_Apportees || 0));
-
-        if (f.Statut === "Présent") {
-          adultesPresents += ad;
-          enfantsPresents += enf;
-        }
-        if (ch > 0) {
-          chaisesApportees += ch;
-          chairContributors.push(`${f.Foyer} (${ch})`);
-        }
-      });
-
-      const convivesConfirmes = adultesPresents + enfantsPresents;
-      const cadeauxAdultes = adultesPresents;
-      const chaisesManquantes = Math.max(0, convivesConfirmes - chaisesApportees);
-
-      return {
-        adultesPresents,
-        enfantsPresents,
-        convivesConfirmes,
-        cadeauxAdultes,
-        chaisesApportees,
-        chaisesManquantes,
-        chairContributors
-      };
-    }
-
-    function renderAll() {
-      const m = computeMetrics();
-      renderKpis(m);
-      renderChairsSection(m);
-      renderFoyersSummary();
-      renderContributions();
-      renderChildLists();
-    }
-
-    function renderKpis(m) {
-      document.getElementById("kpiConvives").textContent = m.convivesConfirmes;
-      document.getElementById("kpiConvivesDetail").textContent = `${m.adultesPresents} ad. • ${m.enfantsPresents} enf.`;
-      document.getElementById("kpiCadeaux").textContent = m.cadeauxAdultes;
-
-      const chairsVal = document.getElementById("kpiChaisesManquantes");
-      chairsVal.textContent = m.chaisesManquantes;
-      chairsVal.className = "kpi-value " + (m.chaisesManquantes === 0 && m.convivesConfirmes > 0 ? "is-ok" : (m.chaisesManquantes > 0 ? "is-warn" : ""));
-
-      document.getElementById("kpiChaisesDetail").textContent = `${m.chaisesApportees} / ${m.convivesConfirmes} apportées`;
-    }
-
-    function renderChairsSection(m) {
-      const alertBox = document.getElementById("chairsAlert");
-      const listBox = document.getElementById("chairsContributors");
-
-      if (m.convivesConfirmes === 0) {
-        alertBox.className = "chairs-alert warn";
-        alertBox.innerHTML = "<span>🪑 Aucun convive confirmé pour l'instant</span><span>0 manquant</span>";
-      } else if (m.chaisesManquantes === 0) {
-        alertBox.className = "chairs-alert ok";
-        alertBox.innerHTML = `<span>✅ Compte bon : ${m.chaisesApportees} chaises pour ${m.convivesConfirmes} convives</span><span>0 manquant</span>`;
-      } else {
-        alertBox.className = "chairs-alert warn";
-        alertBox.innerHTML = `<span>⚠️ Il manque ${m.chaisesManquantes} chaise${m.chaisesManquantes > 1 ? "s" : ""}</span><span>${m.chaisesApportees} / ${m.convivesConfirmes}</span>`;
-      }
-
-      if (m.chairContributors.length === 0) {
-        listBox.innerHTML = '<span class="foyer-desc">Aucune chaise annoncée pour le moment.</span>';
-      } else {
-        listBox.innerHTML = m.chairContributors
-          .map(c => `<span class="chair-chip">🪑 ${escapeHtml(c)}</span>`)
-          .join("");
-      }
-    }
-
-    function renderFoyersSummary() {
-      const container = document.getElementById("foyersSummary");
-      container.innerHTML = "";
-
-      appState.foyers.forEach(f => {
-        const ad = Number(f.Adultes || 0);
-        const enf = Number(f.Enfants || 0);
-        const ch = Number(f.Chaises_Apportees || 0);
-        const st = f.Statut || "En attente";
-
-        let tagClass = "tag-wait";
-        let tagLabel = "⏳ En attente";
-        if (st === "Présent") {
-          tagClass = "tag-yes";
-          tagLabel = `✅ Présent (${ad + enf})`;
-        } else if (st === "À confirmer") {
-          tagClass = "tag-maybe";
-          tagLabel = "❓ À confirmer";
-        } else if (st === "Absent") {
-          tagClass = "tag-no";
-          tagLabel = "❌ Absent";
-        }
-
-        const detailParts = [];
-        if (st !== "Absent") {
-          detailParts.push(`${ad} ad. (${ad} cadeau${ad > 1 ? "x" : ""})`);
-          if (enf > 0) detailParts.push(`${enf} enf.`);
-        } else {
-          detailParts.push("Absent");
-        }
-        if (ch > 0) detailParts.push(`${ch} chaise${ch > 1 ? "s" : ""}`);
-        if (f.Note) detailParts.push(f.Note);
-
-        const row = document.createElement("div");
-        row.className = "foyer-item";
-        row.innerHTML = `
-          <div>
-            <div class="foyer-title">${escapeHtml(f.Foyer)}</div>
-            <div class="foyer-desc">${escapeHtml(detailParts.join(" • "))}</div>
-          </div>
-          <span class="status-tag ${tagClass}">${tagLabel}</span>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    function renderContributions() {
-      const container = document.getElementById("contributionsList");
-      container.innerHTML = "";
-
-      const filtered = appState.contributions.filter(item => {
-        if (appState.filter === "ALL") return true;
-        if (appState.filter === "MINE") return item.Foyer === appState.selectedFoyer;
-        return item.Categorie === appState.filter;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="card empty-state">
-            🎄 Aucun élément dans cette vue pour le moment.<br/>
-            Touchez un raccourci ci-dessus ou saisissez ce que vous apportez !
-          </div>`;
-        return;
-      }
-
-      CATEGORIES.forEach(cat => {
-        const items = filtered.filter(i => i.Categorie === cat);
-        if (!items.length) return;
-
-        const block = document.createElement("div");
-        block.className = "section-block";
-        block.innerHTML = `<div class="section-label"><span>${escapeHtml(cat)}</span><span>${items.length}</span></div>`;
-
-        items.forEach(it => {
-          const mine = appState.selectedFoyer && it.Foyer === appState.selectedFoyer;
-          const card = document.createElement("div");
-          card.className = "entry-card" + (mine ? " is-mine" : "");
-          card.innerHTML = `
-            <div>
-              <div class="entry-title">
-                <span class="qty-badge">×${escapeHtml(it.Quantite || 1)}</span>
-                ${escapeHtml(it.Article)}
-              </div>
-              <div class="entry-sub">${mine ? "⭐ " : ""}${escapeHtml(it.Foyer)}</div>
-            </div>
-            <div class="action-group">
-              <button type="button" class="icon-action" title="Modifier" onclick="openEditContrib('${escapeHtml(it.ID)}')">✏️</button>
-              <button type="button" class="icon-action delete" title="Supprimer" onclick="deleteContrib('${escapeHtml(it.ID)}')">🗑️</button>
-            </div>
-          `;
-          block.appendChild(card);
-        });
-
-        container.appendChild(block);
-      });
-    }
-
-    function renderChildLists() {
-      const container = document.getElementById("childListsContainer");
-      container.innerHTML = "";
-
-      if (!appState.listesEnfants.length) {
-        container.innerHTML = `
-          <div class="card empty-state">
-            🎁 Aucune liste d'enfant publiée pour l'instant.<br/>
-            Dépliez le bloc ci-dessus pour partager un texte ou un lien.
-          </div>`;
-        return;
-      }
-
-      appState.listesEnfants.forEach(entry => {
-        const safeUrl = normalizeUrl(entry.Lien_Web);
-        const card = document.createElement("div");
-        card.className = "kid-card";
-        card.innerHTML = `
-          <div class="kid-name">🧸 ${escapeHtml(entry.Enfant)}</div>
-          <div class="entry-sub">Publié par ${escapeHtml(entry.Foyer_Publie || "Famille")}</div>
-          ${entry.Note_Prise ? `<div class="kid-taken">✓ ${escapeHtml(entry.Note_Prise)}</div>` : ""}
-          ${entry.Liste_Texte ? `<div class="kid-wish-text">${escapeHtml(entry.Liste_Texte)}</div>` : ""}
-          <div class="kid-footer">
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              ${safeUrl ? `<a class="btn btn-pine" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">🔗 Ouvrir le lien</a>` : ""}
-              <button type="button" class="btn btn-soft" onclick="pulseBtn(this); copyKidList('${escapeHtml(entry.ID)}')">📋 Copier</button>
-            </div>
-            <div class="action-group">
-              <button type="button" class="icon-action" title="Modifier" onclick="openEditChild('${escapeHtml(entry.ID)}')">✏️</button>
-              <button type="button" class="icon-action delete" title="Supprimer" onclick="deleteChildList('${escapeHtml(entry.ID)}')">🗑️</button>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-  </script>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="topbar-pill">🎄 24 Décembre • Ingré</div>
+<h1>Réveillon en Famille</h1>
+<p>Présences, chaises, cadeaux adultes (~10 €) &amp; listes des enfants</p>
+</div>
+</header>
+
+<main class="shell">
+
+<!-- Sélection du foyer -->
+<section class="card">
+<div class="identity-bar">
+<span class="card-title">👨‍👩‍👧‍👦 Mon foyer</span>
+<span class="identity-status empty" id="foyerBadge">Non sélectionné</span>
+<button type="button" class="btn btn-soft" id="refreshBtn" onclick="loadData(true)">🔄 Sync</button>
+</div>
+<label for="foyerSelect">Choisissez votre foyer pour enregistrer et mettre à jour vos infos</label>
+<select id="foyerSelect" onchange="onSelectFoyer()">
+<option value="">-- Sélectionner mon foyer --</option>
+</select>
+</section>
+
+<!-- Indicateurs essentiels -->
+<section class="kpi-row" aria-label="Indicateurs de la soirée">
+<div class="kpi-card">
+<div class="kpi-emoji">🥂</div>
+<div class="kpi-value" id="kpiConvives">0</div>
+<div class="kpi-label">Convives</div>
+<div class="kpi-sub" id="kpiConvivesDetail">0 ad. • 0 enf.</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-emoji">🎁</div>
+<div class="kpi-value" id="kpiCadeaux">0</div>
+<div class="kpi-label">Cadeaux ~10 €</div>
+<div class="kpi-sub">Adultes présents</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-emoji">🪑</div>
+<div class="kpi-value" id="kpiChaisesManquantes">0</div>
+<div class="kpi-label">Chaises à trouver</div>
+<div class="kpi-sub" id="kpiChaisesDetail">0 / 0 apportées</div>
+</div>
+</section>
+
+<!-- Navigation -->
+<nav class="nav-tabs" role="tablist">
+<button type="button" class="nav-tab active" id="tabContrib" onclick="switchTab('contrib')">🍽️ Apéro &amp; Déco</button>
+<button type="button" class="nav-tab" id="tabPresence" onclick="switchTab('presence')">✅ Présences</button>
+<button type="button" class="nav-tab" id="tabEnfants" onclick="switchTab('enfants')">🧸 Listes Enfants</button>
+</nav>
+
+<!-- ONGLET 1 : CONTRIBUTIONS -->
+<section id="panelContrib">
+<div class="card">
+<div class="card-title">➕ Ajouter une contribution</div>
+<div class="grid-2">
+<div>
+<label for="catSelect">Catégorie</label>
+<select id="catSelect">
+<option value="🥂 À boire">🥂 À boire</option>
+<option value="🍢 Salé (apéro)">🍢 Salé (apéro)</option>
+<option value="🍰 Sucré / Dessert">🍰 Sucré / Dessert</option>
+<option value="🪑 Mobilier (chaises…)">🪑 Mobilier (chaises…)</option>
+<option value="✨ Accessoires & Déco">✨ Accessoires &amp; Déco</option>
+</select>
+</div>
+<div>
+<label for="qtyInput">Quantité</label>
+<input type="number" id="qtyInput" value="1" min="1" max="100" />
+</div>
+</div>
+<div style="margin-bottom: 12px;">
+<label for="articleInput">Ce que vous apportez</label>
+<input type="text" id="articleInput" placeholder="Ex : 2 bouteilles de crémant, verrines, nappe..." />
+</div>
+<button type="button" class="btn btn-primary" onclick="addContribution()">Ajouter à la liste</button>
+</div>
+
+<div class="filter-strip" id="filterStrip">
+<button type="button" class="chip active" onclick="setFilter('ALL', this)">Tout</button>
+<button type="button" class="chip" onclick="setFilter('MINE', this)">⭐ Mon foyer</button>
+<button type="button" class="chip" onclick="setFilter('🥂 À boire', this)">🥂 Boissons</button>
+<button type="button" class="chip" onclick="setFilter('🍢 Salé (apéro)', this)">🍢 Salé</button>
+<button type="button" class="chip" onclick="setFilter('🍰 Sucré / Dessert', this)">🍰 Sucré</button>
+<button type="button" class="chip" onclick="setFilter('🪑 Mobilier (chaises…)', this)">🪑 Mobilier</button>
+<button type="button" class="chip" onclick="setFilter('✨ Accessoires & Déco', this)">✨ Déco</button>
+</div>
+
+<div id="contributionsList"></div>
+</section>
+
+<!-- ONGLET 2 : PRÉSENCES, CHAISES & NOUVEL INVITÉ -->
+<section id="panelPresence" class="hidden">
+<div class="card">
+<div class="card-title">🎟️ Ma réponse &amp; mes chaises</div>
+<p class="card-note">
+Cadeau surprise (~10 €) : <strong>1 par adulte présent</strong>. Ajustez adultes, enfants et chaises proposées.
+</p>
+
+<div class="choice-group">
+<button type="button" class="choice-btn" id="btnYes" onclick="setStatusChoice('Présent')">✅ Présent</button>
+<button type="button" class="choice-btn" id="btnMaybe" onclick="setStatusChoice('À confirmer')">❓ À confirmer</button>
+<button type="button" class="choice-btn" id="btnNo" onclick="setStatusChoice('Absent')">❌ Absent</button>
+</div>
+
+<div class="grid-3">
+<div>
+<label for="adultesInput">Adultes (= cadeaux)</label>
+<input type="number" id="adultesInput" min="0" max="15" value="1" />
+</div>
+<div>
+<label for="enfantsInput">Enfants</label>
+<input type="number" id="enfantsInput" min="0" max="15" value="0" />
+</div>
+<div>
+<label for="chaisesInput">Chaises apportées</label>
+<input type="number" id="chaisesInput" min="0" max="30" value="0" />
+</div>
+</div>
+
+<div style="margin-bottom: 12px;">
+<label for="noteInput">Remarque (optionnel)</label>
+<input type="text" id="noteInput" placeholder="Ex : arrivée vers 19h30, 2 chaises pliantes..." />
+</div>
+
+<button type="button" class="btn btn-primary" onclick="savePresence()">Enregistrer ma réponse</button>
+</div>
+
+<div class="card">
+<div class="card-title">🪑 Bilan des chaises</div>
+<div id="chairsAlert" class="chairs-alert warn">Calcul en cours…</div>
+<div id="chairsContributors" class="chair-chip-list"></div>
+</div>
+
+<div class="card">
+<div class="card-title">➕ Ajouter un nouvel invité</div>
+<p class="card-note">Ajoutez un foyer solo ou en couple, avec ou sans enfant.</p>
+<div class="grid-2">
+<div>
+<label for="guestPrenom">Prénom principal *</label>
+<input type="text" id="guestPrenom" placeholder="Ex : Camille" />
+</div>
+<div>
+<label for="guestConjoint">Conjoint(e) (optionnel)</label>
+<input type="text" id="guestConjoint" placeholder="Ex : Lucas" />
+</div>
+</div>
+<div class="grid-2">
+<div>
+<label for="guestEnfants">Nombre d'enfants</label>
+<input type="number" id="guestEnfants" min="0" max="15" value="0" />
+</div>
+<div>
+<label for="guestStatut">Statut</label>
+<select id="guestStatut">
+<option value="Présent">Présent</option>
+<option value="À confirmer">À confirmer</option>
+<option value="En attente">En attente</option>
+<option value="Absent">Absent</option>
+</select>
+</div>
+</div>
+<button type="button" class="btn btn-pine" style="width:100%; padding:11px;" onclick="addGuest()">
+Ajouter cet invité
+</button>
+</div>
+
+<div class="card">
+<div class="card-title">📋 Tous les foyers</div>
+<div id="foyersSummary"></div>
+</div>
+</section>
+
+<!-- ONGLET 3 : LISTES DES ENFANTS -->
+<section id="panelEnfants" class="hidden">
+<div class="card">
+<div class="card-title">🎁 Publier ou partager une liste d'enfant</div>
+<p class="card-note">
+Accès libre : chacun peut publier, compléter ou mettre à jour une liste (texte et/ou lien).
+</p>
+
+<div style="margin-bottom: 10px;">
+<label for="kidNameInput">Prénom de l'enfant *</label>
+<input type="text" id="kidNameInput" placeholder="Ex : Milo" />
+</div>
+
+<div style="margin-bottom: 10px;">
+<label for="kidTextInput">Idées / liste (texte)</label>
+<textarea id="kidTextInput" placeholder="Ex : jeu de société, livre, déguisement..."></textarea>
+</div>
+
+<div class="grid-2">
+<div>
+<label for="kidLinkInput">Lien web (facultatif)</label>
+<input type="url" id="kidLinkInput" placeholder="https://..." />
+</div>
+<div>
+<label for="kidTakenInput">Déjà pris / précision</label>
+<input type="text" id="kidTakenInput" placeholder="Ex : livre déjà prévu" />
+</div>
+</div>
+
+<button type="button" class="btn btn-primary" onclick="addChildList()">Publier la liste</button>
+</div>
+
+<div id="childListsContainer"></div>
+</section>
+
+</main>
+
+<!-- MODALE MODIFICATION CONTRIBUTION -->
+<div class="sheet-backdrop" id="modalContrib">
+<div class="sheet-panel">
+<div class="sheet-head">
+<strong>✏️ Modifier la contribution</strong>
+<button type="button" class="sheet-close" onclick="closeModal('modalContrib')">✕</button>
+</div>
+<input type="hidden" id="editContribId" />
+<div style="margin-bottom: 10px;">
+<label for="editContribFoyer">Foyer</label>
+<select id="editContribFoyer"></select>
+</div>
+<div class="grid-2">
+<div>
+<label for="editContribCat">Catégorie</label>
+<select id="editContribCat">
+<option value="🥂 À boire">🥂 À boire</option>
+<option value="🍢 Salé (apéro)">🍢 Salé (apéro)</option>
+<option value="🍰 Sucré / Dessert">🍰 Sucré / Dessert</option>
+<option value="🪑 Mobilier (chaises…)">🪑 Mobilier (chaises…)</option>
+<option value="✨ Accessoires & Déco">✨ Accessoires &amp; Déco</option>
+</select>
+</div>
+<div>
+<label for="editContribQty">Quantité</label>
+<input type="number" id="editContribQty" min="1" max="100" />
+</div>
+</div>
+<div style="margin-bottom: 14px;">
+<label for="editContribArticle">Article</label>
+<input type="text" id="editContribArticle" />
+</div>
+<button type="button" class="btn btn-primary" onclick="saveEditContrib()">Enregistrer</button>
+</div>
+</div>
+
+<!-- MODALE MODIFICATION LISTE ENFANT -->
+<div class="sheet-backdrop" id="modalChild">
+<div class="sheet-panel">
+<div class="sheet-head">
+<strong>✏️ Modifier la liste enfant</strong>
+<button type="button" class="sheet-close" onclick="closeModal('modalChild')">✕</button>
+</div>
+<input type="hidden" id="editChildId" />
+<div style="margin-bottom: 10px;">
+<label for="editChildName">Prénom de l'enfant</label>
+<input type="text" id="editChildName" />
+</div>
+<div style="margin-bottom: 10px;">
+<label for="editChildText">Idées / liste (texte)</label>
+<textarea id="editChildText"></textarea>
+</div>
+<div class="grid-2">
+<div>
+<label for="editChildLink">Lien web</label>
+<input type="url" id="editChildLink" />
+</div>
+<div>
+<label for="editChildTaken">Déjà pris / précision</label>
+<input type="text" id="editChildTaken" />
+</div>
+</div>
+<button type="button" class="btn btn-primary" onclick="saveEditChild()">Enregistrer</button>
+</div>
+</div>
+
+<div class="snackbar" id="snackbar"></div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzW2emyVwaX6LRehD8gFv1qaspFJLy5kAaipExGdBDJthALb6Fyos5zr7klEzsnvFj-PA/exec";
+const CACHE_KEY = "noel24_ingre_cache_v4";
+const FOYER_KEY = "noel24_ingre_foyer";
+
+const INITIAL_FOYERS = [
+{ Foyer: "Charlotte & Mathieu", Statut: "Présent", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "Hôtes à Ingré" },
+{ Foyer: "Mamie Colette & Régis", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Isabelle (maman de Charlotte)", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Richard & Isabelle Defreitas", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Mamie Sylvie", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Papy Michel & Isabelle Votelet", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Amélia", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Mélanie", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Thomas Moret", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Amélie & Joy", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Parrain & Marraine", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Chloé", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Élise", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
+{ Foyer: "Olivier", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" }
+];
+
+const CATEGORIES = [
+🥂 À boire,
+🍢 Salé (apéro),
+🍰 Sucré / Dessert,
+🪑 Mobilier (chaises…),
+✨ Accessoires & Déco
+];
+
+const appState = {
+selectedFoyer: localStorage.getItem(FOYER_KEY) || "",
+filter: "ALL",
+statusChoice: "Présent",
+foyers: structuredCloneSafe(INITIAL_FOYERS),
+contributions: [],
+listesEnfants: []
+};
+
+function structuredCloneSafe(obj) {
+return JSON.parse(JSON.stringify(obj));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+const cached = readCache();
+if (cached) {
+if (Array.isArray(cached.foyers) && cached.foyers.length) appState.foyers = cached.foyers;
+if (Array.isArray(cached.contributions)) appState.contributions = cached.contributions;
+if (Array.isArray(cached.listesEnfants)) appState.listesEnfants = cached.listesEnfants;
+}
+renderFoyerSelectors();
+syncFoyerBadge();
+syncPresenceInputs();
+renderAll();
+loadData(false);
+});
+
+function readCache() {
+try {
+return JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+} catch {
+return null;
+}
+}
+
+function writeCache() {
+try {
+localStorage.setItem(CACHE_KEY, JSON.stringify({
+foyers: appState.foyers,
+contributions: appState.contributions,
+listesEnfants: appState.listesEnfants
+}));
+} catch {
+// Ignorer si quota localStorage plein
+}
+}
+
+function notify(message) {
+const el = document.getElementById("snackbar");
+el.textContent = message;
+el.classList.add("show");
+clearTimeout(notify._timer);
+notify._timer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function escapeHtml(value) {
+return String(value ?? "")
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;");
+}
+
+function normalizeUrl(rawUrl) {
+const trimmed = String(rawUrl || "").trim();
+if (!trimmed) return "";
+if (/^https?:\/\//i.test(trimmed)) return trimmed;
+return "https://" + trimmed;
+}
+
+function renderFoyerSelectors() {
+const mainSel = document.getElementById("foyerSelect");
+const editSel = document.getElementById("editContribFoyer");
+const current = appState.selectedFoyer;
+
+mainSel.innerHTML = '<option value="">-- Sélectionner mon foyer --</option>';
+editSel.innerHTML = "";
+
+appState.foyers.forEach(f => {
+const o1 = document.createElement("option");
+o1.value = f.Foyer;
+o1.textContent = f.Foyer;
+mainSel.appendChild(o1);
+
+const o2 = document.createElement("option");
+o2.value = f.Foyer;
+o2.textContent = f.Foyer;
+editSel.appendChild(o2);
+});
+
+if (current && appState.foyers.some(f => f.Foyer === current)) {
+mainSel.value = current;
+} else if (current) {
+appState.selectedFoyer = "";
+localStorage.removeItem(FOYER_KEY);
+}
+}
+
+function syncFoyerBadge() {
+const badge = document.getElementById("foyerBadge");
+if (appState.selectedFoyer) {
+badge.textContent = "✓ " + appState.selectedFoyer;
+badge.classList.remove("empty");
+} else {
+badge.textContent = "Non sélectionné";
+badge.classList.add("empty");
+}
+}
+
+function onSelectFoyer() {
+appState.selectedFoyer = document.getElementById("foyerSelect").value;
+if (appState.selectedFoyer) {
+localStorage.setItem(FOYER_KEY, appState.selectedFoyer);
+} else {
+localStorage.removeItem(FOYER_KEY);
+}
+syncFoyerBadge();
+syncPresenceInputs();
+renderAll();
+}
+
+function switchTab(tabName) {
+const map = {
+contrib: ["panelContrib", "tabContrib"],
+presence: ["panelPresence", "tabPresence"],
+enfants: ["panelEnfants", "tabEnfants"]
+};
+Object.entries(map).forEach(([key, [panelId, btnId]]) => {
+const active = key === tabName;
+document.getElementById(panelId).classList.toggle("hidden", !active);
+document.getElementById(btnId).classList.toggle("active", active);
+});
+}
+
+async function loadData(showFeedback = false) {
+const btn = document.getElementById("refreshBtn");
+if (btn) btn.disabled = true;
+try {
+const res = await fetch(SCRIPT_URL, { method: "GET", cache: "no-store" });
+const data = await res.json();
+if (data && data.status === "ok") {
+if (Array.isArray(data.foyers) && data.foyers.length > 0) {
+appState.foyers = data.foyers;
+}
+appState.contributions = Array.isArray(data.contributions) ? data.contributions : [];
+appState.listesEnfants = Array.isArray(data.listesEnfants) ? data.listesEnfants : [];
+writeCache();
+renderFoyerSelectors();
+syncFoyerBadge();
+syncPresenceInputs();
+renderAll();
+if (showFeedback) notify("🔄 Données synchronisées");
+}
+} catch (err) {
+console.error("Erreur chargement Google Sheet:", err);
+if (showFeedback) notify("⚠️ Connexion impossible, cache affiché");
+} finally {
+if (btn) btn.disabled = false;
+}
+}
+
+async function sendAction(payload) {
+writeCache();
+try {
+await fetch(SCRIPT_URL, {
+method: "POST",
+mode: "no-cors",
+headers: { "Content-Type": "text/plain;charset=utf-8" },
+body: JSON.stringify(payload)
+});
+setTimeout(() => loadData(false), 1000);
+} catch (err) {
+console.error("Erreur envoi Google Sheet:", err);
+notify("⚠️ Envoi différé : vérifiez la connexion");
+}
+}
+
+function syncPresenceInputs() {
+if (!appState.selectedFoyer) return;
+const f = appState.foyers.find(x => x.Foyer === appState.selectedFoyer);
+if (!f) return;
+
+document.getElementById("adultesInput").value = Number(f.Adultes ?? 1);
+document.getElementById("enfantsInput").value = Number(f.Enfants ?? 0);
+document.getElementById("chaisesInput").value = Number(f.Chaises_Apportees ?? 0);
+document.getElementById("noteInput").value = f.Note || "";
+
+const st = f.Statut === "En attente" ? "Présent" : (f.Statut || "Présent");
+setStatusChoice(st);
+}
+
+function setStatusChoice(status) {
+appState.statusChoice = status;
+document.getElementById("btnYes").className = "choice-btn" + (status === "Présent" ? " selected-yes" : "");
+document.getElementById("btnMaybe").className = "choice-btn" + (status === "À confirmer" ? " selected-maybe" : "");
+document.getElementById("btnNo").className = "choice-btn" + (status === "Absent" ? " selected-no" : "");
+}
+
+async function savePresence() {
+if (!appState.selectedFoyer) {
+notify("👆 Sélectionnez d'abord votre foyer en haut");
+document.getElementById("foyerSelect").focus();
+return;
+}
+
+const adultes = Math.max(0, parseInt(document.getElementById("adultesInput").value || "0", 10));
+const enfants = Math.max(0, parseInt(document.getElementById("enfantsInput").value || "0", 10));
+const chaisesApportees = Math.max(0, parseInt(document.getElementById("chaisesInput").value || "0", 10));
+const note = document.getElementById("noteInput").value.trim();
+
+const target = appState.foyers.find(x => x.Foyer === appState.selectedFoyer);
+if (target) {
+target.Statut = appState.statusChoice;
+target.Adultes = adultes;
+target.Enfants = enfants;
+target.Chaises_Apportees = chaisesApportees;
+target.Note = note;
+}
+
+renderAll();
+notify("✅ Présence enregistrée");
+
+await sendAction({
+action: "update_presence",
+foyer: appState.selectedFoyer,
+statut: appState.statusChoice,
+adultes,
+enfants,
+chaisesApportees,
+note
+});
+}
+
+async function addGuest() {
+const prenomPrincipal = document.getElementById("guestPrenom").value.trim();
+const prenomConjoint = document.getElementById("guestConjoint").value.trim();
+const nbEnfants = Math.max(0, parseInt(document.getElementById("guestEnfants").value || "0", 10));
+const statut = document.getElementById("guestStatut").value || "En attente";
+
+if (!prenomPrincipal) {
+notify("✍️ Indiquez au moins un prénom");
+document.getElementById("guestPrenom").focus();
+return;
+}
+
+const label = prenomConjoint ? `${prenomPrincipal} & ${prenomConjoint}` : prenomPrincipal;
+const adultes = prenomConjoint ? 2 : 1;
+
+if (!appState.foyers.some(f => f.Foyer === label)) {
+appState.foyers.push({
+ID_Foyer: "FOY_" + Date.now(),
+Foyer: label,
+Statut: statut,
+Adultes: adultes,
+Enfants: nbEnfants,
+Chaises_Apportees: 0,
+Note: ""
+});
+}
+
+appState.selectedFoyer = label;
+localStorage.setItem(FOYER_KEY, label);
+document.getElementById("guestPrenom").value = "";
+document.getElementById("guestConjoint").value = "";
+document.getElementById("guestEnfants").value = "0";
+
+renderFoyerSelectors();
+syncFoyerBadge();
+syncPresenceInputs();
+renderAll();
+notify("🎉 Invité ajouté : " + label);
+
+await sendAction({
+action: "add_foyer",
+prenomPrincipal,
+prenomConjoint,
+nbEnfants,
+statut,
+chaisesApportees: 0,
+note: ""
+});
+}
+
+async function addContribution() {
+if (!appState.selectedFoyer) {
+notify("👆 Sélectionnez d'abord votre foyer en haut");
+document.getElementById("foyerSelect").focus();
+return;
+}
+
+const categorie = document.getElementById("catSelect").value;
+const quantite = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10));
+const article = document.getElementById("articleInput").value.trim();
+
+if (!article) {
+notify("✍️ Précisez ce que vous apportez");
+document.getElementById("articleInput").focus();
+return;
+}
+
+const tempId = "ITEM_" + Date.now();
+appState.contributions.push({
+ID: tempId,
+Foyer: appState.selectedFoyer,
+Categorie: categorie,
+Article: article,
+Quantite: quantite
+});
+
+document.getElementById("articleInput").value = "";
+document.getElementById("qtyInput").value = "1";
+renderAll();
+notify("🍽️ Ajouté à la liste");
+
+await sendAction({
+action: "add_item",
+foyer: appState.selectedFoyer,
+categorie,
+article,
+quantite
+});
+}
+
+function openEditContrib(id) {
+const item = appState.contributions.find(x => String(x.ID) === String(id));
+if (!item) return;
+document.getElementById("editContribId").value = item.ID;
+document.getElementById("editContribFoyer").value = item.Foyer;
+document.getElementById("editContribCat").value = item.Categorie;
+document.getElementById("editContribQty").value = Number(item.Quantite || 1);
+document.getElementById("editContribArticle").value = item.Article || "";
+openModal("modalContrib");
+}
+
+async function saveEditContrib() {
+const id = document.getElementById("editContribId").value;
+const foyer = document.getElementById("editContribFoyer").value;
+const categorie = document.getElementById("editContribCat").value;
+const quantite = Math.max(1, parseInt(document.getElementById("editContribQty").value || "1", 10));
+const article = document.getElementById("editContribArticle").value.trim();
+
+if (!article) {
+notify("✍️ Le libellé ne peut pas être vide");
+return;
+}
+
+const item = appState.contributions.find(x => String(x.ID) === String(id));
+if (item) {
+item.Foyer = foyer;
+item.Categorie = categorie;
+item.Quantite = quantite;
+item.Article = article;
+}
+
+closeModal("modalContrib");
+renderAll();
+notify("✏️ Modification enregistrée");
+
+await sendAction({
+action: "update_item",
+id,
+foyer,
+categorie,
+article,
+quantite
+});
+}
+
+async function deleteContrib(id) {
+if (!confirm("Supprimer cette contribution ?")) return;
+appState.contributions = appState.contributions.filter(x => String(x.ID) !== String(id));
+renderAll();
+notify("🗑️ Contribution supprimée");
+
+await sendAction({
+action: "delete_item",
+id
+});
+}
+
+function setFilter(filterKey, chipBtn) {
+appState.filter = filterKey;
+document.querySelectorAll("#filterStrip .chip").forEach(c => c.classList.remove("active"));
+chipBtn.classList.add("active");
+renderContributions();
+}
+
+async function addChildList() {
+const enfant = document.getElementById("kidNameInput").value.trim();
+const listeTexte = document.getElementById("kidTextInput").value.trim();
+const lienWeb = normalizeUrl(document.getElementById("kidLinkInput").value);
+const notePrise = document.getElementById("kidTakenInput").value.trim();
+
+if (!enfant) {
+notify("✍️ Indiquez le prénom de l'enfant");
+document.getElementById("kidNameInput").focus();
+return;
+}
+if (!listeTexte && !lienWeb) {
+notify("✍️ Ajoutez une liste texte ou un lien web");
+return;
+}
+
+const foyerPublie = appState.selectedFoyer || "Famille";
+appState.listesEnfants.push({
+ID: "LIST_" + Date.now(),
+Enfant: enfant,
+Foyer_Publie: foyerPublie,
+Liste_Texte: listeTexte,
+Lien_Web: lienWeb,
+Note_Prise: notePrise
+});
+
+document.getElementById("kidNameInput").value = "";
+document.getElementById("kidTextInput").value = "";
+document.getElementById("kidLinkInput").value = "";
+document.getElementById("kidTakenInput").value = "";
+
+renderChildLists();
+notify("🧸 Liste enfant publiée");
+
+await sendAction({
+action: "add_child_list",
+enfant,
+foyerPublie,
+listeTexte,
+lienWeb,
+notePrise
+});
+}
+
+function openEditChild(id) {
+const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
+if (!entry) return;
+document.getElementById("editChildId").value = entry.ID;
+document.getElementById("editChildName").value = entry.Enfant || "";
+document.getElementById("editChildText").value = entry.Liste_Texte || "";
+document.getElementById("editChildLink").value = entry.Lien_Web || "";
+document.getElementById("editChildTaken").value = entry.Note_Prise || "";
+openModal("modalChild");
+}
+
+async function saveEditChild() {
+const id = document.getElementById("editChildId").value;
+const enfant = document.getElementById("editChildName").value.trim();
+const listeTexte = document.getElementById("editChildText").value.trim();
+const lienWeb = normalizeUrl(document.getElementById("editChildLink").value);
+const notePrise = document.getElementById("editChildTaken").value.trim();
+
+if (!enfant) {
+notify("✍️ Le prénom de l'enfant est requis");
+return;
+}
+
+const foyerPublie = appState.selectedFoyer || "Famille";
+const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
+if (entry) {
+entry.Enfant = enfant;
+entry.Foyer_Publie = foyerPublie;
+entry.Liste_Texte = listeTexte;
+entry.Lien_Web = lienWeb;
+entry.Note_Prise = notePrise;
+}
+
+closeModal("modalChild");
+renderChildLists();
+notify("✏️ Liste enfant mise à jour");
+
+await sendAction({
+action: "update_child_list",
+id,
+enfant,
+foyerPublie,
+listeTexte,
+lienWeb,
+notePrise
+});
+}
+
+async function deleteChildList(id) {
+if (!confirm("Supprimer cette liste enfant ?")) return;
+appState.listesEnfants = appState.listesEnfants.filter(x => String(x.ID) !== String(id));
+renderChildLists();
+notify("🗑️ Liste supprimée");
+
+await sendAction({
+action: "delete_child_list",
+id
+});
+}
+
+function copyKidList(id) {
+const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
+if (!entry) return;
+const parts = [`Liste de ${entry.Enfant}`];
+if (entry.Liste_Texte) parts.push(entry.Liste_Texte);
+if (entry.Lien_Web) parts.push("Lien : " + entry.Lien_Web);
+if (entry.Note_Prise) parts.push("Note : " + entry.Note_Prise);
+const text = parts.join("\n");
+
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text)
+.then(() => notify("📋 Liste copiée"))
+.catch(() => fallbackCopy(text));
+} else {
+fallbackCopy(text);
+}
+}
+
+function fallbackCopy(text) {
+const ta = document.createElement("textarea");
+ta.value = text;
+document.body.appendChild(ta);
+ta.select();
+try {
+document.execCommand("copy");
+notify("📋 Liste copiée");
+} catch {
+notify("Impossible de copier automatiquement");
+}
+document.body.removeChild(ta);
+}
+
+function openModal(modalId) {
+document.getElementById(modalId).classList.add("open");
+}
+
+function closeModal(modalId) {
+document.getElementById(modalId).classList.remove("open");
+}
+
+function computeMetrics() {
+let adultesPresents = 0;
+let enfantsPresents = 0;
+let chaisesApportees = 0;
+const chairContributors = [];
+
+appState.foyers.forEach(f => {
+const ad = Math.max(0, Number(f.Adultes || 0));
+const enf = Math.max(0, Number(f.Enfants || 0));
+const ch = Math.max(0, Number(f.Chaises_Apportees || 0));
+
+if (f.Statut === "Présent") {
+adultesPresents += ad;
+enfantsPresents += enf;
+}
+if (ch > 0) {
+chaisesApportees += ch;
+chairContributors.push(`${f.Foyer} (${ch})`);
+}
+});
+
+const convivesConfirmes = adultesPresents + enfantsPresents;
+const cadeauxAdultes = adultesPresents;
+const chaisesManquantes = Math.max(0, convivesConfirmes - chaisesApportees);
+
+return {
+adultesPresents,
+enfantsPresents,
+convivesConfirmes,
+cadeauxAdultes,
+chaisesApportees,
+chaisesManquantes,
+chairContributors
+};
+}
+
+function renderAll() {
+const m = computeMetrics();
+renderKpis(m);
+renderChairsSection(m);
+renderFoyersSummary();
+renderContributions();
+renderChildLists();
+}
+
+function renderKpis(m) {
+document.getElementById("kpiConvives").textContent = m.convivesConfirmes;
+document.getElementById("kpiConvivesDetail").textContent = `${m.adultesPresents} ad. • ${m.enfantsPresents} enf.`;
+document.getElementById("kpiCadeaux").textContent = m.cadeauxAdultes;
+
+const chairsVal = document.getElementById("kpiChaisesManquantes");
+chairsVal.textContent = m.chaisesManquantes;
+chairsVal.className = "kpi-value " + (m.chaisesManquantes === 0 && m.convivesConfirmes > 0 ? "is-ok" : (m.chaisesManquantes > 0 ? "is-warn" : ""));
+
+document.getElementById("kpiChaisesDetail").textContent = `${m.chaisesApportees} / ${m.convivesConfirmes} apportées`;
+}
+
+function renderChairsSection(m) {
+const alertBox = document.getElementById("chairsAlert");
+const listBox = document.getElementById("chairsContributors");
+
+if (m.convivesConfirmes === 0) {
+alertBox.className = "chairs-alert warn";
+alertBox.innerHTML = "<span>🪑 Aucun convive confirmé pour l'instant</span><span>0 manquant</span>";
+} else if (m.chaisesManquantes === 0) {
+alertBox.className = "chairs-alert ok";
+alertBox.innerHTML = `<span>✅ Compte bon : ${m.chaisesApportees} chaises pour ${m.convivesConfirmes} convives</span><span>0 manquant</span>`;
+} else {
+alertBox.className = "chairs-alert warn";
+alertBox.innerHTML = `<span>⚠️ Il manque ${m.chaisesManquantes} chaise${m.chaisesManquantes > 1 ? "s" : ""}</span><span>${m.chaisesApportees} / ${m.convivesConfirmes}</span>`;
+}
+
+if (m.chairContributors.length === 0) {
+listBox.innerHTML = '<span class="foyer-desc">Aucune chaise annoncée pour le moment.</span>';
+} else {
+listBox.innerHTML = m.chairContributors
+.map(c => `<span class="chair-chip">🪑 ${escapeHtml(c)}</span>`)
+.join("");
+}
+}
+
+function renderFoyersSummary() {
+const container = document.getElementById("foyersSummary");
+container.innerHTML = "";
+
+appState.foyers.forEach(f => {
+const ad = Number(f.Adultes || 0);
+const enf = Number(f.Enfants || 0);
+const ch = Number(f.Chaises_Apportees || 0);
+const st = f.Statut || "En attente";
+
+let tagClass = "tag-wait";
+let tagLabel = "⏳ En attente";
+if (st === "Présent") {
+tagClass = "tag-yes";
+tagLabel = `✅ Présent (${ad + enf})`;
+} else if (st === "À confirmer") {
+tagClass = "tag-maybe";
+tagLabel = "❓ À confirmer";
+} else if (st === "Absent") {
+tagClass = "tag-no";
+tagLabel = "❌ Absent";
+}
+
+const detailParts = [];
+if (st !== "Absent") {
+detailParts.push(`${ad} ad. (${ad} cadeau${ad > 1 ? "x" : ""})`);
+if (enf > 0) detailParts.push(`${enf} enf.`);
+} else {
+detailParts.push("Absent");
+}
+if (ch > 0) detailParts.push(`${ch} chaise${ch > 1 ? "s" : ""}`);
+if (f.Note) detailParts.push(f.Note);
+
+const row = document.createElement("div");
+row.className = "foyer-item";
+row.innerHTML = `
+<div>
+<div class="foyer-title">${escapeHtml(f.Foyer)}</div>
+<div class="foyer-desc">${escapeHtml(detailParts.join(" • "))}</div>
+</div>
+<span class="status-tag ${tagClass}">${tagLabel}</span>
+`;
+container.appendChild(row);
+});
+}
+
+function renderContributions() {
+const container = document.getElementById("contributionsList");
+container.innerHTML = "";
+
+const filtered = appState.contributions.filter(item => {
+if (appState.filter === "ALL") return true;
+if (appState.filter === "MINE") return item.Foyer === appState.selectedFoyer;
+return item.Categorie === appState.filter;
+});
+
+if (filtered.length === 0) {
+container.innerHTML = `
+<div class="card empty-state">
+Aucun élément dans cette vue pour le moment.<br/>
+Ajoutez ce que vous prévoyez d'apporter !
+</div>`;
+return;
+}
+
+CATEGORIES.forEach(cat => {
+const items = filtered.filter(i => i.Categorie === cat);
+if (!items.length) return;
+
+const block = document.createElement("div");
+block.className = "section-block";
+block.innerHTML = `<div class="section-label"><span>${escapeHtml(cat)}</span><span>${items.length}</span></div>`;
+
+items.forEach(it => {
+const mine = appState.selectedFoyer && it.Foyer === appState.selectedFoyer;
+const card = document.createElement("div");
+card.className = "entry-card" + (mine ? " is-mine" : "");
+card.innerHTML = `
+<div>
+<div class="entry-title">
+<span class="qty-badge">×${escapeHtml(it.Quantite || 1)}</span>
+${escapeHtml(it.Article)}
+</div>
+<div class="entry-sub">${mine ? "⭐ " : ""}${escapeHtml(it.Foyer)}</div>
+</div>
+<div class="action-group">
+<button type="button" class="icon-action" title="Modifier" onclick="openEditContrib('${escapeHtml(it.ID)}')">✏️</button>
+<button type="button" class="icon-action delete" title="Supprimer" onclick="deleteContrib('${escapeHtml(it.ID)}')">🗑️</button>
+</div>
+`;
+block.appendChild(card);
+});
+
+container.appendChild(block);
+});
+}
+
+function renderChildLists() {
+const container = document.getElementById("childListsContainer");
+container.innerHTML = "";
+
+if (!appState.listesEnfants.length) {
+container.innerHTML = `
+<div class="card empty-state">
+Aucune liste d'enfant publiée pour l'instant.<br/>
+Utilisez le formulaire ci-dessus pour partager un texte ou un lien.
+</div>`;
+return;
+}
+
+appState.listesEnfants.forEach(entry => {
+const safeUrl = normalizeUrl(entry.Lien_Web);
+const card = document.createElement("div");
+card.className = "kid-card";
+card.innerHTML = `
+<div class="kid-name">🧸 ${escapeHtml(entry.Enfant)}</div>
+<div class="entry-sub">Publié par ${escapeHtml(entry.Foyer_Publie || "Famille")}</div>
+${entry.Note_Prise ? `<div class="kid-taken">✓ ${escapeHtml(entry.Note_Prise)}</div>` : ""}
+${entry.Liste_Texte ? `<div class="kid-wish-text">${escapeHtml(entry.Liste_Texte)}</div>` : ""}
+<div class="kid-footer">
+<div style="display:flex; flex-wrap:wrap; gap:8px;">
+${safeUrl ? `<a class="btn btn-pine" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">🔗 Ouvrir le lien</a>` : ""}
+<button type="button" class="btn btn-soft" onclick="copyKidList('${escapeHtml(entry.ID)}')">📋 Copier</button>
+</div>
+<div class="action-group">
+<button type="button" class="icon-action" title="Modifier" onclick="openEditChild('${escapeHtml(entry.ID)}')">✏️</button>
+<button type="button" class="icon-action delete" title="Supprimer" onclick="deleteChildList('${escapeHtml(entry.ID)}')">🗑️</button>
+</div>
+</div>
+`;
+container.appendChild(card);
+});
+}
+</script>
 </body>
 </html>
