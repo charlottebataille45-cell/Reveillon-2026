@@ -1223,7 +1223,7 @@
     const appState = {
       selectedFoyer: localStorage.getItem(FOYER_KEY) || "",
       filter: "ALL",
-      statusChoice: "Présent",
+      statusChoice: "",
       foyers: cloneData(INITIAL_FOYERS),
       contributions: [],
       listesEnfants: []
@@ -1244,6 +1244,12 @@
       syncFoyerBadge();
       syncPresenceInputs();
       renderAll();
+      if (appState.selectedFoyer) {
+        const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
+        switchTab(foyer && foyer.Statut === "En attente" ? "presence" : "contrib");
+      } else {
+        switchTab("contrib");
+      }
       loadData(false);
     });
 
@@ -1327,9 +1333,20 @@
       syncFoyerBadge();
       syncPresenceInputs();
       renderAll();
+      const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
+      switchTab(foyer && foyer.Statut === "En attente" ? "presence" : "contrib");
     }
 
     function switchTab(tab) {
+      const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
+      if (!appState.selectedFoyer) {
+        notify("👆 Choisissez votre foyer en haut de la page");
+        document.getElementById("foyerSelect").focus();
+        tab = "contrib";
+      } else if (foyer && foyer.Statut === "En attente" && tab !== "presence") {
+        notify("✅ Déclarez d’abord vos présences pour continuer");
+        tab = "presence";
+      }
       const config = {
         contrib: ["panelContrib", "tabContrib"],
         presence: ["panelPresence", "tabPresence"],
@@ -1365,6 +1382,10 @@
       syncFoyerBadge();
       syncPresenceInputs();
       renderAll();
+      if (appState.selectedFoyer) {
+        const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
+        switchTab(foyer && foyer.Statut === "En attente" ? "presence" : "contrib");
+      }
     }
 
     async function loadData(showMsg = false) {
@@ -1529,7 +1550,7 @@
       document.getElementById("enfantsInput").value = Number(f.Enfants ?? 0);
       document.getElementById("chaisesInput").value = Number(f.Chaises_Apportees ?? 0);
       document.getElementById("noteInput").value = f.Note || "";
-      setStatusChoice(f.Statut === "En attente" ? "Présent" : (f.Statut || "Présent"));
+      setStatusChoice(["Présent", "À confirmer", "Absent"].includes(f.Statut) ? f.Statut : "");
     }
 
     function setStatusChoice(st) {
@@ -1549,14 +1570,19 @@
       const enfants = Number(document.getElementById("enfantsInput").value);
       const chaisesApportees = Number(document.getElementById("chaisesInput").value);
       const note = document.getElementById("noteInput").value.trim();
+      if (!["Présent", "À confirmer", "Absent"].includes(appState.statusChoice)) {
+        notify("⚠️ Choisissez votre réponse : présent, à confirmer ou absent");
+        return;
+      }
       if (![adultes, enfants, chaisesApportees].every(Number.isInteger) || adultes < 0 || adultes > 15 || enfants < 0 || enfants > 15 || chaisesApportees < 0 || chaisesApportees > 30 || note.length > 500) {
         notify("⚠️ Vérifiez adultes, enfants, chaises et remarque"); return;
       }
       const payload = { action: "update_presence", foyer: appState.selectedFoyer, statut: appState.statusChoice, adultes, enfants, chaisesApportees, note };
-      const f = appState.foyers.find(x => x.Foyer === appState.selectedFoyer);
-      if (f) Object.assign(f, { Statut: payload.statut, Adultes: adultes, Enfants: enfants, Chaises_Apportees: chaisesApportees, Note: note });
-      renderAll();
-      await sendAction(payload);
+      const ok = await sendAction(payload);
+      if (ok) {
+        const f = appState.foyers.find(x => x.Foyer === appState.selectedFoyer);
+        if (f && f.Statut !== "En attente") switchTab("contrib");
+      }
     }
 
     async function addGuest() {
@@ -1567,7 +1593,7 @@
       if (!prenomPrincipal) { notify("✍️ Indiquez un prénom"); document.getElementById("guestPrenom").focus(); return; }
       if (prenomPrincipal.length > 80 || prenomConjoint.length > 80 || !Number.isInteger(nbEnfants) || nbEnfants < 0 || nbEnfants > 15) { notify("⚠️ Vérifiez les prénoms et le nombre d’enfants"); return; }
       const label = prenomConjoint ? `${prenomPrincipal} & ${prenomConjoint}` : prenomPrincipal;
-      if (appState.foyers.some(f => f.Foyer === label)) { notify("Ce foyer existe déjà. Sélectionnez-le dans la liste."); appState.selectedFoyer = label; localStorage.setItem(FOYER_KEY, label); renderFoyerSelectors(); syncFoyerBadge(); syncPresenceInputs(); return; }
+      if (appState.foyers.some(f => f.Foyer === label)) { notify("Ce foyer existe déjà. Sélectionnez-le dans la liste."); return; }
       const baseline = { foyerCount: appState.foyers.filter(f => f.Foyer === label).length };
       appState.foyers.push({ ID_Foyer: "FOY_" + Date.now(), Foyer: label, Statut: statut, Adultes: prenomConjoint ? 2 : 1, Enfants: nbEnfants, Chaises_Apportees: 0, Note: "" });
       renderFoyerSelectors(); syncFoyerBadge(); renderAll();
