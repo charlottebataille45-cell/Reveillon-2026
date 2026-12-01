@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🎄 Réveillon du 24 Décembre à Ingré</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -837,6 +837,34 @@
         display: none;
       }
     }
+
+    /* Ergonomie renforcée : conserve la palette et les animations existantes */
+    body { font-size: 18px; }
+    .tab-btn { font-size: 1rem; min-height: 48px; padding: 10px 8px; white-space: normal; }
+    label { font-size: 1rem; margin-bottom: 7px; }
+    select, input[type="text"], input[type="number"], input[type="url"], textarea { font-size: 1.05rem; min-height: 48px; padding: 12px 14px; }
+    textarea { min-height: 110px; }
+    .btn { min-height: 48px; font-size: 1rem; padding: 12px 15px; }
+    .btn-cream-soft, .btn-crimson { min-height: 48px; font-size: 0.95rem; }
+    .status-choice { min-height: 52px; font-size: 0.95rem; }
+    .btn-icon, .icon-action, .modal-x { min-width: 48px; min-height: 48px; }
+    .quantity-stepper { display: grid; grid-template-columns: 48px minmax(0,1fr) 48px; gap: 6px; }
+    .quantity-stepper input { text-align: center; }
+    .qty-btn { border: 1px solid var(--line-cream); border-radius: 12px; background: var(--cream-soft); color: var(--ink-dark); font-size: 1.7rem; font-weight: 800; min-height: 48px; cursor: pointer; }
+    .quick-items { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+    .quick-items-label { font-size: 0.9rem; font-weight: 700; }
+    .quick-item { border: 1px solid var(--line-cream); background: var(--cream-soft); color: var(--ink-dark); border-radius: 999px; padding: 9px 13px; min-height: 44px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+    .kid-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; cursor: pointer; }
+    .kid-summary::-webkit-details-marker { display: none; }
+    .kid-summary-name { font-size: 1.15rem; font-weight: 800; }
+    .kid-summary-action { display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 800; color: var(--card-crimson); }
+    .kid-details[open] .kid-summary-action span { transform: rotate(180deg); }
+    .kid-details-content { padding-top: 12px; }
+    .kid-actions-main { display: flex; flex-wrap: wrap; gap: 8px; }
+    .del-text { color: #7d1820; }
+    button:disabled { opacity: 0.65; cursor: wait; }
+    .icon-action { border-radius: 12px; border: 1px solid var(--line-cream); background: var(--cream-soft); font-size: 1.1rem; cursor: pointer; }
+    @media (max-width: 390px) { .tabs-bar { gap: 4px; } .tab-btn { font-size: 0.88rem; padding: 8px 4px; } .grid-3 { gap: 6px; } }
   </style>
 </head>
 <body>
@@ -889,9 +917,9 @@
 
       <!-- Navigation -->
       <nav class="tabs-bar" role="tablist">
-        <button type="button" class="tab-btn active" id="tabContrib" onclick="switchTab('contrib')">🍽️ Apéro &amp; Déco</button>
-        <button type="button" class="tab-btn" id="tabPresence" onclick="switchTab('presence')">✅ Présences</button>
-        <button type="button" class="tab-btn" id="tabEnfants" onclick="switchTab('enfants')">🧸 Listes Enfants</button>
+        <button type="button" class="tab-btn active" id="tabContrib" role="tab" aria-selected="true" aria-controls="panelContrib" onclick="switchTab('contrib')">🍽️ Apéro &amp; Déco</button>
+        <button type="button" class="tab-btn" id="tabPresence" role="tab" aria-selected="false" aria-controls="panelPresence" onclick="switchTab('presence')">✅ Présences</button>
+        <button type="button" class="tab-btn" id="tabEnfants" role="tab" aria-selected="false" aria-controls="panelEnfants" onclick="switchTab('enfants')">🧸 Listes Enfants</button>
       </nav>
 
       <!-- ONGLET 1 : CONTRIBUTIONS -->
@@ -913,16 +941,27 @@
             </div>
             <div>
               <label for="qtyInput">Quantité</label>
-              <input type="number" id="qtyInput" value="1" min="1" max="100" />
+              <div class="quantity-stepper" aria-label="Choisir la quantité">
+                <button type="button" class="qty-btn" onclick="changeQuantity(-1)" aria-label="Diminuer la quantité">−</button>
+                <input type="number" id="qtyInput" value="1" min="1" max="100" inputmode="numeric" aria-label="Quantité" />
+                <button type="button" class="qty-btn" onclick="changeQuantity(1)" aria-label="Augmenter la quantité">+</button>
+              </div>
             </div>
           </div>
 
           <div style="margin-bottom: 12px;">
             <label for="articleInput">Article</label>
-            <input type="text" id="articleInput" placeholder="Ex : 2 bouteilles de crémant, verrines, nappe..." />
+            <input type="text" id="articleInput" maxlength="250" placeholder="Ex : 2 bouteilles de crémant, verrines, nappe..." />
           </div>
 
-          <button type="button" class="btn btn-gold" onclick="addContribution()">Ajouter à la liste</button>
+          <div class="quick-items" aria-label="Suggestions d’articles fréquents">
+            <span class="quick-items-label">Idées rapides :</span>
+            <button type="button" class="quick-item" onclick="setQuickArticle('Boissons')">Boissons</button>
+            <button type="button" class="quick-item" onclick="setQuickArticle('Chips / biscuits apéritif')">Apéritif</button>
+            <button type="button" class="quick-item" onclick="setQuickArticle('Dessert')">Dessert</button>
+            <button type="button" class="quick-item" onclick="setQuickArticle('Chaises')">Chaises</button>
+          </div>
+          <button type="button" class="btn btn-gold" onclick="addContribution()">Ajouter ma contribution</button>
         </div>
 
         <div class="chips-scroll" id="filterStrip">
@@ -969,7 +1008,7 @@
 
           <div style="margin-bottom: 12px;">
             <label for="noteInput">Remarque (optionnel)</label>
-            <input type="text" id="noteInput" placeholder="Ex : arrivée vers 19h30, 2 chaises pliantes..." />
+            <input type="text" id="noteInput" maxlength="500" placeholder="Ex : arrivée vers 19h30, 2 chaises pliantes..." />
           </div>
 
           <button type="button" class="btn btn-gold" onclick="savePresence()">Enregistrer ma réponse</button>
@@ -1030,12 +1069,12 @@
 
           <div style="margin-bottom: 10px;">
             <label for="kidNameInput">Prénom de l'enfant *</label>
-            <input type="text" id="kidNameInput" placeholder="Ex : Milo" />
+            <input type="text" id="kidNameInput" maxlength="80" placeholder="Ex : Milo" />
           </div>
 
           <div style="margin-bottom: 10px;">
             <label for="kidTextInput">Idées / liste (texte)</label>
-            <textarea id="kidTextInput" placeholder="Ex : jeu de société, livre, déguisement..."></textarea>
+            <textarea id="kidTextInput" maxlength="5000" placeholder="Ex : jeu de société, livre, déguisement..."></textarea>
           </div>
 
           <div class="grid-2">
@@ -1045,7 +1084,7 @@
             </div>
             <div>
               <label for="kidTakenInput">Déjà pris / précision</label>
-              <input type="text" id="kidTakenInput" placeholder="Ex : livre déjà prévu" />
+              <input type="text" id="kidTakenInput" maxlength="500" placeholder="Ex : livre déjà prévu" />
             </div>
           </div>
 
@@ -1154,6 +1193,9 @@
       "🪑 Mobilier (chaises…)",
       "✨ Accessoires & Déco"
     ];
+
+    const pendingActions = new Set();
+    let lastConfirmedData = null;
 
     const appState = {
       selectedFoyer: localStorage.getItem(FOYER_KEY) || "",
@@ -1274,36 +1316,110 @@
         const isAct = k === tab;
         document.getElementById(panelId).classList.toggle("hidden", !isAct);
         document.getElementById(btnId).classList.toggle("active", isAct);
+        document.getElementById(btnId).setAttribute("aria-selected", isAct ? "true" : "false");
       });
+    }
+
+    async function fetchServerData() {
+      const res = await fetch(SCRIPT_URL, { method: "GET", cache: "no-store" });
+      if (!res.ok) throw new Error("Lecture Google Sheets impossible");
+      const data = await res.json();
+      if (!data || data.status !== "ok") throw new Error("Réponse Google Sheets invalide");
+      return data;
+    }
+
+    function applyServerData(data) {
+      if (Array.isArray(data.foyers) && data.foyers.length) appState.foyers = data.foyers;
+      appState.contributions = Array.isArray(data.contributions) ? data.contributions : [];
+      appState.listesEnfants = Array.isArray(data.listesEnfants) ? data.listesEnfants : [];
+      lastConfirmedData = {
+        foyers: cloneData(appState.foyers),
+        contributions: cloneData(appState.contributions),
+        listesEnfants: cloneData(appState.listesEnfants)
+      };
+      writeCache();
+      renderFoyerSelectors();
+      syncFoyerBadge();
+      syncPresenceInputs();
+      renderAll();
     }
 
     async function loadData(showMsg = false) {
       const btn = document.getElementById("refreshBtn");
       if (btn) btn.disabled = true;
       try {
-        const res = await fetch(SCRIPT_URL, { method: "GET", cache: "no-store" });
-        const data = await res.json();
-        if (data && data.status === "ok") {
-          if (Array.isArray(data.foyers) && data.foyers.length) appState.foyers = data.foyers;
-          appState.contributions = Array.isArray(data.contributions) ? data.contributions : [];
-          appState.listesEnfants = Array.isArray(data.listesEnfants) ? data.listesEnfants : [];
-          writeCache();
-          renderFoyerSelectors();
-          syncFoyerBadge();
-          syncPresenceInputs();
-          renderAll();
-          if (showMsg) notify("🔄 Données synchronisées");
-        }
+        const data = await fetchServerData();
+        applyServerData(data);
+        if (showMsg) notify("🔄 Données synchronisées");
+        return data;
       } catch (e) {
         console.error(e);
-        if (showMsg) notify("⚠️ Hors ligne : cache affiché");
+        if (showMsg) notify("⚠️ Hors ligne : données locales affichées");
+        return null;
       } finally {
         if (btn) btn.disabled = false;
       }
     }
 
-    async function sendAction(payload) {
-      writeCache();
+    function actionKey(payload) {
+      return payload.action + ":" + String(payload.id || payload.foyer || payload.enfant || JSON.stringify(payload));
+    }
+
+    function actionButtonStart() {
+      const el = document.activeElement;
+      if (el && el.tagName === "BUTTON") {
+        return { el, text: el.textContent, disabled: el.disabled };
+      }
+      return null;
+    }
+
+    function verifyAction(payload, data, baseline = {}) {
+      const foyers = data.foyers || [];
+      const items = data.contributions || [];
+      const lists = data.listesEnfants || [];
+      const same = (a, b) => String(a ?? "") === String(b ?? "");
+      switch (payload.action) {
+        case "update_presence": {
+          const f = foyers.find(x => same(x.Foyer, payload.foyer));
+          return !!f && same(f.Statut, payload.statut) && Number(f.Adultes) === Number(payload.adultes) && Number(f.Enfants) === Number(payload.enfants) && Number(f.Chaises_Apportees) === Number(payload.chaisesApportees) && same(f.Note, payload.note);
+        }
+        case "add_foyer": {
+          const label = payload.prenomConjoint ? `${payload.prenomPrincipal} & ${payload.prenomConjoint}` : payload.prenomPrincipal;
+          return foyers.filter(x => same(x.Foyer, label) && Number(x.Enfants) === Number(payload.nbEnfants) && same(x.Statut, payload.statut)).length > (baseline.foyerCount || 0);
+        }
+        case "add_item":
+          return items.filter(x => same(x.Foyer, payload.foyer) && same(x.Categorie, payload.categorie) && same(x.Article, payload.article) && Number(x.Quantite) === Number(payload.quantite || 1)).length > (baseline.itemCount || 0);
+        case "update_item": {
+          const it = items.find(x => same(x.ID, payload.id));
+          return !!it && same(it.Foyer, payload.foyer) && same(it.Categorie, payload.categorie) && same(it.Article, payload.article) && Number(it.Quantite) === Number(payload.quantite || 1);
+        }
+        case "delete_item": return !items.some(x => same(x.ID, payload.id));
+        case "add_child_list":
+          return lists.filter(x => same(x.Enfant, payload.enfant) && same(x.Foyer_Publie, payload.foyerPublie) && same(x.Liste_Texte, payload.listeTexte) && same(x.Lien_Web, payload.lienWeb) && same(x.Note_Prise, payload.notePrise)).length > (baseline.listCount || 0);
+        case "update_child_list": {
+          const li = lists.find(x => same(x.ID, payload.id));
+          return !!li && same(li.Enfant, payload.enfant) && same(li.Foyer_Publie, payload.foyerPublie) && same(li.Liste_Texte, payload.listeTexte) && same(li.Lien_Web, payload.lienWeb) && same(li.Note_Prise, payload.notePrise);
+        }
+        case "delete_child_list": return !lists.some(x => same(x.ID, payload.id));
+        default: return false;
+      }
+    }
+
+    async function sendAction(payload, baseline = {}) {
+      const key = actionKey(payload);
+      if (pendingActions.has(key)) {
+        notify("⏳ Cette action est déjà en cours");
+        return false;
+      }
+      pendingActions.add(key);
+      const button = actionButtonStart();
+      if (button) {
+        button.el.disabled = true;
+        button.el.dataset.originalText = button.text;
+        button.el.textContent = "Envoi…";
+      }
+      notify("⏳ Enregistrement en cours…");
+      let postError = null;
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
@@ -1311,11 +1427,64 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        setTimeout(() => loadData(false), 1000);
       } catch (e) {
-        console.error(e);
-        notify("⚠️ Envoi en attente");
+        postError = e;
+        console.warn("POST non confirmé par le navigateur, vérification de la feuille…", e);
       }
+
+      // Le POST est opaque en no-cors : on confirme en relisant la feuille.
+      let confirmed = false;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        try {
+          const data = await fetchServerData();
+          if (verifyAction(payload, data, baseline)) {
+            applyServerData(data);
+            confirmed = true;
+            break;
+          }
+        } catch (e) {
+          console.warn("Relecture de confirmation impossible", e);
+        }
+        await new Promise(resolve => setTimeout(resolve, 700 + attempt * 250));
+      }
+
+      if (!confirmed) {
+        // Recharge la vérité serveur ; ne conserve pas une modification optimiste non confirmée.
+        try {
+          const data = await fetchServerData();
+          applyServerData(data);
+        } catch (e) {
+          if (lastConfirmedData) {
+            appState.foyers = cloneData(lastConfirmedData.foyers);
+            appState.contributions = cloneData(lastConfirmedData.contributions);
+            appState.listesEnfants = cloneData(lastConfirmedData.listesEnfants);
+            writeCache();
+            renderFoyerSelectors(); syncFoyerBadge(); syncPresenceInputs(); renderAll();
+          }
+        }
+        notify(postError ? "⚠️ Enregistrement non confirmé : vérifiez la connexion" : "⚠️ Enregistrement non confirmé : actualisez avant de réessayer");
+      } else {
+        notify("✅ Enregistré dans la liste partagée");
+      }
+
+      pendingActions.delete(key);
+      if (button && button.el) {
+        button.el.disabled = button.disabled;
+        button.el.textContent = button.text;
+      }
+      return confirmed;
+    }
+
+    function changeQuantity(delta) {
+      const input = document.getElementById("qtyInput");
+      const value = Math.max(1, Math.min(100, Number(input.value || 1) + delta));
+      input.value = value;
+    }
+
+    function setQuickArticle(article) {
+      const input = document.getElementById("articleInput");
+      input.value = article;
+      input.focus();
     }
 
     function syncPresenceInputs() {
@@ -1342,118 +1511,48 @@
         document.getElementById("foyerSelect").focus();
         return;
       }
-      const adultes = Math.max(0, parseInt(document.getElementById("adultesInput").value || "0", 10));
-      const enfants = Math.max(0, parseInt(document.getElementById("enfantsInput").value || "0", 10));
-      const chaisesApportees = Math.max(0, parseInt(document.getElementById("chaisesInput").value || "0", 10));
+      const adultes = Number(document.getElementById("adultesInput").value);
+      const enfants = Number(document.getElementById("enfantsInput").value);
+      const chaisesApportees = Number(document.getElementById("chaisesInput").value);
       const note = document.getElementById("noteInput").value.trim();
-
-      const f = appState.foyers.find(x => x.Foyer === appState.selectedFoyer);
-      if (f) {
-        f.Statut = appState.statusChoice;
-        f.Adultes = adultes;
-        f.Enfants = enfants;
-        f.Chaises_Apportees = chaisesApportees;
-        f.Note = note;
+      if (![adultes, enfants, chaisesApportees].every(Number.isInteger) || adultes < 0 || adultes > 15 || enfants < 0 || enfants > 15 || chaisesApportees < 0 || chaisesApportees > 30 || note.length > 500) {
+        notify("⚠️ Vérifiez adultes, enfants, chaises et remarque"); return;
       }
+      const payload = { action: "update_presence", foyer: appState.selectedFoyer, statut: appState.statusChoice, adultes, enfants, chaisesApportees, note };
+      const f = appState.foyers.find(x => x.Foyer === appState.selectedFoyer);
+      if (f) Object.assign(f, { Statut: payload.statut, Adultes: adultes, Enfants: enfants, Chaises_Apportees: chaisesApportees, Note: note });
       renderAll();
-      notify("✅ Réponse enregistrée");
-      await sendAction({
-        action: "update_presence",
-        foyer: appState.selectedFoyer,
-        statut: appState.statusChoice,
-        adultes,
-        enfants,
-        chaisesApportees,
-        note
-      });
+      await sendAction(payload);
     }
 
     async function addGuest() {
       const prenomPrincipal = document.getElementById("guestPrenom").value.trim();
       const prenomConjoint = document.getElementById("guestConjoint").value.trim();
-      const nbEnfants = Math.max(0, parseInt(document.getElementById("guestEnfants").value || "0", 10));
+      const nbEnfants = Number(document.getElementById("guestEnfants").value || 0);
       const statut = document.getElementById("guestStatut").value || "En attente";
-
-      if (!prenomPrincipal) {
-        notify("✍️ Indiquez un prénom");
-        document.getElementById("guestPrenom").focus();
-        return;
-      }
-
+      if (!prenomPrincipal) { notify("✍️ Indiquez un prénom"); document.getElementById("guestPrenom").focus(); return; }
+      if (prenomPrincipal.length > 80 || prenomConjoint.length > 80 || !Number.isInteger(nbEnfants) || nbEnfants < 0 || nbEnfants > 15) { notify("⚠️ Vérifiez les prénoms et le nombre d’enfants"); return; }
       const label = prenomConjoint ? `${prenomPrincipal} & ${prenomConjoint}` : prenomPrincipal;
-      const adultes = prenomConjoint ? 2 : 1;
-
-      if (!appState.foyers.some(f => f.Foyer === label)) {
-        appState.foyers.push({
-          ID_Foyer: "FOY_" + Date.now(),
-          Foyer: label,
-          Statut: statut,
-          Adultes: adultes,
-          Enfants: nbEnfants,
-          Chaises_Apportees: 0,
-          Note: ""
-        });
-      }
-
-      appState.selectedFoyer = label;
-      localStorage.setItem(FOYER_KEY, label);
-      document.getElementById("guestPrenom").value = "";
-      document.getElementById("guestConjoint").value = "";
-      document.getElementById("guestEnfants").value = "0";
-
-      renderFoyerSelectors();
-      syncFoyerBadge();
-      syncPresenceInputs();
-      renderAll();
-      notify("🎉 Invité ajouté : " + label);
-
-      await sendAction({
-        action: "add_foyer",
-        prenomPrincipal,
-        prenomConjoint,
-        nbEnfants,
-        statut,
-        chaisesApportees: 0,
-        note: ""
-      });
+      if (appState.foyers.some(f => f.Foyer === label)) { notify("Ce foyer existe déjà. Sélectionnez-le dans la liste."); appState.selectedFoyer = label; localStorage.setItem(FOYER_KEY, label); renderFoyerSelectors(); syncFoyerBadge(); syncPresenceInputs(); return; }
+      const baseline = { foyerCount: appState.foyers.filter(f => f.Foyer === label).length };
+      appState.foyers.push({ ID_Foyer: "FOY_" + Date.now(), Foyer: label, Statut: statut, Adultes: prenomConjoint ? 2 : 1, Enfants: nbEnfants, Chaises_Apportees: 0, Note: "" });
+      renderFoyerSelectors(); syncFoyerBadge(); renderAll();
+      const ok = await sendAction({ action: "add_foyer", prenomPrincipal, prenomConjoint, nbEnfants, statut, chaisesApportees: 0, note: "" }, baseline);
+      if (ok) { document.getElementById("guestPrenom").value = ""; document.getElementById("guestConjoint").value = ""; document.getElementById("guestEnfants").value = "0"; }
     }
 
     async function addContribution() {
-      if (!appState.selectedFoyer) {
-        notify("👆 Sélectionnez votre foyer en haut");
-        document.getElementById("foyerSelect").focus();
-        return;
-      }
+      if (!appState.selectedFoyer) { notify("👆 Sélectionnez votre foyer en haut"); document.getElementById("foyerSelect").focus(); return; }
       const categorie = document.getElementById("catSelect").value;
-      const quantite = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10));
+      const quantite = Number(document.getElementById("qtyInput").value || 1);
       const article = document.getElementById("articleInput").value.trim();
-
-      if (!article) {
-        notify("✍️ Précisez ce que vous apportez");
-        document.getElementById("articleInput").focus();
-        return;
-      }
-
-      appState.contributions.push({
-        ID: "ITEM_" + Date.now(),
-        Foyer: appState.selectedFoyer,
-        Categorie: categorie,
-        Article: article,
-        Quantite: quantite
-      });
-
-      document.getElementById("articleInput").value = "";
-      document.getElementById("qtyInput").value = "1";
+      if (!article) { notify("✍️ Précisez ce que vous apportez"); document.getElementById("articleInput").focus(); return; }
+      if (!CATEGORIES.includes(categorie) || !Number.isInteger(quantite) || quantite < 1 || quantite > 100 || article.length > 250) { notify("⚠️ Vérifiez la catégorie, la quantité et le libellé (250 caractères max)"); return; }
+      const baseline = { itemCount: appState.contributions.filter(x => x.Foyer === appState.selectedFoyer && x.Categorie === categorie && x.Article === article && Number(x.Quantite) === quantite).length };
+      appState.contributions.push({ ID: "TEMP_" + Date.now(), Foyer: appState.selectedFoyer, Categorie: categorie, Article: article, Quantite: quantite });
       renderAll();
-      notify("🍽️ Ajouté à la liste");
-
-      await sendAction({
-        action: "add_item",
-        foyer: appState.selectedFoyer,
-        categorie,
-        article,
-        quantite
-      });
+      const ok = await sendAction({ action: "add_item", foyer: appState.selectedFoyer, categorie, article, quantite }, baseline);
+      if (ok) { document.getElementById("articleInput").value = ""; document.getElementById("qtyInput").value = "1"; }
     }
 
     function openEditContrib(id) {
@@ -1471,42 +1570,26 @@
       const id = document.getElementById("editContribId").value;
       const foyer = document.getElementById("editContribFoyer").value;
       const categorie = document.getElementById("editContribCat").value;
-      const quantite = Math.max(1, parseInt(document.getElementById("editContribQty").value || "1", 10));
+      const quantite = Number(document.getElementById("editContribQty").value || 1);
       const article = document.getElementById("editContribArticle").value.trim();
-
-      if (!article) {
-        notify("✍️ Le libellé est obligatoire");
-        return;
-      }
-
+      if (!article || article.length > 250 || !CATEGORIES.includes(categorie) || !Number.isInteger(quantite) || quantite < 1 || quantite > 100) { notify("⚠️ Vérifiez le libellé, la catégorie et la quantité"); return; }
       const item = appState.contributions.find(x => String(x.ID) === String(id));
-      if (item) {
-        item.Foyer = foyer;
-        item.Categorie = categorie;
-        item.Quantite = quantite;
-        item.Article = article;
-      }
-
-      closeModal("modalContrib");
+      const old = item ? cloneData(item) : null;
+      if (!item) { notify("Contribution introuvable"); return; }
+      Object.assign(item, { Foyer: foyer, Categorie: categorie, Quantite: quantite, Article: article });
       renderAll();
-      notify("✏️ Contribution modifiée");
-
-      await sendAction({
-        action: "update_item",
-        id,
-        foyer,
-        categorie,
-        article,
-        quantite
-      });
+      const ok = await sendAction({ action: "update_item", id, foyer, categorie, article, quantite });
+      if (ok) closeModal("modalContrib");
+      else if (old) { Object.assign(item, old); renderAll(); }
     }
 
     async function deleteContrib(id) {
       if (!confirm("Supprimer cette contribution ?")) return;
+      const before = cloneData(appState.contributions);
       appState.contributions = appState.contributions.filter(x => String(x.ID) !== String(id));
       renderAll();
-      notify("🗑️ Contribution supprimée");
-      await sendAction({ action: "delete_item", id });
+      const ok = await sendAction({ action: "delete_item", id });
+      if (!ok) { appState.contributions = before; renderAll(); }
     }
 
     function setFilter(key, btn) {
@@ -1519,45 +1602,18 @@
     async function addChildList() {
       const enfant = document.getElementById("kidNameInput").value.trim();
       const listeTexte = document.getElementById("kidTextInput").value.trim();
-      const lienWeb = cleanUrl(document.getElementById("kidLinkInput").value);
+      const rawUrl = document.getElementById("kidLinkInput").value.trim();
+      const lienWeb = cleanUrl(rawUrl);
       const notePrise = document.getElementById("kidTakenInput").value.trim();
-
-      if (!enfant) {
-        notify("✍️ Prénom de l'enfant requis");
-        document.getElementById("kidNameInput").focus();
-        return;
-      }
-      if (!listeTexte && !lienWeb) {
-        notify("✍️ Ajoutez un texte ou un lien");
-        return;
-      }
-
+      if (!enfant) { notify("✍️ Prénom de l'enfant requis"); document.getElementById("kidNameInput").focus(); return; }
+      if (!listeTexte && !lienWeb) { notify("✍️ Ajoutez un texte ou un lien"); return; }
+      if (enfant.length > 80 || listeTexte.length > 5000 || notePrise.length > 500 || (lienWeb && !/^https?:\/\//i.test(lienWeb))) { notify("⚠️ Vérifiez les champs (texte max. 5 000 caractères)"); return; }
       const foyerPublie = appState.selectedFoyer || "Famille";
-      appState.listesEnfants.push({
-        ID: "LIST_" + Date.now(),
-        Enfant: enfant,
-        Foyer_Publie: foyerPublie,
-        Liste_Texte: listeTexte,
-        Lien_Web: lienWeb,
-        Note_Prise: notePrise
-      });
-
-      document.getElementById("kidNameInput").value = "";
-      document.getElementById("kidTextInput").value = "";
-      document.getElementById("kidLinkInput").value = "";
-      document.getElementById("kidTakenInput").value = "";
-
+      const baseline = { listCount: appState.listesEnfants.filter(x => x.Enfant === enfant && x.Foyer_Publie === foyerPublie && x.Liste_Texte === listeTexte && x.Lien_Web === lienWeb && x.Note_Prise === notePrise).length };
+      appState.listesEnfants.push({ ID: "TEMP_LIST_" + Date.now(), Enfant: enfant, Foyer_Publie: foyerPublie, Liste_Texte: listeTexte, Lien_Web: lienWeb, Note_Prise: notePrise });
       renderChildLists();
-      notify("🧸 Liste publiée");
-
-      await sendAction({
-        action: "add_child_list",
-        enfant,
-        foyerPublie,
-        listeTexte,
-        lienWeb,
-        notePrise
-      });
+      const ok = await sendAction({ action: "add_child_list", enfant, foyerPublie, listeTexte, lienWeb, notePrise }, baseline);
+      if (ok) { document.getElementById("kidNameInput").value = ""; document.getElementById("kidTextInput").value = ""; document.getElementById("kidLinkInput").value = ""; document.getElementById("kidTakenInput").value = ""; }
     }
 
     function openEditChild(id) {
@@ -1577,46 +1633,28 @@
       const listeTexte = document.getElementById("editChildText").value.trim();
       const lienWeb = cleanUrl(document.getElementById("editChildLink").value);
       const notePrise = document.getElementById("editChildTaken").value.trim();
-
-      if (!enfant) {
-        notify("✍️ Prénom de l'enfant requis");
-        return;
-      }
-
+      if (!enfant || enfant.length > 80 || listeTexte.length > 5000 || notePrise.length > 500) { notify("⚠️ Vérifiez les champs de la liste"); return; }
       const foyerPublie = appState.selectedFoyer || "Famille";
       const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
-      if (entry) {
-        entry.Enfant = enfant;
-        entry.Foyer_Publie = foyerPublie;
-        entry.Liste_Texte = listeTexte;
-        entry.Lien_Web = lienWeb;
-        entry.Note_Prise = notePrise;
-      }
-
-      closeModal("modalChild");
+      if (!entry) { notify("Liste introuvable"); return; }
+      const old = cloneData(entry);
+      Object.assign(entry, { Enfant: enfant, Foyer_Publie: foyerPublie, Liste_Texte: listeTexte, Lien_Web: lienWeb, Note_Prise: notePrise });
       renderChildLists();
-      notify("✏️ Liste mise à jour");
-
-      await sendAction({
-        action: "update_child_list",
-        id,
-        enfant,
-        foyerPublie,
-        listeTexte,
-        lienWeb,
-        notePrise
-      });
+      const ok = await sendAction({ action: "update_child_list", id, enfant, foyerPublie, listeTexte, lienWeb, notePrise });
+      if (ok) closeModal("modalChild");
+      else { Object.assign(entry, old); renderChildLists(); }
     }
 
     async function deleteChildList(id) {
       if (!confirm("Supprimer cette liste enfant ?")) return;
+      const before = cloneData(appState.listesEnfants);
       appState.listesEnfants = appState.listesEnfants.filter(x => String(x.ID) !== String(id));
       renderChildLists();
-      notify("🗑️ Liste supprimée");
-      await sendAction({ action: "delete_child_list", id });
+      const ok = await sendAction({ action: "delete_child_list", id });
+      if (!ok) { appState.listesEnfants = before; renderChildLists(); }
     }
 
-    function copyKidList(id) {
+    async function copyKidList(id) {
       const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
       if (!entry) return;
       const lines = [`Liste de ${entry.Enfant}`];
@@ -1624,12 +1662,13 @@
       if (entry.Lien_Web) lines.push("Lien : " + entry.Lien_Web);
       if (entry.Note_Prise) lines.push("Note : " + entry.Note_Prise);
       const txt = lines.join("\n");
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => notify("📋 Liste copiée")).catch(() => fallbackCopy(txt));
-      } else {
-        fallbackCopy(txt);
+      if (navigator.share) {
+        try { await navigator.share({ title: `Liste de ${entry.Enfant}`, text: txt, url: entry.Lien_Web || undefined }); notify("📤 Partage ouvert"); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
       }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => notify("📋 Liste copiée : vous pouvez la coller dans un message")).catch(() => fallbackCopy(txt));
+      } else fallbackCopy(txt);
     }
 
     function fallbackCopy(txt) {
@@ -1797,8 +1836,8 @@
               <div class="item-sub">${mine ? "⭐ " : ""}${esc(it.Foyer)}</div>
             </div>
             <div class="item-actions">
-              <button type="button" class="btn-icon" title="Modifier" onclick="openEditContrib('${esc(it.ID)}')">✏️</button>
-              <button type="button" class="icon-action del" title="Supprimer" onclick="deleteContrib('${esc(it.ID)}')">🗑️</button>
+              <button type="button" class="btn-icon" aria-label="Modifier la contribution" title="Modifier" onclick="openEditContrib('${esc(it.ID)}')">✏️</button>
+              <button type="button" class="icon-action del" aria-label="Supprimer la contribution" title="Supprimer" onclick="deleteContrib('${esc(it.ID)}')">🗑️</button>
             </div>
           `;
           block.appendChild(card);
@@ -1811,32 +1850,37 @@
     function renderChildLists() {
       const container = document.getElementById("childListsContainer");
       container.innerHTML = "";
-
       if (!appState.listesEnfants.length) {
         container.innerHTML = '<div class="cream-card empty-msg">Aucune liste d\'enfant publiée pour le moment.</div>';
         return;
       }
-
-      appState.listesEnfants.forEach(entry => {
+      appState.listesEnfants.forEach((entry, index) => {
         const url = cleanUrl(entry.Lien_Web);
         const card = document.createElement("div");
         card.className = "kid-box";
+        const detailsId = "kid-details-" + String(entry.ID || index).replace(/[^a-zA-Z0-9_-]/g, "");
         card.innerHTML = `
-          <div class="kid-title">🧸 ${esc(entry.Enfant)}</div>
-          <div class="item-sub">Publié par ${esc(entry.Foyer_Publie || "Famille")}</div>
-          ${entry.Note_Prise ? `<div class="kid-taken-pill">✓ ${esc(entry.Note_Prise)}</div>` : ""}
-          ${entry.Liste_Texte ? `<div class="kid-note-box">${esc(entry.Liste_Texte)}</div>` : ""}
-          <div class="kid-bottom">
-            <div style="display:flex; flex-wrap:wrap; gap:7px;">
-              ${url ? `<a class="btn btn-crimson" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🔗 Ouvrir le lien</a>` : ""}
-              <button type="button" class="btn btn-cream-soft" onclick="copyKidList('${esc(entry.ID)}')">📋 Copier</button>
+          <details class="kid-details">
+            <summary class="kid-summary">
+              <span class="kid-summary-name">🧸 ${esc(entry.Enfant)}</span>
+              <span class="kid-summary-action">Afficher la liste <span aria-hidden="true">⌄</span></span>
+            </summary>
+            <div class="kid-details-content" id="${esc(detailsId)}">
+              <div class="item-sub">Publié par ${esc(entry.Foyer_Publie || "Famille")}</div>
+              ${entry.Note_Prise ? `<div class="kid-taken-pill">✓ ${esc(entry.Note_Prise)}</div>` : ""}
+              ${entry.Liste_Texte ? `<div class="kid-note-box">${esc(entry.Liste_Texte)}</div>` : ""}
+              <div class="kid-bottom">
+                <div class="kid-actions-main">
+                  ${url ? `<a class="btn btn-crimson" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🔗 Ouvrir le lien</a>` : ""}
+                  <button type="button" class="btn btn-cream-soft" onclick="copyKidList('${esc(entry.ID)}')">📋 Copier / partager</button>
+                </div>
+                <div class="item-actions">
+                  <button type="button" class="btn btn-cream-soft" onclick="openEditChild('${esc(entry.ID)}')">Modifier</button>
+                  <button type="button" class="btn btn-cream-soft del-text" onclick="deleteChildList('${esc(entry.ID)}')">Supprimer</button>
+                </div>
+              </div>
             </div>
-            <div class="item-actions">
-              <button type="button" class="btn-icon" title="Modifier" onclick="openEditChild('${esc(entry.ID)}')">✏️</button>
-              <button type="button" class="icon-action del" title="Supprimer" onclick="deleteChildList('${esc(entry.ID)}')">🗑️</button>
-            </div>
-          </div>
-        `;
+          </details>`;
         container.appendChild(card);
       });
     }
