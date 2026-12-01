@@ -761,222 +761,301 @@
     .hidden {
       display: none !important;
     }
+
+    /* Cadre extérieur arrondi vert sapin avec liseré doré (style carte calendrier de l'avent) */
+    .outer-advent-frame {
+      position: relative;
+      z-index: 1;
+      max-width: 556px;
+      margin: 0 auto;
+      background: linear-gradient(170deg, #165238 0%, #0d3a27 55%, #082317 100%);
+      border: 2px solid var(--gold);
+      border-radius: 28px;
+      padding: 14px 12px 22px;
+      box-shadow:
+        0 18px 42px rgba(4, 16, 10, 0.48),
+        0 0 0 5px rgba(230, 191, 114, 0.14),
+        inset 0 0 0 1px rgba(245, 216, 150, 0.25);
+      overflow: hidden;
+    }
+
+    .outer-advent-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(245, 216, 150, 0.34);
+      border-radius: 22px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .outer-advent-frame > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Petits flocons qui tombent doucement */
+    .snowfall-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .flake {
+      position: absolute;
+      top: -16px;
+      color: rgba(255, 251, 240, 0.85);
+      text-shadow: 0 0 6px rgba(245, 216, 150, 0.45);
+      user-select: none;
+      animation-name: snowFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -16px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(var(--drift, 18px), calc(100vh + 24px), 0) rotate(220deg);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flake {
+        animation: none;
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="sparkles-bg" aria-hidden="true"></div>
+  <div class="snowfall-layer" id="snowfallLayer" aria-hidden="true"></div>
 
-  <main class="app-frame">
-    <!-- Carte d'en-tête bordeaux & or -->
-    <header class="hero-card">
-      <div class="edition-pill">✨ 24 Décembre • Ingré</div>
-      <h1 class="hero-title">Réveillon de Noël</h1>
-      <p class="hero-subtitle">Présences, chaises, cadeaux adultes (~10 €) &amp; listes enfants</p>
+  <div class="outer-advent-frame">
+    <main class="app-frame">
+      <!-- Carte d'en-tête bordeaux & or -->
+      <header class="hero-card">
+        <div class="edition-pill">✨ 24 Décembre • Ingré</div>
+        <h1 class="hero-title">Réveillon de Noël</h1>
+        <p class="hero-subtitle">Présences, chaises, cadeaux adultes (~10 €) &amp; listes enfants</p>
 
-      <div class="forest-banner">
-        <div class="identity-top">
-          <span class="identity-label">Mon foyer</span>
-          <span class="foyer-pill" id="foyerBadge">Non sélectionné</span>
-        </div>
-        <div class="identity-row">
-          <select id="foyerSelect" onchange="onSelectFoyer()" aria-label="Sélectionner mon foyer">
-            <option value="">-- Choisir mon foyer --</option>
-          </select>
-          <button type="button" class="btn btn-sync" id="refreshBtn" onclick="loadData(true)">🔄 Sync</button>
-        </div>
-      </div>
-    </header>
-
-    <!-- 3 Indicateurs clés -->
-    <section class="kpi-grid" aria-label="Indicateurs de la soirée">
-      <div class="kpi-box">
-        <div class="kpi-icon">🥂</div>
-        <div class="kpi-num" id="kpiConvives">0</div>
-        <div class="kpi-title">Convives</div>
-        <div class="kpi-meta" id="kpiConvivesDetail">0 ad. • 0 enf.</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-icon">🎁</div>
-        <div class="kpi-num" id="kpiCadeaux">0</div>
-        <div class="kpi-title">Cadeaux ~10 €</div>
-        <div class="kpi-meta">Adultes présents</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-icon">🪑</div>
-        <div class="kpi-num" id="kpiChaisesManquantes">0</div>
-        <div class="kpi-title">Chaises à trouver</div>
-        <div class="kpi-meta" id="kpiChaisesDetail">0 / 0 apportées</div>
-      </div>
-    </section>
-
-    <!-- Navigation -->
-    <nav class="tabs-bar" role="tablist">
-      <button type="button" class="tab-btn active" id="tabContrib" onclick="switchTab('contrib')">🍽️ Apéro &amp; Déco</button>
-      <button type="button" class="tab-btn" id="tabPresence" onclick="switchTab('presence')">✅ Présences</button>
-      <button type="button" class="tab-btn" id="tabEnfants" onclick="switchTab('enfants')">🧸 Listes Enfants</button>
-    </nav>
-
-    <!-- ONGLET 1 : CONTRIBUTIONS -->
-    <section id="panelContrib">
-      <div class="cream-card">
-        <div class="card-heading">Ajouter une contribution</div>
-        <p class="card-desc">Indiquez ce que vous apportez pour le réveillon à Ingré.</p>
-
-        <div class="grid-2">
-          <div>
-            <label for="catSelect">Catégorie</label>
-            <select id="catSelect">
-              <option value="🥂 À boire">🥂 À boire</option>
-              <option value="🍢 Salé (apéro)">🍢 Salé (apéro)</option>
-              <option value="🍰 Sucré / Dessert">🍰 Sucré / Dessert</option>
-              <option value="🪑 Mobilier (chaises…)">🪑 Mobilier (chaises…)</option>
-              <option value="✨ Accessoires & Déco">✨ Accessoires &amp; Déco</option>
+        <div class="forest-banner">
+          <div class="identity-top">
+            <span class="identity-label">Mon foyer</span>
+            <span class="foyer-pill" id="foyerBadge">Non sélectionné</span>
+          </div>
+          <div class="identity-row">
+            <select id="foyerSelect" onchange="onSelectFoyer()" aria-label="Sélectionner mon foyer">
+              <option value="">-- Choisir mon foyer --</option>
             </select>
-          </div>
-          <div>
-            <label for="qtyInput">Quantité</label>
-            <input type="number" id="qtyInput" value="1" min="1" max="100" />
+            <button type="button" class="btn btn-sync" id="refreshBtn" onclick="loadData(true)">🔄 Sync</button>
           </div>
         </div>
+      </header>
 
-        <div style="margin-bottom: 12px;">
-          <label for="articleInput">Article</label>
-          <input type="text" id="articleInput" placeholder="Ex : 2 bouteilles de crémant, verrines, nappe..." />
+      <!-- 3 Indicateurs clés -->
+      <section class="kpi-grid" aria-label="Indicateurs de la soirée">
+        <div class="kpi-box">
+          <div class="kpi-icon">🥂</div>
+          <div class="kpi-num" id="kpiConvives">0</div>
+          <div class="kpi-title">Convives</div>
+          <div class="kpi-meta" id="kpiConvivesDetail">0 ad. • 0 enf.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-icon">🎁</div>
+          <div class="kpi-num" id="kpiCadeaux">0</div>
+          <div class="kpi-title">Cadeaux ~10 €</div>
+          <div class="kpi-meta">Adultes présents</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-icon">🪑</div>
+          <div class="kpi-num" id="kpiChaisesManquantes">0</div>
+          <div class="kpi-title">Chaises à trouver</div>
+          <div class="kpi-meta" id="kpiChaisesDetail">0 / 0 apportées</div>
+        </div>
+      </section>
+
+      <!-- Navigation -->
+      <nav class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tabContrib" onclick="switchTab('contrib')">🍽️ Apéro &amp; Déco</button>
+        <button type="button" class="tab-btn" id="tabPresence" onclick="switchTab('presence')">✅ Présences</button>
+        <button type="button" class="tab-btn" id="tabEnfants" onclick="switchTab('enfants')">🧸 Listes Enfants</button>
+      </nav>
+
+      <!-- ONGLET 1 : CONTRIBUTIONS -->
+      <section id="panelContrib">
+        <div class="cream-card">
+          <div class="card-heading">Ajouter une contribution</div>
+          <p class="card-desc">Indiquez ce que vous apportez pour le réveillon à Ingré.</p>
+
+          <div class="grid-2">
+            <div>
+              <label for="catSelect">Catégorie</label>
+              <select id="catSelect">
+                <option value="🥂 À boire">🥂 À boire</option>
+                <option value="🍢 Salé (apéro)">🍢 Salé (apéro)</option>
+                <option value="🍰 Sucré / Dessert">🍰 Sucré / Dessert</option>
+                <option value="🪑 Mobilier (chaises…)">🪑 Mobilier (chaises…)</option>
+                <option value="✨ Accessoires & Déco">✨ Accessoires &amp; Déco</option>
+              </select>
+            </div>
+            <div>
+              <label for="qtyInput">Quantité</label>
+              <input type="number" id="qtyInput" value="1" min="1" max="100" />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label for="articleInput">Article</label>
+            <input type="text" id="articleInput" placeholder="Ex : 2 bouteilles de crémant, verrines, nappe..." />
+          </div>
+
+          <button type="button" class="btn btn-gold" onclick="addContribution()">Ajouter à la liste</button>
         </div>
 
-        <button type="button" class="btn btn-gold" onclick="addContribution()">Ajouter à la liste</button>
-      </div>
-
-      <div class="chips-scroll" id="filterStrip">
-        <button type="button" class="filter-chip active" onclick="setFilter('ALL', this)">Tout</button>
-        <button type="button" class="filter-chip" onclick="setFilter('MINE', this)">⭐ Mon foyer</button>
-        <button type="button" class="filter-chip" onclick="setFilter('🥂 À boire', this)">🥂 Boissons</button>
-        <button type="button" class="filter-chip" onclick="setFilter('🍢 Salé (apéro)', this)">🍢 Salé</button>
-        <button type="button" class="filter-chip" onclick="setFilter('🍰 Sucré / Dessert', this)">🍰 Sucré</button>
-        <button type="button" class="filter-chip" onclick="setFilter('🪑 Mobilier (chaises…)', this)">🪑 Mobilier</button>
-        <button type="button" class="filter-chip" onclick="setFilter('✨ Accessoires & Déco', this)">✨ Déco</button>
-      </div>
-
-      <div id="contributionsList"></div>
-    </section>
-
-    <!-- ONGLET 2 : PRÉSENCES, CHAISES & NOUVEL INVITÉ -->
-    <section id="panelPresence" class="hidden">
-      <div class="cream-card">
-        <div class="card-heading">Ma réponse &amp; mes chaises</div>
-        <p class="card-desc">
-          Cadeau surprise (~10 €) : <strong>1 par adulte présent</strong>.
-        </p>
-
-        <div class="status-choices">
-          <button type="button" class="status-choice" id="btnYes" onclick="setStatusChoice('Présent')">✅ Présent</button>
-          <button type="button" class="status-choice" id="btnMaybe" onclick="setStatusChoice('À confirmer')">❓ À confirmer</button>
-          <button type="button" class="status-choice" id="btnNo" onclick="setStatusChoice('Absent')">❌ Absent</button>
+        <div class="chips-scroll" id="filterStrip">
+          <button type="button" class="filter-chip active" onclick="setFilter('ALL', this)">Tout</button>
+          <button type="button" class="filter-chip" onclick="setFilter('MINE', this)">⭐ Mon foyer</button>
+          <button type="button" class="filter-chip" onclick="setFilter('🥂 À boire', this)">🥂 Boissons</button>
+          <button type="button" class="filter-chip" onclick="setFilter('🍢 Salé (apéro)', this)">🍢 Salé</button>
+          <button type="button" class="filter-chip" onclick="setFilter('🍰 Sucré / Dessert', this)">🍰 Sucré</button>
+          <button type="button" class="filter-chip" onclick="setFilter('🪑 Mobilier (chaises…)', this)">🪑 Mobilier</button>
+          <button type="button" class="filter-chip" onclick="setFilter('✨ Accessoires & Déco', this)">✨ Déco</button>
         </div>
 
-        <div class="grid-3">
-          <div>
-            <label for="adultesInput">Adultes</label>
-            <input type="number" id="adultesInput" min="0" max="15" value="1" />
+        <div id="contributionsList"></div>
+      </section>
+
+      <!-- ONGLET 2 : PRÉSENCES, CHAISES & NOUVEL INVITÉ -->
+      <section id="panelPresence" class="hidden">
+        <div class="cream-card">
+          <div class="card-heading">Ma réponse &amp; mes chaises</div>
+          <p class="card-desc">
+            Cadeau surprise (~10 €) : <strong>1 par adulte présent</strong>.
+          </p>
+
+          <div class="status-choices">
+            <button type="button" class="status-choice" id="btnYes" onclick="setStatusChoice('Présent')">✅ Présent</button>
+            <button type="button" class="status-choice" id="btnMaybe" onclick="setStatusChoice('À confirmer')">❓ À confirmer</button>
+            <button type="button" class="status-choice" id="btnNo" onclick="setStatusChoice('Absent')">❌ Absent</button>
           </div>
-          <div>
-            <label for="enfantsInput">Enfants</label>
-            <input type="number" id="enfantsInput" min="0" max="15" value="0" />
+
+          <div class="grid-3">
+            <div>
+              <label for="adultesInput">Adultes</label>
+              <input type="number" id="adultesInput" min="0" max="15" value="1" />
+            </div>
+            <div>
+              <label for="enfantsInput">Enfants</label>
+              <input type="number" id="enfantsInput" min="0" max="15" value="0" />
+            </div>
+            <div>
+              <label for="chaisesInput">Chaises</label>
+              <input type="number" id="chaisesInput" min="0" max="30" value="0" />
+            </div>
           </div>
-          <div>
-            <label for="chaisesInput">Chaises</label>
-            <input type="number" id="chaisesInput" min="0" max="30" value="0" />
+
+          <div style="margin-bottom: 12px;">
+            <label for="noteInput">Remarque (optionnel)</label>
+            <input type="text" id="noteInput" placeholder="Ex : arrivée vers 19h30, 2 chaises pliantes..." />
           </div>
+
+          <button type="button" class="btn btn-gold" onclick="savePresence()">Enregistrer ma réponse</button>
         </div>
 
-        <div style="margin-bottom: 12px;">
-          <label for="noteInput">Remarque (optionnel)</label>
-          <input type="text" id="noteInput" placeholder="Ex : arrivée vers 19h30, 2 chaises pliantes..." />
+        <div class="cream-card">
+          <div class="card-heading">Bilan des chaises</div>
+          <div id="chairsAlert" class="chairs-banner warn">Calcul en cours…</div>
+          <div id="chairsContributors" class="chair-tags"></div>
         </div>
 
-        <button type="button" class="btn btn-gold" onclick="savePresence()">Enregistrer ma réponse</button>
-      </div>
-
-      <div class="cream-card">
-        <div class="card-heading">Bilan des chaises</div>
-        <div id="chairsAlert" class="chairs-banner warn">Calcul en cours…</div>
-        <div id="chairsContributors" class="chair-tags"></div>
-      </div>
-
-      <div class="cream-card">
-        <div class="card-heading">Ajouter un nouvel invité</div>
-        <p class="card-desc">Ajoutez un foyer solo ou en couple, avec ou sans enfant.</p>
-        <div class="grid-2">
-          <div>
-            <label for="guestPrenom">Prénom principal *</label>
-            <input type="text" id="guestPrenom" placeholder="Ex : Camille" />
+        <div class="cream-card">
+          <div class="card-heading">Ajouter un nouvel invité</div>
+          <p class="card-desc">Ajoutez un foyer solo ou en couple, avec ou sans enfant.</p>
+          <div class="grid-2">
+            <div>
+              <label for="guestPrenom">Prénom principal *</label>
+              <input type="text" id="guestPrenom" placeholder="Ex : Camille" />
+            </div>
+            <div>
+              <label for="guestConjoint">Conjoint(e)</label>
+              <input type="text" id="guestConjoint" placeholder="Ex : Lucas" />
+            </div>
           </div>
-          <div>
-            <label for="guestConjoint">Conjoint(e)</label>
-            <input type="text" id="guestConjoint" placeholder="Ex : Lucas" />
+          <div class="grid-2">
+            <div>
+              <label for="guestEnfants">Enfants</label>
+              <input type="number" id="guestEnfants" min="0" max="15" value="0" />
+            </div>
+            <div>
+              <label for="guestStatut">Statut</label>
+              <select id="guestStatut">
+                <option value="Présent">Présent</option>
+                <option value="À confirmer">À confirmer</option>
+                <option value="En attente">En attente</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </div>
           </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label for="guestEnfants">Enfants</label>
-            <input type="number" id="guestEnfants" min="0" max="15" value="0" />
-          </div>
-          <div>
-            <label for="guestStatut">Statut</label>
-            <select id="guestStatut">
-              <option value="Présent">Présent</option>
-              <option value="À confirmer">À confirmer</option>
-              <option value="En attente">En attente</option>
-              <option value="Absent">Absent</option>
-            </select>
-          </div>
-        </div>
-        <button type="button" class="btn btn-crimson" style="width:100%; padding:11px;" onclick="addGuest()">
-          Ajouter cet invité
-        </button>
-      </div>
-
-      <div class="cream-card">
-        <div class="card-heading">Tous les foyers</div>
-        <div id="foyersSummary"></div>
-      </div>
-    </section>
-
-    <!-- ONGLET 3 : LISTES DES ENFANTS -->
-    <section id="panelEnfants" class="hidden">
-      <div class="cream-card">
-        <div class="card-heading">Publier ou partager une liste d'enfant</div>
-        <p class="card-desc">
-          Accès libre : chacun peut publier, compléter ou mettre à jour une liste (texte et/ou lien).
-        </p>
-
-        <div style="margin-bottom: 10px;">
-          <label for="kidNameInput">Prénom de l'enfant *</label>
-          <input type="text" id="kidNameInput" placeholder="Ex : Milo" />
+          <button type="button" class="btn btn-crimson" style="width:100%; padding:11px;" onclick="addGuest()">
+            Ajouter cet invité
+          </button>
         </div>
 
-        <div style="margin-bottom: 10px;">
-          <label for="kidTextInput">Idées / liste (texte)</label>
-          <textarea id="kidTextInput" placeholder="Ex : jeu de société, livre, déguisement..."></textarea>
+        <div class="cream-card">
+          <div class="card-heading">Tous les foyers</div>
+          <div id="foyersSummary"></div>
+        </div>
+      </section>
+
+      <!-- ONGLET 3 : LISTES DES ENFANTS -->
+      <section id="panelEnfants" class="hidden">
+        <div class="cream-card">
+          <div class="card-heading">Publier ou partager une liste d'enfant</div>
+          <p class="card-desc">
+            Accès libre : chacun peut publier, compléter ou mettre à jour une liste (texte et/ou lien).
+          </p>
+
+          <div style="margin-bottom: 10px;">
+            <label for="kidNameInput">Prénom de l'enfant *</label>
+            <input type="text" id="kidNameInput" placeholder="Ex : Milo" />
+          </div>
+
+          <div style="margin-bottom: 10px;">
+            <label for="kidTextInput">Idées / liste (texte)</label>
+            <textarea id="kidTextInput" placeholder="Ex : jeu de société, livre, déguisement..."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="kidLinkInput">Lien web</label>
+              <input type="url" id="kidLinkInput" placeholder="https://..." />
+            </div>
+            <div>
+              <label for="kidTakenInput">Déjà pris / précision</label>
+              <input type="text" id="kidTakenInput" placeholder="Ex : livre déjà prévu" />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-gold" onclick="addChildList()">Publier la liste</button>
         </div>
 
-        <div class="grid-2">
-          <div>
-            <label for="kidLinkInput">Lien web</label>
-            <input type="url" id="kidLinkInput" placeholder="https://..." />
-          </div>
-          <div>
-            <label for="kidTakenInput">Déjà pris / précision</label>
-            <input type="text" id="kidTakenInput" placeholder="Ex : livre déjà prévu" />
-          </div>
-        </div>
-
-        <button type="button" class="btn btn-gold" onclick="addChildList()">Publier la liste</button>
-      </div>
-
-      <div id="childListsContainer"></div>
-    </section>
-  </main>
+        <div id="childListsContainer"></div>
+      </section>
+    </main>
+  </div>
 
   <!-- MODALE CONTRIBUTION -->
   <div class="modal-wrap" id="modalContrib">
@@ -1544,8 +1623,7 @@
       if (entry.Liste_Texte) lines.push(entry.Liste_Texte);
       if (entry.Lien_Web) lines.push("Lien : " + entry.Lien_Web);
       if (entry.Note_Prise) lines.push("Note : " + entry.Note_Prise);
-      const txt = lines.join("
-");
+      const txt = lines.join("\n");
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(() => notify("📋 Liste copiée")).catch(() => fallbackCopy(txt));
@@ -1720,7 +1798,7 @@
             </div>
             <div class="item-actions">
               <button type="button" class="btn-icon" title="Modifier" onclick="openEditContrib('${esc(it.ID)}')">✏️</button>
-              <button type="button" class="btn-icon del" title="Supprimer" onclick="deleteContrib('${esc(it.ID)}')">🗑️</button>
+              <button type="button" class="icon-action del" title="Supprimer" onclick="deleteContrib('${esc(it.ID)}')">🗑️</button>
             </div>
           `;
           block.appendChild(card);
@@ -1735,7 +1813,7 @@
       container.innerHTML = "";
 
       if (!appState.listesEnfants.length) {
-        container.innerHTML = '<div class="cream-card empty-msg">Aucune liste d'enfant publiée pour le moment.</div>';
+        container.innerHTML = '<div class="cream-card empty-msg">Aucune liste d\'enfant publiée pour le moment.</div>';
         return;
       }
 
@@ -1755,13 +1833,36 @@
             </div>
             <div class="item-actions">
               <button type="button" class="btn-icon" title="Modifier" onclick="openEditChild('${esc(entry.ID)}')">✏️</button>
-              <button type="button" class="btn-icon del" title="Supprimer" onclick="deleteChildList('${esc(entry.ID)}')">🗑️</button>
+              <button type="button" class="icon-action del" title="Supprimer" onclick="deleteChildList('${esc(entry.ID)}')">🗑️</button>
             </div>
           </div>
         `;
         container.appendChild(card);
       });
     }
+
+    (function initSnowfall() {
+      const layer = document.getElementById("snowfallLayer");
+      if (!layer) return;
+      const glyphs = ["❄", "✦", "•", "❅"];
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.className = "flake";
+        span.textContent = glyphs[i % glyphs.length];
+        const left = ((i * 37) % 97) + 1;
+        const size = 9 + (i % 6) * 2.2;
+        const duration = 9 + (i % 7) * 2.1;
+        const delay = -((i * 1.7) % 12);
+        const drift = (i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 8) + "px";
+        span.style.left = left + "%";
+        span.style.fontSize = size + "px";
+        span.style.animationDuration = duration + "s";
+        span.style.animationDelay = delay + "s";
+        span.style.setProperty("--drift", drift);
+        layer.appendChild(span);
+      }
+    })();
   </script>
 </body>
 </html>
