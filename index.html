@@ -415,7 +415,6 @@
       font-size: 0.74rem;
     }
 
-    /* Accordéons / menus dépliants compacts */
     details.fold-card {
       background: var(--cream-paper);
       border: 1px solid var(--line-cream);
@@ -438,9 +437,7 @@
       background: rgba(243, 236, 224, 0.45);
     }
 
-    summary.fold-summary::-webkit-details-marker {
-      display: none;
-    }
+    summary.fold-summary::-webkit-details-marker { display: none; }
 
     .fold-title {
       font-family: "Cormorant Garamond", Georgia, serif;
@@ -474,7 +471,6 @@
       border-top: 1px solid var(--line-cream);
     }
 
-    /* Statuts de présence */
     .status-choices {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -515,7 +511,6 @@
       color: var(--rose-badge);
     }
 
-    /* Bilan chaises */
     .chairs-banner {
       display: flex;
       align-items: center;
@@ -556,7 +551,6 @@
       font-weight: 600;
     }
 
-    /* Filtres contributions */
     .chips-scroll {
       display: flex;
       gap: 5px;
@@ -586,7 +580,6 @@
       color: var(--ink-dark);
     }
 
-    /* Listes d'éléments */
     .group-block { margin-bottom: 9px; }
 
     .group-title {
@@ -668,7 +661,6 @@
       border-color: #ecc4c9;
     }
 
-    /* Foyers */
     .foyer-row {
       display: flex;
       justify-content: space-between;
@@ -707,7 +699,6 @@
     .st-no { background: var(--rose-badge-bg); color: var(--rose-badge); }
     .st-wait { background: var(--cream-soft); color: var(--ink-muted); }
 
-    /* Enfants */
     .kid-box {
       background: var(--cream-paper);
       border: 1px solid var(--line-cream);
@@ -790,7 +781,6 @@
       gap: 6px;
     }
 
-    /* Formulaire contribution compact */
     .contribution-categories {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -877,7 +867,6 @@
       border: 0 !important;
     }
 
-    /* Modales */
     .modal-wrap {
       position: fixed;
       inset: 0;
@@ -1310,18 +1299,19 @@
         .replace(/'/g, "&#39;");
     }
 
-    function normalizeFoyer(raw, idx) {
+    function normalizeFoyer(raw) {
       if (!raw || typeof raw !== "object") return null;
-      const id = raw.id ?? raw.foyer_id ?? raw.code ?? raw.nom ?? raw.name ?? `foyer_${idx}`;
-      const nom = String(raw.nom ?? raw.name ?? raw.foyer_nom ?? raw.titre ?? raw.label ?? `Foyer ${idx + 1}`).trim();
+      const id = raw.id ?? raw.foyer_id ?? raw.code ?? raw.nom ?? raw.name;
+      const nom = String(raw.nom ?? raw.name ?? raw.foyer_nom ?? raw.titre ?? raw.label ?? "").trim();
+      if (!id && !nom) return null;
       const statut = String(raw.statut ?? raw.status ?? raw.presence ?? raw.reponse ?? "").trim();
       const adultes = Number(raw.adultes ?? raw.nb_adultes ?? raw.adults ?? 0) || 0;
       const enfants = Number(raw.enfants ?? raw.nb_enfants ?? raw.kids ?? raw.children ?? 0) || 0;
       const chaises = Number(raw.chaises ?? raw.nb_chaises ?? raw.chairs ?? 0) || 0;
       const commentaire = String(raw.commentaire ?? raw.remarque ?? raw.note ?? raw.comment ?? "").trim();
       return {
-        id: String(id),
-        nom,
+        id: String(id ?? nom),
+        nom: nom || String(id),
         statut,
         adultes,
         enfants,
@@ -1362,22 +1352,25 @@
       const rawFoyers = Array.isArray(root.foyers) ? root.foyers
         : Array.isArray(root.invites) ? root.invites
         : Array.isArray(root.guests) ? root.guests
-        : [];
+        : null;
       const rawContribs = Array.isArray(root.contributions) ? root.contributions
         : Array.isArray(root.apports) ? root.apports
-        : [];
+        : null;
       const rawKids = Array.isArray(root.enfants) ? root.enfants
         : Array.isArray(root.kids) ? root.kids
-        : [];
+        : null;
 
-      if (!rawFoyers.length && !rawContribs.length && !rawKids.length) {
+      if (!rawFoyers && !rawContribs && !rawKids) {
         return null;
       }
 
       return {
-        foyers: rawFoyers.map(normalizeFoyer).filter(Boolean),
-        contributions: rawContribs.map(normalizeContribution).filter(Boolean),
-        enfants: rawKids.map(normalizeKid).filter(Boolean)
+        hasFoyers: Array.isArray(rawFoyers),
+        foyers: Array.isArray(rawFoyers) ? rawFoyers.map(normalizeFoyer).filter(Boolean) : [],
+        hasContribs: Array.isArray(rawContribs),
+        contributions: Array.isArray(rawContribs) ? rawContribs.map(normalizeContribution).filter(Boolean) : [],
+        hasKids: Array.isArray(rawKids),
+        enfants: Array.isArray(rawKids) ? rawKids.map(normalizeKid).filter(Boolean) : []
       };
     }
 
@@ -1688,7 +1681,13 @@
       const countBadge = document.getElementById("foyersCountBadge");
       if (countBadge) countBadge.innerHTML = `${state.foyers.length} <span class="fold-chevron">▾</span>`;
 
-      document.getElementById("foyersList").innerHTML = state.foyers.map(f => {
+      const listEl = document.getElementById("foyersList");
+      if (!state.foyers.length) {
+        listEl.innerHTML = '<div class="empty-msg">Aucun foyer reçu depuis la synchronisation.</div>';
+        return;
+      }
+
+      listEl.innerHTML = state.foyers.map(f => {
         const st = String(f.statut || "").trim();
         let badgeClass = "st-wait";
         let badgeLabel = "⏳ En attente";
@@ -1787,11 +1786,9 @@
       const snap = extractSnapshot(data);
       if (!snap) return false;
 
-      if (snap.foyers.length) {
-        state.foyers = snap.foyers;
-      }
-      state.contributions = snap.contributions;
-      state.enfants = snap.enfants;
+      if (snap.hasFoyers) state.foyers = snap.foyers;
+      if (snap.hasContribs) state.contributions = snap.contributions;
+      if (snap.hasKids) state.enfants = snap.enfants;
 
       renderFoyerSelect();
       syncPresenceFormFromFoyer();
