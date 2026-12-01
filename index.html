@@ -854,6 +854,22 @@
     .quick-items { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
     .quick-items-label { font-size: 0.9rem; font-weight: 700; }
     .quick-item { border: 1px solid var(--line-cream); background: var(--cream-soft); color: var(--ink-dark); border-radius: 999px; padding: 9px 13px; min-height: 44px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+    .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+    .contribution-simple { padding: 18px; }
+    .contribution-categories { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin: 14px 0 18px; }
+    .contribution-category { min-height: 76px; border: 2px solid var(--line-cream); border-radius: 14px; background: var(--cream-soft); color: var(--ink-dark); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 9px 6px; font: inherit; font-size: 1rem; font-weight: 750; cursor: pointer; }
+    .contribution-category:last-child { grid-column: 1 / -1; flex-direction: row; min-height: 60px; }
+    .contribution-category-icon { font-size: 1.65rem; line-height: 1.1; }
+    .contribution-category.active { border-color: var(--card-crimson); background: #fff0d4; box-shadow: inset 0 0 0 1px var(--card-crimson); }
+    .contribution-article { margin: 0 0 12px; }
+    .contribution-article label { font-size: 1.08rem; margin-bottom: 8px; }
+    .contribution-article input { min-height: 58px; font-size: 1.08rem; }
+    .contribution-quantity { border: 1px solid var(--line-cream); border-radius: 12px; background: rgba(255,255,255,.35); margin: 0 0 14px; padding: 0 12px; }
+    .contribution-quantity summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-size: .98rem; font-weight: 700; }
+    .contribution-quantity[open] { padding-bottom: 12px; }
+    .contribution-submit { min-height: 58px; font-size: 1.12rem; }
+    .contribution-footnote { margin: 10px 0 0; text-align: center; font-size: .88rem; color: var(--ink-soft, #655e54); }
+    @media (min-width: 600px) { .contribution-categories { grid-template-columns: repeat(5, minmax(0,1fr)); } .contribution-category:last-child { grid-column: auto; flex-direction: column; min-height: 76px; } }
     .kid-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; cursor: pointer; }
     .kid-summary::-webkit-details-marker { display: none; }
     .kid-summary-name { font-size: 1.15rem; font-weight: 800; }
@@ -924,44 +940,51 @@
 
       <!-- ONGLET 1 : CONTRIBUTIONS -->
       <section id="panelContrib">
-        <div class="cream-card">
-          <div class="card-heading">Ajouter une contribution</div>
-          <p class="card-desc">Indiquez ce que vous apportez pour le réveillon à Ingré.</p>
+        <div class="cream-card contribution-simple">
+          <div class="card-heading">Qu’apportez-vous ?</div>
+          <p class="card-desc">Choisissez une catégorie, écrivez votre article, puis ajoutez-le.</p>
 
-          <div class="grid-2">
-            <div>
-              <label for="catSelect">Catégorie</label>
-              <select id="catSelect">
-                <option value="🥂 À boire">🥂 À boire</option>
-                <option value="🍢 Salé (apéro)">🍢 Salé (apéro)</option>
-                <option value="🍰 Sucré / Dessert">🍰 Sucré / Dessert</option>
-                <option value="🪑 Mobilier (chaises…)">🪑 Mobilier (chaises…)</option>
-                <option value="✨ Accessoires & Déco">✨ Accessoires &amp; Déco</option>
-              </select>
+          <div class="contribution-categories" role="group" aria-label="Choisir une catégorie">
+            <button type="button" class="contribution-category active" aria-pressed="true" data-category="🥂 À boire" onclick="chooseCategory('🥂 À boire', this)">
+              <span class="contribution-category-icon">🥂</span><span>À boire</span>
+            </button>
+            <button type="button" class="contribution-category" aria-pressed="false" data-category="🍢 Salé (apéro)" onclick="chooseCategory('🍢 Salé (apéro)', this)">
+              <span class="contribution-category-icon">🍢</span><span>Apéritif salé</span>
+            </button>
+            <button type="button" class="contribution-category" aria-pressed="false" data-category="🍰 Sucré / Dessert" onclick="chooseCategory('🍰 Sucré / Dessert', this)">
+              <span class="contribution-category-icon">🍰</span><span>Sucré</span>
+            </button>
+            <button type="button" class="contribution-category" aria-pressed="false" data-category="🪑 Mobilier (chaises…)" onclick="chooseCategory('🪑 Mobilier (chaises…)', this)">
+              <span class="contribution-category-icon">🪑</span><span>Chaises</span>
+            </button>
+            <button type="button" class="contribution-category" aria-pressed="false" data-category="✨ Accessoires & Déco" onclick="chooseCategory('✨ Accessoires & Déco', this)">
+              <span class="contribution-category-icon">✨</span><span>Décoration</span>
+            </button>
+          </div>
+          <select id="catSelect" aria-label="Catégorie" class="visually-hidden">
+            <option value="🥂 À boire" selected>🥂 À boire</option>
+            <option value="🍢 Salé (apéro)">🍢 Salé (apéro)</option>
+            <option value="🍰 Sucré / Dessert">🍰 Sucré / Dessert</option>
+            <option value="🪑 Mobilier (chaises…)">🪑 Mobilier (chaises…)</option>
+            <option value="✨ Accessoires & Déco">✨ Accessoires &amp; Déco</option>
+          </select>
+
+          <div class="contribution-article">
+            <label for="articleInput">J’apporte…</label>
+            <input type="text" id="articleInput" maxlength="250" placeholder="Ex. une bouteille de jus, des chips…" autocomplete="off" />
+          </div>
+
+          <details class="contribution-quantity">
+            <summary>J’en apporte plusieurs</summary>
+            <div class="quantity-stepper" aria-label="Choisir la quantité">
+              <button type="button" class="qty-btn" onclick="changeQuantity(-1)" aria-label="Diminuer la quantité">−</button>
+              <input type="number" id="qtyInput" value="1" min="1" max="100" inputmode="numeric" aria-label="Quantité" />
+              <button type="button" class="qty-btn" onclick="changeQuantity(1)" aria-label="Augmenter la quantité">+</button>
             </div>
-            <div>
-              <label for="qtyInput">Quantité</label>
-              <div class="quantity-stepper" aria-label="Choisir la quantité">
-                <button type="button" class="qty-btn" onclick="changeQuantity(-1)" aria-label="Diminuer la quantité">−</button>
-                <input type="number" id="qtyInput" value="1" min="1" max="100" inputmode="numeric" aria-label="Quantité" />
-                <button type="button" class="qty-btn" onclick="changeQuantity(1)" aria-label="Augmenter la quantité">+</button>
-              </div>
-            </div>
-          </div>
+          </details>
 
-          <div style="margin-bottom: 12px;">
-            <label for="articleInput">Article</label>
-            <input type="text" id="articleInput" maxlength="250" placeholder="Ex : 2 bouteilles de crémant, verrines, nappe..." />
-          </div>
-
-          <div class="quick-items" aria-label="Suggestions d’articles fréquents">
-            <span class="quick-items-label">Idées rapides :</span>
-            <button type="button" class="quick-item" onclick="setQuickArticle('Boissons')">Boissons</button>
-            <button type="button" class="quick-item" onclick="setQuickArticle('Chips / biscuits apéritif')">Apéritif</button>
-            <button type="button" class="quick-item" onclick="setQuickArticle('Dessert')">Dessert</button>
-            <button type="button" class="quick-item" onclick="setQuickArticle('Chaises')">Chaises</button>
-          </div>
-          <button type="button" class="btn btn-gold" onclick="addContribution()">Ajouter ma contribution</button>
+          <button type="button" class="btn btn-gold contribution-submit" onclick="addContribution()">Ajouter</button>
+          <p class="contribution-footnote">Votre contribution sera ajoutée à la liste commune.</p>
         </div>
 
         <div class="chips-scroll" id="filterStrip">
@@ -1475,6 +1498,17 @@
       return confirmed;
     }
 
+    function chooseCategory(category, button) {
+      const select = document.getElementById("catSelect");
+      if (!CATEGORIES.includes(category)) return;
+      select.value = category;
+      document.querySelectorAll(".contribution-category").forEach(el => {
+        const selected = el.dataset.category === category;
+        el.classList.toggle("active", selected);
+        el.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+    }
+
     function changeQuantity(delta) {
       const input = document.getElementById("qtyInput");
       const value = Math.max(1, Math.min(100, Number(input.value || 1) + delta));
@@ -1544,7 +1578,8 @@
     async function addContribution() {
       if (!appState.selectedFoyer) { notify("👆 Sélectionnez votre foyer en haut"); document.getElementById("foyerSelect").focus(); return; }
       const categorie = document.getElementById("catSelect").value;
-      const quantite = Number(document.getElementById("qtyInput").value || 1);
+      const quantityPanel = document.querySelector(".contribution-quantity");
+      const quantite = quantityPanel && quantityPanel.open ? Number(document.getElementById("qtyInput").value || 1) : 1;
       const article = document.getElementById("articleInput").value.trim();
       if (!article) { notify("✍️ Précisez ce que vous apportez"); document.getElementById("articleInput").focus(); return; }
       if (!CATEGORIES.includes(categorie) || !Number.isInteger(quantite) || quantite < 1 || quantite > 100 || article.length > 250) { notify("⚠️ Vérifiez la catégorie, la quantité et le libellé (250 caractères max)"); return; }
@@ -1552,7 +1587,13 @@
       appState.contributions.push({ ID: "TEMP_" + Date.now(), Foyer: appState.selectedFoyer, Categorie: categorie, Article: article, Quantite: quantite });
       renderAll();
       const ok = await sendAction({ action: "add_item", foyer: appState.selectedFoyer, categorie, article, quantite }, baseline);
-      if (ok) { document.getElementById("articleInput").value = ""; document.getElementById("qtyInput").value = "1"; }
+      if (ok) {
+        document.getElementById("articleInput").value = "";
+        document.getElementById("qtyInput").value = "1";
+        const quantityPanel = document.querySelector(".contribution-quantity");
+        if (quantityPanel) quantityPanel.open = false;
+        document.getElementById("articleInput").focus();
+      }
     }
 
     function openEditContrib(id) {
