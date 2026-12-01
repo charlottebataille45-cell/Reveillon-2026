@@ -295,6 +295,10 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
 
+    .tab-btn.locked-tab {
+      opacity: 0.55;
+    }
+
     /* Champs & boutons */
     label {
       display: block;
@@ -698,6 +702,12 @@
       display: flex;
     }
 
+    .modal-wrap.center-box {
+      align-items: center;
+      padding: 16px;
+      z-index: 160;
+    }
+
     .modal-card {
       width: 100%;
       max-width: 540px;
@@ -708,6 +718,28 @@
       padding: 18px 16px 28px;
       max-height: 88vh;
       overflow-y: auto;
+    }
+
+    .modal-card.alert-card {
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      text-align: center;
+    }
+
+    .alert-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--card-crimson);
+      margin-bottom: 8px;
+    }
+
+    .alert-msg {
+      font-size: 0.96rem;
+      color: var(--ink-dark);
+      margin-bottom: 16px;
+      line-height: 1.5;
     }
 
     .modal-top {
@@ -984,153 +1016,90 @@
           </details>
 
           <button type="button" class="btn btn-gold contribution-submit" onclick="addContribution()">Ajouter</button>
-          <p class="contribution-footnote">Votre contribution sera ajoutée à la liste commune.</p>
+          <p class="contribution-footnote">Votre contribution sera ajoutée à la liste</p>
         </div>
 
-        <div class="chips-scroll" id="filterStrip">
-          <button type="button" class="filter-chip active" onclick="setFilter('ALL', this)">Tout</button>
-          <button type="button" class="filter-chip" onclick="setFilter('MINE', this)">⭐ Mon foyer</button>
-          <button type="button" class="filter-chip" onclick="setFilter('🥂 À boire', this)">🥂 Boissons</button>
-          <button type="button" class="filter-chip" onclick="setFilter('🍢 Salé (apéro)', this)">🍢 Salé</button>
-          <button type="button" class="filter-chip" onclick="setFilter('🍰 Sucré / Dessert', this)">🍰 Sucré</button>
-          <button type="button" class="filter-chip" onclick="setFilter('🪑 Mobilier (chaises…)', this)">🪑 Mobilier</button>
-          <button type="button" class="filter-chip" onclick="setFilter('✨ Accessoires & Déco', this)">✨ Déco</button>
+        <div class="chips-scroll" id="filterChips">
+          <button type="button" class="filter-chip active" data-cat="ALL" onclick="setFilter('ALL')">Tout voir</button>
+          <button type="button" class="filter-chip" data-cat="🥂 À boire" onclick="setFilter('🥂 À boire')">🥂 À boire</button>
+          <button type="button" class="filter-chip" data-cat="🍢 Salé (apéro)" onclick="setFilter('🍢 Salé (apéro)')">🍢 Salé</button>
+          <button type="button" class="filter-chip" data-cat="🍰 Sucré / Dessert" onclick="setFilter('🍰 Sucré / Dessert')">🍰 Sucré</button>
+          <button type="button" class="filter-chip" data-cat="🪑 Mobilier (chaises…)" onclick="setFilter('🪑 Mobilier (chaises…)')">🪑 Chaises</button>
+          <button type="button" class="filter-chip" data-cat="✨ Accessoires & Déco" onclick="setFilter('✨ Accessoires & Déco')">✨ Déco</button>
         </div>
 
-        <div id="contributionsList"></div>
+        <div id="contribList"></div>
       </section>
 
-      <!-- ONGLET 2 : PRÉSENCES, CHAISES & NOUVEL INVITÉ -->
+      <!-- ONGLET 2 : PRÉSENCES & CHAISES -->
       <section id="panelPresence" class="hidden">
         <div class="cream-card">
-          <div class="card-heading">Ma réponse &amp; mes chaises</div>
-          <p class="card-desc">
-            Cadeau surprise (~10 €) : <strong>1 par adulte présent</strong>.
-          </p>
+          <div class="card-heading">Ma réponse pour mon foyer</div>
+          <p class="card-desc">Indiquez votre venue, le nombre de personnes et combien de chaises vous pouvez apporter.</p>
 
+          <label>Statut de présence</label>
           <div class="status-choices">
-            <button type="button" class="status-choice" id="btnYes" onclick="setStatusChoice('Présent')">✅ Présent</button>
-            <button type="button" class="status-choice" id="btnMaybe" onclick="setStatusChoice('À confirmer')">❓ À confirmer</button>
-            <button type="button" class="status-choice" id="btnNo" onclick="setStatusChoice('Absent')">❌ Absent</button>
+            <button type="button" class="status-choice" id="btnStYes" onclick="setMyStatus('Présent')">✅ Présent</button>
+            <button type="button" class="status-choice" id="btnStMaybe" onclick="setMyStatus('Peut-être')">🤔 Peut-être</button>
+            <button type="button" class="status-choice" id="btnStNo" onclick="setMyStatus('Absent')">❌ Absent</button>
           </div>
 
           <div class="grid-3">
             <div>
-              <label for="adultesInput">Adultes</label>
-              <input type="number" id="adultesInput" min="0" max="15" value="1" />
+              <label for="myAdults">Adultes</label>
+              <input type="number" id="myAdults" min="0" max="10" value="0" />
             </div>
             <div>
-              <label for="enfantsInput">Enfants</label>
-              <input type="number" id="enfantsInput" min="0" max="15" value="0" />
+              <label for="myKids">Enfants</label>
+              <input type="number" id="myKids" min="0" max="10" value="0" />
             </div>
             <div>
-              <label for="chaisesInput">Chaises</label>
-              <input type="number" id="chaisesInput" min="0" max="30" value="0" />
+              <label for="myChairs">Chaises</label>
+              <input type="number" id="myChairs" min="0" max="12" value="0" />
             </div>
           </div>
 
-          <div style="margin-bottom: 12px;">
-            <label for="noteInput">Remarque (optionnel)</label>
-            <input type="text" id="noteInput" maxlength="500" placeholder="Ex : arrivée vers 19h30, 2 chaises pliantes..." />
+          <div style="margin-bottom:12px;">
+            <label for="myComment">Message / précision</label>
+            <input type="text" id="myComment" maxlength="200" placeholder="Ex. arrive vers 19h30, prévoit 2 chaises pliantes…" />
           </div>
 
-          <button type="button" class="btn btn-gold" onclick="savePresence()">Enregistrer ma réponse</button>
+          <button type="button" class="btn btn-gold" id="savePresenceBtn" onclick="saveMyPresence()">Enregistrer ma réponse</button>
         </div>
 
         <div class="cream-card">
-          <div class="card-heading">Bilan des chaises</div>
-          <div id="chairsAlert" class="chairs-banner warn">Calcul en cours…</div>
-          <div id="chairsContributors" class="chair-tags"></div>
+          <div class="card-heading">Bilan des places &amp; chaises</div>
+          <div id="chairsBanner" class="chairs-banner warn">Calcul en cours…</div>
+          <div class="chair-tags" id="chairsByFoyer"></div>
         </div>
 
         <div class="cream-card">
-          <div class="card-heading">Ajouter un nouvel invité</div>
-          <p class="card-desc">Ajoutez un foyer solo ou en couple, avec ou sans enfant.</p>
-          <div class="grid-2">
-            <div>
-              <label for="guestPrenom">Prénom principal *</label>
-              <input type="text" id="guestPrenom" placeholder="Ex : Camille" />
-            </div>
-            <div>
-              <label for="guestConjoint">Conjoint(e)</label>
-              <input type="text" id="guestConjoint" placeholder="Ex : Lucas" />
-            </div>
-          </div>
-          <div class="grid-2">
-            <div>
-              <label for="guestEnfants">Enfants</label>
-              <input type="number" id="guestEnfants" min="0" max="15" value="0" />
-            </div>
-            <div>
-              <label for="guestStatut">Statut</label>
-              <select id="guestStatut">
-                <option value="Présent">Présent</option>
-                <option value="À confirmer">À confirmer</option>
-                <option value="En attente">En attente</option>
-                <option value="Absent">Absent</option>
-              </select>
-            </div>
-          </div>
-          <button type="button" class="btn btn-crimson" style="width:100%; padding:11px;" onclick="addGuest()">
-            Ajouter cet invité
-          </button>
-        </div>
-
-        <div class="cream-card">
-          <div class="card-heading">Tous les foyers</div>
-          <div id="foyersSummary"></div>
+          <div class="card-heading">Réponses des foyers</div>
+          <div id="foyersList"></div>
         </div>
       </section>
 
-      <!-- ONGLET 3 : LISTES DES ENFANTS -->
+      <!-- ONGLET 3 : LISTES ENFANTS -->
       <section id="panelEnfants" class="hidden">
         <div class="cream-card">
-          <div class="card-heading">Publier ou partager une liste d'enfant</div>
-          <p class="card-desc">
-            Accès libre : chacun peut publier, compléter ou mettre à jour une liste (texte et/ou lien).
-          </p>
-
-          <div style="margin-bottom: 10px;">
-            <label for="kidNameInput">Prénom de l'enfant *</label>
-            <input type="text" id="kidNameInput" maxlength="80" placeholder="Ex : Milo" />
-          </div>
-
-          <div style="margin-bottom: 10px;">
-            <label for="kidTextInput">Idées / liste (texte)</label>
-            <textarea id="kidTextInput" maxlength="5000" placeholder="Ex : jeu de société, livre, déguisement..."></textarea>
-          </div>
-
-          <div class="grid-2">
-            <div>
-              <label for="kidLinkInput">Lien web</label>
-              <input type="url" id="kidLinkInput" placeholder="https://..." />
-            </div>
-            <div>
-              <label for="kidTakenInput">Déjà pris / précision</label>
-              <input type="text" id="kidTakenInput" maxlength="500" placeholder="Ex : livre déjà prévu" />
-            </div>
-          </div>
-
-          <button type="button" class="btn btn-gold" onclick="addChildList()">Publier la liste</button>
+          <div class="card-heading">Listes d’idées cadeaux des enfants</div>
+          <p class="card-desc">Chaque parent peut déposer des idées pour ses enfants, et chacun peut indiquer « Je m’en occupe » pour éviter les doublons.</p>
+          <button type="button" class="btn btn-crimson" onclick="openKidModal(null)">➕ Ajouter un enfant &amp; ses idées</button>
         </div>
 
-        <div id="childListsContainer"></div>
+        <div id="kidsList"></div>
       </section>
     </main>
   </div>
 
-  <!-- MODALE CONTRIBUTION -->
-  <div class="modal-wrap" id="modalContrib">
+  <!-- MODALE ÉDITION CONTRIBUTION -->
+  <div class="modal-wrap" id="editContribModal" onclick="closeModalOnBackdrop(event, 'editContribModal')">
     <div class="modal-card">
       <div class="modal-top">
-        <strong class="card-heading" style="margin:0;">Modifier la contribution</strong>
-        <button type="button" class="modal-x" onclick="closeModal('modalContrib')">✕</button>
+        <div class="card-heading">Modifier l’article</div>
+        <button type="button" class="modal-x" onclick="closeModal('editContribModal')">✕</button>
       </div>
       <input type="hidden" id="editContribId" />
-      <div style="margin-bottom: 10px;">
-        <label for="editContribFoyer">Foyer</label>
-        <select id="editContribFoyer"></select>
-      </div>
       <div class="grid-2">
         <div>
           <label for="editContribCat">Catégorie</label>
@@ -1147,67 +1116,83 @@
           <input type="number" id="editContribQty" min="1" max="100" />
         </div>
       </div>
-      <div style="margin-bottom: 14px;">
-        <label for="editContribArticle">Article</label>
-        <input type="text" id="editContribArticle" />
+      <div style="margin-bottom:12px;">
+        <label for="editContribItem">Article</label>
+        <input type="text" id="editContribItem" maxlength="250" />
       </div>
-      <button type="button" class="btn btn-gold" onclick="saveEditContrib()">Enregistrer</button>
+      <button type="button" class="btn btn-gold" onclick="saveEditContribution()">Enregistrer les modifications</button>
     </div>
   </div>
 
-  <!-- MODALE LISTE ENFANT -->
-  <div class="modal-wrap" id="modalChild">
+  <!-- MODALE ENFANT (AJOUT / MODIF IDÉES) -->
+  <div class="modal-wrap" id="kidModal" onclick="closeModalOnBackdrop(event, 'kidModal')">
     <div class="modal-card">
       <div class="modal-top">
-        <strong class="card-heading" style="margin:0;">Modifier la liste enfant</strong>
-        <button type="button" class="modal-x" onclick="closeModal('modalChild')">✕</button>
+        <div class="card-heading" id="kidModalTitle">Ajouter un enfant</div>
+        <button type="button" class="modal-x" onclick="closeModal('kidModal')">✕</button>
       </div>
-      <input type="hidden" id="editChildId" />
-      <div style="margin-bottom: 10px;">
-        <label for="editChildName">Prénom de l'enfant</label>
-        <input type="text" id="editChildName" />
-      </div>
-      <div style="margin-bottom: 10px;">
-        <label for="editChildText">Idées / liste (texte)</label>
-        <textarea id="editChildText"></textarea>
-      </div>
+      <input type="hidden" id="kidEditId" />
       <div class="grid-2">
         <div>
-          <label for="editChildLink">Lien web</label>
-          <input type="url" id="editChildLink" />
+          <label for="kidNameInput">Prénom de l’enfant</label>
+          <input type="text" id="kidNameInput" maxlength="80" placeholder="Ex. Léo" />
         </div>
         <div>
-          <label for="editChildTaken">Déjà pris / précision</label>
-          <input type="text" id="editChildTaken" />
+          <label for="kidAgeInput">Âge (optionnel)</label>
+          <input type="text" id="kidAgeInput" maxlength="30" placeholder="Ex. 6 ans" />
         </div>
       </div>
-      <button type="button" class="btn btn-gold" onclick="saveEditChild()">Enregistrer</button>
+      <div style="margin-bottom:12px;">
+        <label for="kidIdeasInput">Idées cadeaux (une idée par ligne ou séparées par des virgules)</label>
+        <textarea id="kidIdeasInput" placeholder="Ex.&#10;Livre animé sur l'espace&#10;Jeu de société rapide&#10;Feutres pinceaux"></textarea>
+      </div>
+      <button type="button" class="btn btn-gold" onclick="saveKid()">Enregistrer la liste</button>
+    </div>
+  </div>
+
+  <!-- MODALE "JE M'EN OCCUPE" -->
+  <div class="modal-wrap" id="claimModal" onclick="closeModalOnBackdrop(event, 'claimModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="card-heading" id="claimModalTitle">Je m’en occupe</div>
+        <button type="button" class="modal-x" onclick="closeModal('claimModal')">✕</button>
+      </div>
+      <p class="card-desc">Précisez ce que vous prenez (ou laissez l’idée générale). Les autres verront que c’est réservé.</p>
+      <input type="hidden" id="claimKidId" />
+      <div style="margin-bottom:12px;">
+        <label for="claimNoteInput">Cadeau pris / précision</label>
+        <input type="text" id="claimNoteInput" maxlength="200" placeholder="Ex. Je prends le jeu de société" />
+      </div>
+      <button type="button" class="btn btn-gold" onclick="confirmClaimKid()">Confirmer</button>
+    </div>
+  </div>
+
+  <!-- MODALE MESSAGE D'AVERTISSEMENT PRÉSENCE EN ATTENTE -->
+  <div class="modal-wrap center-box" id="presenceAlertModal" onclick="closeModalOnBackdrop(event, 'presenceAlertModal')">
+    <div class="modal-card alert-card">
+      <div class="alert-title">⏳ Présence en attente</div>
+      <p class="alert-msg" id="presenceAlertText">Vous devez renseigner et enregistrer votre présence avant d’accéder aux contributions ou aux listes enfants.</p>
+      <button type="button" class="btn btn-gold" onclick="goToPresenceFromAlert()">Renseigner ma présence</button>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzW2emyVwaX6LRehD8gFv1qaspFJLy5kAaipExGdBDJthALb6Fyos5zr7klEzsnvFj-PA/exec";
-    const CACHE_KEY = "noel24_ingre_cache_v5";
-    const FOYER_KEY = "noel24_ingre_foyer";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzW2emyVwaX6LRehD8gFv1qaspFJLy5kAaipExGdBDJthALb6Fyos5zr7klEzsnvFj-PA/exec";
+    const STORAGE_KEY = "noel_ingre_2026_foyer_id";
+    const CACHE_KEY = "noel_ingre_2026_cache_v1";
 
-    const INITIAL_FOYERS = [
-      { Foyer: "Charlotte & Mathieu", Statut: "Présent", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "Hôtes à Ingré" },
-      { Foyer: "Mamie Colette & Régis", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Isabelle (maman de Charlotte)", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Richard & Isabelle Defreitas", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Mamie Sylvie", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Papy Michel & Isabelle Votelet", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Amélia", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Mélanie", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Thomas Moret", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Amélie & Joy", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Parrain & Marraine", Statut: "En attente", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Chloé", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Élise", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" },
-      { Foyer: "Olivier", Statut: "En attente", Adultes: 1, Enfants: 0, Chaises_Apportees: 0, Note: "" }
-    ];
+    const state = {
+      foyers: [],
+      contributions: [],
+      enfants: [],
+      currentFoyerId: "",
+      activeTab: "contrib",
+      filterCat: "ALL",
+      draftStatus: "",
+      isSyncing: false
+    };
 
     const CATEGORIES = [
       "🥂 À boire",
@@ -1217,763 +1202,877 @@
       "✨ Accessoires & Déco"
     ];
 
-    const pendingActions = new Set();
-    let lastConfirmedData = null;
-
-    const appState = {
-      selectedFoyer: localStorage.getItem(FOYER_KEY) || "",
-      filter: "ALL",
-      statusChoice: "",
-      foyers: cloneData(INITIAL_FOYERS),
-      contributions: [],
-      listesEnfants: []
-    };
-
-    function cloneData(val) {
-      return JSON.parse(JSON.stringify(val));
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const cached = readCache();
-      if (cached) {
-        if (Array.isArray(cached.foyers) && cached.foyers.length) appState.foyers = cached.foyers;
-        if (Array.isArray(cached.contributions)) appState.contributions = cached.contributions;
-        if (Array.isArray(cached.listesEnfants)) appState.listesEnfants = cached.listesEnfants;
-      }
-      renderFoyerSelectors();
-      syncFoyerBadge();
-      syncPresenceInputs();
-      renderAll();
-      if (appState.selectedFoyer) {
-        const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
-        switchTab(foyer && foyer.Statut === "En attente" ? "presence" : "contrib");
-      } else {
-        switchTab("contrib");
-      }
-      loadData(false);
-    });
-
-    function readCache() {
-      try {
-        return JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-      } catch {
-        return null;
-      }
-    }
-
-    function writeCache() {
-      try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify({
-          foyers: appState.foyers,
-          contributions: appState.contributions,
-          listesEnfants: appState.listesEnfants
-        }));
-      } catch {}
-    }
-
-    function notify(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(notify._t);
-      notify._t = setTimeout(() => el.classList.remove("show"), 2500);
-    }
-
-    function esc(v) {
-      return String(v ?? "")
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    function cleanUrl(raw) {
-      const s = String(raw || "").trim();
-      if (!s) return "";
-      return /^https?:\/\//i.test(s) ? s : "https://" + s;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
-    function renderFoyerSelectors() {
-      const mainSel = document.getElementById("foyerSelect");
-      const editSel = document.getElementById("editContribFoyer");
-      const cur = appState.selectedFoyer;
-
-      mainSel.innerHTML = '<option value="">-- Choisir mon foyer --</option>';
-      editSel.innerHTML = "";
-
-      appState.foyers.forEach(f => {
-        const o1 = document.createElement("option");
-        o1.value = f.Foyer;
-        o1.textContent = f.Foyer;
-        mainSel.appendChild(o1);
-
-        const o2 = document.createElement("option");
-        o2.value = f.Foyer;
-        o2.textContent = f.Foyer;
-        editSel.appendChild(o2);
-      });
-
-      if (cur && appState.foyers.some(f => f.Foyer === cur)) {
-        mainSel.value = cur;
-      } else if (cur) {
-        appState.selectedFoyer = "";
-        localStorage.removeItem(FOYER_KEY);
-      }
+    function showPresenceAlert(customMessage) {
+      const msgEl = document.getElementById("presenceAlertText");
+      const defaultMsg = "Votre foyer est actuellement « En attente » : vous devez renseigner et enregistrer votre présence avant d’accéder aux contributions ou aux listes enfants.";
+      msgEl.textContent = customMessage || defaultMsg;
+      document.getElementById("presenceAlertModal").classList.add("open");
     }
 
-    function syncFoyerBadge() {
-      const b = document.getElementById("foyerBadge");
-      b.textContent = appState.selectedFoyer ? "✓ " + appState.selectedFoyer : "Non sélectionné";
+    function goToPresenceFromAlert() {
+      closeModal("presenceAlertModal");
+      switchTab("presence", true);
     }
 
-    function onSelectFoyer() {
-      appState.selectedFoyer = document.getElementById("foyerSelect").value;
-      if (appState.selectedFoyer) localStorage.setItem(FOYER_KEY, appState.selectedFoyer);
-      else localStorage.removeItem(FOYER_KEY);
-      syncFoyerBadge();
-      syncPresenceInputs();
-      renderAll();
-      const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
-      switchTab(foyer && foyer.Statut === "En attente" ? "presence" : "contrib");
+    function getCurrentFoyer() {
+      if (!state.currentFoyerId) return null;
+      return state.foyers.find(f => String(f.id) === String(state.currentFoyerId)) || null;
     }
 
-    function switchTab(tab) {
-      const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
-      if (!appState.selectedFoyer) {
-        notify("👆 Choisissez votre foyer en haut de la page");
-        document.getElementById("foyerSelect").focus();
-        tab = "contrib";
-      } else if (foyer && foyer.Statut === "En attente" && tab !== "presence") {
-        notify("✅ Déclarez d’abord vos présences pour continuer");
-        tab = "presence";
-      }
-      const config = {
-        contrib: ["panelContrib", "tabContrib"],
-        presence: ["panelPresence", "tabPresence"],
-        enfants: ["panelEnfants", "tabEnfants"]
-      };
-      Object.entries(config).forEach(([k, [panelId, btnId]]) => {
-        const isAct = k === tab;
-        document.getElementById(panelId).classList.toggle("hidden", !isAct);
-        document.getElementById(btnId).classList.toggle("active", isAct);
-        document.getElementById(btnId).setAttribute("aria-selected", isAct ? "true" : "false");
-      });
+    function isPresenceConfirmed() {
+      const f = getCurrentFoyer();
+      if (!f) return false;
+      const st = String(f.statut || "").trim();
+      return st === "Présent" || st === "Peut-être" || st === "Absent";
     }
 
-    async function fetchServerData() {
-      const res = await fetch(SCRIPT_URL, { method: "GET", cache: "no-store" });
-      if (!res.ok) throw new Error("Lecture Google Sheets impossible");
-      const data = await res.json();
-      if (!data || data.status !== "ok") throw new Error("Réponse Google Sheets invalide");
-      return data;
-    }
-
-    function applyServerData(data) {
-      if (Array.isArray(data.foyers) && data.foyers.length) appState.foyers = data.foyers;
-      appState.contributions = Array.isArray(data.contributions) ? data.contributions : [];
-      appState.listesEnfants = Array.isArray(data.listesEnfants) ? data.listesEnfants : [];
-      lastConfirmedData = {
-        foyers: cloneData(appState.foyers),
-        contributions: cloneData(appState.contributions),
-        listesEnfants: cloneData(appState.listesEnfants)
-      };
-      writeCache();
-      renderFoyerSelectors();
-      syncFoyerBadge();
-      syncPresenceInputs();
-      renderAll();
-      if (appState.selectedFoyer) {
-        const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
-        switchTab(foyer && foyer.Statut === "En attente" ? "presence" : "contrib");
-      }
-    }
-
-    async function loadData(showMsg = false) {
-      const btn = document.getElementById("refreshBtn");
-      if (btn) btn.disabled = true;
-      try {
-        const data = await fetchServerData();
-        applyServerData(data);
-        if (showMsg) notify("🔄 Données synchronisées");
-        return data;
-      } catch (e) {
-        console.error(e);
-        if (showMsg) notify("⚠️ Hors ligne : données locales affichées");
-        return null;
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    function actionKey(payload) {
-      return payload.action + ":" + String(payload.id || payload.foyer || payload.enfant || JSON.stringify(payload));
-    }
-
-    function actionButtonStart() {
-      const el = document.activeElement;
-      if (el && el.tagName === "BUTTON") {
-        return { el, text: el.textContent, disabled: el.disabled };
-      }
-      return null;
-    }
-
-    function verifyAction(payload, data, baseline = {}) {
-      const foyers = data.foyers || [];
-      const items = data.contributions || [];
-      const lists = data.listesEnfants || [];
-      const same = (a, b) => String(a ?? "") === String(b ?? "");
-      switch (payload.action) {
-        case "update_presence": {
-          const f = foyers.find(x => same(x.Foyer, payload.foyer));
-          return !!f && same(f.Statut, payload.statut) && Number(f.Adultes) === Number(payload.adultes) && Number(f.Enfants) === Number(payload.enfants) && Number(f.Chaises_Apportees) === Number(payload.chaisesApportees) && same(f.Note, payload.note);
-        }
-        case "add_foyer": {
-          const label = payload.prenomConjoint ? `${payload.prenomPrincipal} & ${payload.prenomConjoint}` : payload.prenomPrincipal;
-          return foyers.filter(x => same(x.Foyer, label) && Number(x.Enfants) === Number(payload.nbEnfants) && same(x.Statut, payload.statut)).length > (baseline.foyerCount || 0);
-        }
-        case "add_item":
-          return items.filter(x => same(x.Foyer, payload.foyer) && same(x.Categorie, payload.categorie) && same(x.Article, payload.article) && Number(x.Quantite) === Number(payload.quantite || 1)).length > (baseline.itemCount || 0);
-        case "update_item": {
-          const it = items.find(x => same(x.ID, payload.id));
-          return !!it && same(it.Foyer, payload.foyer) && same(it.Categorie, payload.categorie) && same(it.Article, payload.article) && Number(it.Quantite) === Number(payload.quantite || 1);
-        }
-        case "delete_item": return !items.some(x => same(x.ID, payload.id));
-        case "add_child_list":
-          return lists.filter(x => same(x.Enfant, payload.enfant) && same(x.Foyer_Publie, payload.foyerPublie) && same(x.Liste_Texte, payload.listeTexte) && same(x.Lien_Web, payload.lienWeb) && same(x.Note_Prise, payload.notePrise)).length > (baseline.listCount || 0);
-        case "update_child_list": {
-          const li = lists.find(x => same(x.ID, payload.id));
-          return !!li && same(li.Enfant, payload.enfant) && same(li.Foyer_Publie, payload.foyerPublie) && same(li.Liste_Texte, payload.listeTexte) && same(li.Lien_Web, payload.lienWeb) && same(li.Note_Prise, payload.notePrise);
-        }
-        case "delete_child_list": return !lists.some(x => same(x.ID, payload.id));
-        default: return false;
-      }
-    }
-
-    async function sendAction(payload, baseline = {}) {
-      const key = actionKey(payload);
-      if (pendingActions.has(key)) {
-        notify("⏳ Cette action est déjà en cours");
+    function requireConfirmedPresence(customMessage) {
+      if (!state.currentFoyerId) {
+        showPresenceAlert("Veuillez d’abord sélectionner votre foyer, puis renseigner et enregistrer votre présence.");
         return false;
       }
-      pendingActions.add(key);
-      const button = actionButtonStart();
-      if (button) {
-        button.el.disabled = true;
-        button.el.dataset.originalText = button.text;
-        button.el.textContent = "Envoi…";
+      if (!isPresenceConfirmed()) {
+        showPresenceAlert(customMessage);
+        return false;
       }
-      notify("⏳ Enregistrement en cours…");
-      let postError = null;
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {
-        postError = e;
-        console.warn("POST non confirmé par le navigateur, vérification de la feuille…", e);
-      }
-
-      // Le POST est opaque en no-cors : on confirme en relisant la feuille.
-      let confirmed = false;
-      for (let attempt = 0; attempt < 8; attempt++) {
-        try {
-          const data = await fetchServerData();
-          if (verifyAction(payload, data, baseline)) {
-            applyServerData(data);
-            confirmed = true;
-            break;
-          }
-        } catch (e) {
-          console.warn("Relecture de confirmation impossible", e);
-        }
-        await new Promise(resolve => setTimeout(resolve, 700 + attempt * 250));
-      }
-
-      if (!confirmed) {
-        // Recharge la vérité serveur ; ne conserve pas une modification optimiste non confirmée.
-        try {
-          const data = await fetchServerData();
-          applyServerData(data);
-        } catch (e) {
-          if (lastConfirmedData) {
-            appState.foyers = cloneData(lastConfirmedData.foyers);
-            appState.contributions = cloneData(lastConfirmedData.contributions);
-            appState.listesEnfants = cloneData(lastConfirmedData.listesEnfants);
-            writeCache();
-            renderFoyerSelectors(); syncFoyerBadge(); syncPresenceInputs(); renderAll();
-          }
-        }
-        notify(postError ? "⚠️ Enregistrement non confirmé : vérifiez la connexion" : "⚠️ Enregistrement non confirmé : actualisez avant de réessayer");
-      } else {
-        notify("✅ Enregistré dans la liste partagée");
-      }
-
-      pendingActions.delete(key);
-      if (button && button.el) {
-        button.el.disabled = button.disabled;
-        button.el.textContent = button.text;
-      }
-      return confirmed;
+      return true;
     }
 
-    function chooseCategory(category, button) {
-      const select = document.getElementById("catSelect");
-      if (!CATEGORIES.includes(category)) return;
-      select.value = category;
-      document.querySelectorAll(".contribution-category").forEach(el => {
-        const selected = el.dataset.category === category;
-        el.classList.toggle("active", selected);
-        el.setAttribute("aria-pressed", selected ? "true" : "false");
-      });
-    }
-
-    function changeQuantity(delta) {
-      const input = document.getElementById("qtyInput");
-      const value = Math.max(1, Math.min(100, Number(input.value || 1) + delta));
-      input.value = value;
-    }
-
-    function setQuickArticle(article) {
-      const input = document.getElementById("articleInput");
-      input.value = article;
-      input.focus();
-    }
-
-    function syncPresenceInputs() {
-      if (!appState.selectedFoyer) return;
-      const f = appState.foyers.find(x => x.Foyer === appState.selectedFoyer);
-      if (!f) return;
-      document.getElementById("adultesInput").value = Number(f.Adultes ?? 1);
-      document.getElementById("enfantsInput").value = Number(f.Enfants ?? 0);
-      document.getElementById("chaisesInput").value = Number(f.Chaises_Apportees ?? 0);
-      document.getElementById("noteInput").value = f.Note || "";
-      setStatusChoice(["Présent", "À confirmer", "Absent"].includes(f.Statut) ? f.Statut : "");
-    }
-
-    function setStatusChoice(st) {
-      appState.statusChoice = st;
-      document.getElementById("btnYes").className = "status-choice" + (st === "Présent" ? " active-yes" : "");
-      document.getElementById("btnMaybe").className = "status-choice" + (st === "À confirmer" ? " active-maybe" : "");
-      document.getElementById("btnNo").className = "status-choice" + (st === "Absent" ? " active-no" : "");
-    }
-
-    async function savePresence() {
-      if (!appState.selectedFoyer) {
-        notify("👆 Sélectionnez votre foyer en haut");
-        document.getElementById("foyerSelect").focus();
-        return;
-      }
-      const adultes = Number(document.getElementById("adultesInput").value);
-      const enfants = Number(document.getElementById("enfantsInput").value);
-      const chaisesApportees = Number(document.getElementById("chaisesInput").value);
-      const note = document.getElementById("noteInput").value.trim();
-      if (!["Présent", "À confirmer", "Absent"].includes(appState.statusChoice)) {
-        notify("⚠️ Choisissez votre réponse : présent, à confirmer ou absent");
-        return;
-      }
-      if (![adultes, enfants, chaisesApportees].every(Number.isInteger) || adultes < 0 || adultes > 15 || enfants < 0 || enfants > 15 || chaisesApportees < 0 || chaisesApportees > 30 || note.length > 500) {
-        notify("⚠️ Vérifiez adultes, enfants, chaises et remarque"); return;
-      }
-      const payload = { action: "update_presence", foyer: appState.selectedFoyer, statut: appState.statusChoice, adultes, enfants, chaisesApportees, note };
-      const ok = await sendAction(payload);
-      if (ok) {
-        const f = appState.foyers.find(x => x.Foyer === appState.selectedFoyer);
-        if (f && f.Statut !== "En attente") switchTab("contrib");
-      }
-    }
-
-    async function addGuest() {
-      const prenomPrincipal = document.getElementById("guestPrenom").value.trim();
-      const prenomConjoint = document.getElementById("guestConjoint").value.trim();
-      const nbEnfants = Number(document.getElementById("guestEnfants").value || 0);
-      const statut = document.getElementById("guestStatut").value || "En attente";
-      if (!prenomPrincipal) { notify("✍️ Indiquez un prénom"); document.getElementById("guestPrenom").focus(); return; }
-      if (prenomPrincipal.length > 80 || prenomConjoint.length > 80 || !Number.isInteger(nbEnfants) || nbEnfants < 0 || nbEnfants > 15) { notify("⚠️ Vérifiez les prénoms et le nombre d’enfants"); return; }
-      const label = prenomConjoint ? `${prenomPrincipal} & ${prenomConjoint}` : prenomPrincipal;
-      if (appState.foyers.some(f => f.Foyer === label)) { notify("Ce foyer existe déjà. Sélectionnez-le dans la liste."); return; }
-      const baseline = { foyerCount: appState.foyers.filter(f => f.Foyer === label).length };
-      appState.foyers.push({ ID_Foyer: "FOY_" + Date.now(), Foyer: label, Statut: statut, Adultes: prenomConjoint ? 2 : 1, Enfants: nbEnfants, Chaises_Apportees: 0, Note: "" });
-      renderFoyerSelectors(); syncFoyerBadge(); renderAll();
-      const ok = await sendAction({ action: "add_foyer", prenomPrincipal, prenomConjoint, nbEnfants, statut, chaisesApportees: 0, note: "" }, baseline);
-      if (ok) { document.getElementById("guestPrenom").value = ""; document.getElementById("guestConjoint").value = ""; document.getElementById("guestEnfants").value = "0"; }
-    }
-
-    async function addContribution() {
-      if (!appState.selectedFoyer) { notify("👆 Sélectionnez votre foyer en haut"); document.getElementById("foyerSelect").focus(); return; }
-      const categorie = document.getElementById("catSelect").value;
-      const quantityPanel = document.querySelector(".contribution-quantity");
-      const quantite = quantityPanel && quantityPanel.open ? Number(document.getElementById("qtyInput").value || 1) : 1;
-      const article = document.getElementById("articleInput").value.trim();
-      if (!article) { notify("✍️ Précisez ce que vous apportez"); document.getElementById("articleInput").focus(); return; }
-      if (!CATEGORIES.includes(categorie) || !Number.isInteger(quantite) || quantite < 1 || quantite > 100 || article.length > 250) { notify("⚠️ Vérifiez la catégorie, la quantité et le libellé (250 caractères max)"); return; }
-      const baseline = { itemCount: appState.contributions.filter(x => x.Foyer === appState.selectedFoyer && x.Categorie === categorie && x.Article === article && Number(x.Quantite) === quantite).length };
-      appState.contributions.push({ ID: "TEMP_" + Date.now(), Foyer: appState.selectedFoyer, Categorie: categorie, Article: article, Quantite: quantite });
-      renderAll();
-      const ok = await sendAction({ action: "add_item", foyer: appState.selectedFoyer, categorie, article, quantite }, baseline);
-      if (ok) {
-        document.getElementById("articleInput").value = "";
-        document.getElementById("qtyInput").value = "1";
-        const quantityPanel = document.querySelector(".contribution-quantity");
-        if (quantityPanel) quantityPanel.open = false;
-        document.getElementById("articleInput").focus();
-      }
-    }
-
-    function openEditContrib(id) {
-      const item = appState.contributions.find(x => String(x.ID) === String(id));
-      if (!item) return;
-      document.getElementById("editContribId").value = item.ID;
-      document.getElementById("editContribFoyer").value = item.Foyer;
-      document.getElementById("editContribCat").value = item.Categorie;
-      document.getElementById("editContribQty").value = Number(item.Quantite || 1);
-      document.getElementById("editContribArticle").value = item.Article || "";
-      openModal("modalContrib");
-    }
-
-    async function saveEditContrib() {
-      const id = document.getElementById("editContribId").value;
-      const foyer = document.getElementById("editContribFoyer").value;
-      const categorie = document.getElementById("editContribCat").value;
-      const quantite = Number(document.getElementById("editContribQty").value || 1);
-      const article = document.getElementById("editContribArticle").value.trim();
-      if (!article || article.length > 250 || !CATEGORIES.includes(categorie) || !Number.isInteger(quantite) || quantite < 1 || quantite > 100) { notify("⚠️ Vérifiez le libellé, la catégorie et la quantité"); return; }
-      const item = appState.contributions.find(x => String(x.ID) === String(id));
-      const old = item ? cloneData(item) : null;
-      if (!item) { notify("Contribution introuvable"); return; }
-      Object.assign(item, { Foyer: foyer, Categorie: categorie, Quantite: quantite, Article: article });
-      renderAll();
-      const ok = await sendAction({ action: "update_item", id, foyer, categorie, article, quantite });
-      if (ok) closeModal("modalContrib");
-      else if (old) { Object.assign(item, old); renderAll(); }
-    }
-
-    async function deleteContrib(id) {
-      if (!confirm("Supprimer cette contribution ?")) return;
-      const before = cloneData(appState.contributions);
-      appState.contributions = appState.contributions.filter(x => String(x.ID) !== String(id));
-      renderAll();
-      const ok = await sendAction({ action: "delete_item", id });
-      if (!ok) { appState.contributions = before; renderAll(); }
-    }
-
-    function setFilter(key, btn) {
-      appState.filter = key;
-      document.querySelectorAll("#filterStrip .filter-chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderContributions();
-    }
-
-    async function addChildList() {
-      const enfant = document.getElementById("kidNameInput").value.trim();
-      const listeTexte = document.getElementById("kidTextInput").value.trim();
-      const rawUrl = document.getElementById("kidLinkInput").value.trim();
-      const lienWeb = cleanUrl(rawUrl);
-      const notePrise = document.getElementById("kidTakenInput").value.trim();
-      if (!enfant) { notify("✍️ Prénom de l'enfant requis"); document.getElementById("kidNameInput").focus(); return; }
-      if (!listeTexte && !lienWeb) { notify("✍️ Ajoutez un texte ou un lien"); return; }
-      if (enfant.length > 80 || listeTexte.length > 5000 || notePrise.length > 500 || (lienWeb && !/^https?:\/\//i.test(lienWeb))) { notify("⚠️ Vérifiez les champs (texte max. 5 000 caractères)"); return; }
-      const foyerPublie = appState.selectedFoyer || "Famille";
-      const baseline = { listCount: appState.listesEnfants.filter(x => x.Enfant === enfant && x.Foyer_Publie === foyerPublie && x.Liste_Texte === listeTexte && x.Lien_Web === lienWeb && x.Note_Prise === notePrise).length };
-      appState.listesEnfants.push({ ID: "TEMP_LIST_" + Date.now(), Enfant: enfant, Foyer_Publie: foyerPublie, Liste_Texte: listeTexte, Lien_Web: lienWeb, Note_Prise: notePrise });
-      renderChildLists();
-      const ok = await sendAction({ action: "add_child_list", enfant, foyerPublie, listeTexte, lienWeb, notePrise }, baseline);
-      if (ok) { document.getElementById("kidNameInput").value = ""; document.getElementById("kidTextInput").value = ""; document.getElementById("kidLinkInput").value = ""; document.getElementById("kidTakenInput").value = ""; }
-    }
-
-    function openEditChild(id) {
-      const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
-      if (!entry) return;
-      document.getElementById("editChildId").value = entry.ID;
-      document.getElementById("editChildName").value = entry.Enfant || "";
-      document.getElementById("editChildText").value = entry.Liste_Texte || "";
-      document.getElementById("editChildLink").value = entry.Lien_Web || "";
-      document.getElementById("editChildTaken").value = entry.Note_Prise || "";
-      openModal("modalChild");
-    }
-
-    async function saveEditChild() {
-      const id = document.getElementById("editChildId").value;
-      const enfant = document.getElementById("editChildName").value.trim();
-      const listeTexte = document.getElementById("editChildText").value.trim();
-      const lienWeb = cleanUrl(document.getElementById("editChildLink").value);
-      const notePrise = document.getElementById("editChildTaken").value.trim();
-      if (!enfant || enfant.length > 80 || listeTexte.length > 5000 || notePrise.length > 500) { notify("⚠️ Vérifiez les champs de la liste"); return; }
-      const foyerPublie = appState.selectedFoyer || "Famille";
-      const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
-      if (!entry) { notify("Liste introuvable"); return; }
-      const old = cloneData(entry);
-      Object.assign(entry, { Enfant: enfant, Foyer_Publie: foyerPublie, Liste_Texte: listeTexte, Lien_Web: lienWeb, Note_Prise: notePrise });
-      renderChildLists();
-      const ok = await sendAction({ action: "update_child_list", id, enfant, foyerPublie, listeTexte, lienWeb, notePrise });
-      if (ok) closeModal("modalChild");
-      else { Object.assign(entry, old); renderChildLists(); }
-    }
-
-    async function deleteChildList(id) {
-      if (!confirm("Supprimer cette liste enfant ?")) return;
-      const before = cloneData(appState.listesEnfants);
-      appState.listesEnfants = appState.listesEnfants.filter(x => String(x.ID) !== String(id));
-      renderChildLists();
-      const ok = await sendAction({ action: "delete_child_list", id });
-      if (!ok) { appState.listesEnfants = before; renderChildLists(); }
-    }
-
-    async function copyKidList(id) {
-      const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
-      if (!entry) return;
-      const lines = [`Liste de ${entry.Enfant}`];
-      if (entry.Liste_Texte) lines.push(entry.Liste_Texte);
-      if (entry.Lien_Web) lines.push("Lien : " + entry.Lien_Web);
-      if (entry.Note_Prise) lines.push("Note : " + entry.Note_Prise);
-      const txt = lines.join("\n");
-      if (navigator.share) {
-        try { await navigator.share({ title: `Liste de ${entry.Enfant}`, text: txt, url: entry.Lien_Web || undefined }); notify("📤 Partage ouvert"); return; }
-        catch (e) { if (e && e.name === "AbortError") return; }
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => notify("📋 Liste copiée : vous pouvez la coller dans un message")).catch(() => fallbackCopy(txt));
-      } else fallbackCopy(txt);
-    }
-
-    function fallbackCopy(txt) {
-      const ta = document.createElement("textarea");
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); notify("📋 Liste copiée"); } catch {}
-      document.body.removeChild(ta);
-    }
-
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
+    function updateLockStates() {
+      const unlocked = isPresenceConfirmed();
+      const tabContrib = document.getElementById("tabContrib");
+      const tabEnfants = document.getElementById("tabEnfants");
+      tabContrib.classList.toggle("locked-tab", !unlocked);
+      tabEnfants.classList.toggle("locked-tab", !unlocked);
+      tabContrib.setAttribute("aria-disabled", String(!unlocked));
+      tabEnfants.setAttribute("aria-disabled", String(!unlocked));
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
     }
 
-    function computeMetrics() {
-      let adultesPresents = 0;
-      let enfantsPresents = 0;
-      let chaisesApportees = 0;
-      const chairContributors = [];
+    function closeModalOnBackdrop(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
 
-      appState.foyers.forEach(f => {
-        const ad = Math.max(0, Number(f.Adultes || 0));
-        const enf = Math.max(0, Number(f.Enfants || 0));
-        const ch = Math.max(0, Number(f.Chaises_Apportees || 0));
-
-        if (f.Statut === "Présent") {
-          adultesPresents += ad;
-          enfantsPresents += enf;
-        }
-        if (ch > 0) {
-          chaisesApportees += ch;
-          chairContributors.push(`${f.Foyer} (${ch})`);
-        }
+    function chooseCategory(cat, btnEl) {
+      const select = document.getElementById("catSelect");
+      if (select) select.value = cat;
+      document.querySelectorAll(".contribution-category").forEach(btn => {
+        const active = btnEl ? btn === btnEl : btn.dataset.category === cat;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
       });
-
-      const convivesConfirmes = adultesPresents + enfantsPresents;
-      const cadeauxAdultes = adultesPresents;
-      const chaisesManquantes = Math.max(0, convivesConfirmes - chaisesApportees);
-
-      return {
-        adultesPresents,
-        enfantsPresents,
-        convivesConfirmes,
-        cadeauxAdultes,
-        chaisesApportees,
-        chaisesManquantes,
-        chairContributors
-      };
     }
 
-    function renderAll() {
-      const m = computeMetrics();
-      renderKpis(m);
-      renderChairs(m);
-      renderFoyers();
-      renderContributions();
-      renderChildLists();
+    function changeQuantity(delta) {
+      const input = document.getElementById("qtyInput");
+      const current = parseInt(input.value, 10) || 1;
+      const next = Math.min(100, Math.max(1, current + delta));
+      input.value = next;
     }
 
-    function renderKpis(m) {
-      document.getElementById("kpiConvives").textContent = m.convivesConfirmes;
-      document.getElementById("kpiConvivesDetail").textContent = `${m.adultesPresents} ad. • ${m.enfantsPresents} enf.`;
-      document.getElementById("kpiCadeaux").textContent = m.cadeauxAdultes;
-
-      const chEl = document.getElementById("kpiChaisesManquantes");
-      chEl.textContent = m.chaisesManquantes;
-      chEl.className = "kpi-num " + (m.chaisesManquantes === 0 && m.convivesConfirmes > 0 ? "is-ok" : (m.chaisesManquantes > 0 ? "is-warn" : ""));
-      document.getElementById("kpiChaisesDetail").textContent = `${m.chaisesApportees} / ${m.convivesConfirmes} apportées`;
-    }
-
-    function renderChairs(m) {
-      const box = document.getElementById("chairsAlert");
-      const list = document.getElementById("chairsContributors");
-
-      if (m.convivesConfirmes === 0) {
-        box.className = "chairs-banner warn";
-        box.innerHTML = "<span>Aucun convive confirmé</span><span>0 manquant</span>";
-      } else if (m.chaisesManquantes === 0) {
-        box.className = "chairs-banner ok";
-        box.innerHTML = `<span>✅ ${m.chaisesApportees} chaises pour ${m.convivesConfirmes} convives</span><span>0 manquant</span>`;
-      } else {
-        box.className = "chairs-banner warn";
-        box.innerHTML = `<span>⚠️ Manque ${m.chaisesManquantes} chaise${m.chaisesManquantes > 1 ? "s" : ""}</span><span>${m.chaisesApportees} / ${m.convivesConfirmes}</span>`;
+    function switchTab(tab, forceAllow) {
+      if (!forceAllow && (tab === "contrib" || tab === "enfants") && !requireConfirmedPresence()) {
+        tab = "presence";
       }
 
-      list.innerHTML = m.chairContributors.length
-        ? m.chairContributors.map(c => `<span class="chair-tag">🪑 ${esc(c)}</span>`).join("")
-        : '<span class="foyer-meta">Aucune chaise annoncée pour le moment.</span>';
+      state.activeTab = tab;
+      const map = {
+        contrib: { btn: "tabContrib", panel: "panelContrib" },
+        presence: { btn: "tabPresence", panel: "panelPresence" },
+        enfants: { btn: "tabEnfants", panel: "panelEnfants" }
+      };
+
+      Object.entries(map).forEach(([key, cfg]) => {
+        const active = key === tab;
+        const btn = document.getElementById(cfg.btn);
+        const panel = document.getElementById(cfg.panel);
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+        panel.classList.toggle("hidden", !active);
+      });
     }
 
-    function renderFoyers() {
-      const container = document.getElementById("foyersSummary");
-      container.innerHTML = "";
+    function onSelectFoyer() {
+      const select = document.getElementById("foyerSelect");
+      state.currentFoyerId = select.value || "";
+      if (state.currentFoyerId) {
+        try {
+          localStorage.setItem(STORAGE_KEY, state.currentFoyerId);
+        } catch (e) {}
+      } else {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+      }
 
-      appState.foyers.forEach(f => {
-        const ad = Number(f.Adultes || 0);
-        const enf = Number(f.Enfants || 0);
-        const ch = Number(f.Chaises_Apportees || 0);
-        const st = f.Statut || "En attente";
+      syncPresenceFormFromFoyer();
+      updateLockStates();
+      renderAll();
 
-        let cls = "st-wait";
-        let lbl = "⏳ En attente";
-        if (st === "Présent") { cls = "st-yes"; lbl = `✅ Présent (${ad + enf})`; }
-        else if (st === "À confirmer") { cls = "st-maybe"; lbl = "❓ À confirmer"; }
-        else if (st === "Absent") { cls = "st-no"; lbl = "❌ Absent"; }
+      if (state.currentFoyerId && !isPresenceConfirmed()) {
+        switchTab("presence", true);
+        showPresenceAlert();
+      } else if (state.currentFoyerId && isPresenceConfirmed() && state.activeTab === "presence") {
+        switchTab("contrib");
+      }
+    }
 
-        const parts = [];
-        if (st !== "Absent") {
-          parts.push(`${ad} ad. (${ad} cadeau${ad > 1 ? "x" : ""})`);
-          if (enf > 0) parts.push(`${enf} enf.`);
-        } else {
-          parts.push("Absent");
-        }
-        if (ch > 0) parts.push(`${ch} chaise${ch > 1 ? "s" : ""}`);
-        if (f.Note) parts.push(f.Note);
+    function syncPresenceFormFromFoyer() {
+      const f = getCurrentFoyer();
+      const badge = document.getElementById("foyerBadge");
 
-        const row = document.createElement("div");
-        row.className = "foyer-row";
-        row.innerHTML = `
-          <div>
-            <div class="foyer-name">${esc(f.Foyer)}</div>
-            <div class="foyer-meta">${esc(parts.join(" • "))}</div>
-          </div>
-          <span class="badge-status ${cls}">${lbl}</span>
-        `;
-        container.appendChild(row);
+      if (!f) {
+        badge.textContent = "Non sélectionné";
+        state.draftStatus = "";
+        document.getElementById("myAdults").value = 0;
+        document.getElementById("myKids").value = 0;
+        document.getElementById("myChairs").value = 0;
+        document.getElementById("myComment").value = "";
+        renderDraftStatusButtons();
+        return;
+      }
+
+      const st = String(f.statut || "").trim();
+      const statusIcon = st === "Présent" ? "✅" : st === "Peut-être" ? "🤔" : st === "Absent" ? "❌" : "⏳";
+      badge.textContent = `${statusIcon} ${f.nom}`;
+
+      if (st === "Présent" || st === "Peut-être" || st === "Absent") {
+        state.draftStatus = st;
+      } else {
+        state.draftStatus = "";
+      }
+
+      document.getElementById("myAdults").value = Number(f.adultes || 0);
+      document.getElementById("myKids").value = Number(f.enfants || 0);
+      document.getElementById("myChairs").value = Number(f.chaises || 0);
+      document.getElementById("myComment").value = f.commentaire || "";
+      renderDraftStatusButtons();
+    }
+
+    function renderDraftStatusButtons() {
+      const bYes = document.getElementById("btnStYes");
+      const bMaybe = document.getElementById("btnStMaybe");
+      const bNo = document.getElementById("btnStNo");
+
+      bYes.className = "status-choice" + (state.draftStatus === "Présent" ? " active-yes" : "");
+      bMaybe.className = "status-choice" + (state.draftStatus === "Peut-être" ? " active-maybe" : "");
+      bNo.className = "status-choice" + (state.draftStatus === "Absent" ? " active-no" : "");
+    }
+
+    function setMyStatus(status) {
+      state.draftStatus = status;
+      renderDraftStatusButtons();
+    }
+
+    function applyEntryLandingRule() {
+      const f = getCurrentFoyer();
+      if (!f) {
+        switchTab("presence", true);
+        return;
+      }
+      if (!isPresenceConfirmed()) {
+        switchTab("presence", true);
+        showPresenceAlert();
+      } else {
+        switchTab("contrib");
+      }
+    }
+
+    function renderFoyerSelect() {
+      const select = document.getElementById("foyerSelect");
+      const previous = state.currentFoyerId;
+      select.innerHTML = '<option value="">-- Choisir mon foyer --</option>';
+
+      state.foyers.forEach(f => {
+        const opt = document.createElement("option");
+        opt.value = String(f.id);
+        const st = String(f.statut || "").trim();
+        const tag = st === "Présent" ? "✅" : st === "Peut-être" ? "🤔" : st === "Absent" ? "❌" : "⏳ En attente";
+        opt.textContent = `${f.nom} (${tag})`;
+        select.appendChild(opt);
       });
+
+      if (previous && state.foyers.some(f => String(f.id) === String(previous))) {
+        select.value = String(previous);
+        state.currentFoyerId = String(previous);
+      } else {
+        select.value = "";
+        state.currentFoyerId = "";
+      }
+    }
+
+    function renderKpis() {
+      let adults = 0;
+      let kids = 0;
+      let chairsBrought = 0;
+
+      state.foyers.forEach(f => {
+        chairsBrought += Number(f.chaises || 0);
+        if (f.statut === "Présent") {
+          adults += Number(f.adultes || 0);
+          kids += Number(f.enfants || 0);
+        }
+      });
+
+      const totalConvives = adults + kids;
+      const chairsMissing = Math.max(0, totalConvives - chairsBrought);
+
+      document.getElementById("kpiConvives").textContent = totalConvives;
+      document.getElementById("kpiConvivesDetail").textContent = `${adults} ad. • ${kids} enf.`;
+      document.getElementById("kpiCadeaux").textContent = adults;
+
+      const missingEl = document.getElementById("kpiChaisesManquantes");
+      missingEl.textContent = chairsMissing;
+      missingEl.className = "kpi-num " + (chairsMissing === 0 ? "is-ok" : "is-warn");
+      document.getElementById("kpiChaisesDetail").textContent = `${chairsBrought} / ${totalConvives} apportées`;
+    }
+
+    function setFilter(cat) {
+      state.filterCat = cat;
+      document.querySelectorAll("#filterChips .filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderContributions();
     }
 
     function renderContributions() {
-      const container = document.getElementById("contributionsList");
-      container.innerHTML = "";
-
-      const filtered = appState.contributions.filter(it => {
-        if (appState.filter === "ALL") return true;
-        if (appState.filter === "MINE") return it.Foyer === appState.selectedFoyer;
-        return it.Categorie === appState.filter;
+      const container = document.getElementById("contribList");
+      const filtered = state.contributions.filter(item => {
+        if (state.filterCat === "ALL") return true;
+        return item.categorie === state.filterCat;
       });
 
       if (!filtered.length) {
-        container.innerHTML = '<div class="cream-card empty-msg">Aucune contribution dans cette vue pour le moment.</div>';
+        container.innerHTML = '<div class="cream-card empty-msg">Aucune contribution dans cette catégorie pour le moment.</div>';
         return;
       }
 
-      CATEGORIES.forEach(cat => {
-        const items = filtered.filter(i => i.Categorie === cat);
+      const categoriesToRender = state.filterCat === "ALL" ? CATEGORIES : [state.filterCat];
+      let html = "";
+
+      categoriesToRender.forEach(cat => {
+        const items = filtered.filter(c => c.categorie === cat);
         if (!items.length) return;
 
-        const block = document.createElement("div");
-        block.className = "group-block";
-        block.innerHTML = `<div class="group-title"><span>${esc(cat)}</span><span>${items.length}</span></div>`;
+        const totalQty = items.reduce((sum, x) => sum + (Number(x.quantite) || 1), 0);
+        html += `<div class="group-block">`;
+        html += `<div class="group-title"><span>${escapeHtml(cat)}</span><span>${totalQty}</span></div>`;
 
-        items.forEach(it => {
-          const mine = appState.selectedFoyer && it.Foyer === appState.selectedFoyer;
-          const card = document.createElement("div");
-          card.className = "item-card" + (mine ? " mine" : "");
-          card.innerHTML = `
-            <div>
-              <div class="item-name"><span class="qty-pill">×${esc(it.Quantite || 1)}</span>${esc(it.Article)}</div>
-              <div class="item-sub">${mine ? "⭐ " : ""}${esc(it.Foyer)}</div>
-            </div>
-            <div class="item-actions">
-              <button type="button" class="btn-icon" aria-label="Modifier la contribution" title="Modifier" onclick="openEditContrib('${esc(it.ID)}')">✏️</button>
-              <button type="button" class="icon-action del" aria-label="Supprimer la contribution" title="Supprimer" onclick="deleteContrib('${esc(it.ID)}')">🗑️</button>
-            </div>
-          `;
-          block.appendChild(card);
-        });
-
-        container.appendChild(block);
-      });
-    }
-
-    function renderChildLists() {
-      const container = document.getElementById("childListsContainer");
-      container.innerHTML = "";
-      if (!appState.listesEnfants.length) {
-        container.innerHTML = '<div class="cream-card empty-msg">Aucune liste d\'enfant publiée pour le moment.</div>';
-        return;
-      }
-      appState.listesEnfants.forEach((entry, index) => {
-        const url = cleanUrl(entry.Lien_Web);
-        const card = document.createElement("div");
-        card.className = "kid-box";
-        const detailsId = "kid-details-" + String(entry.ID || index).replace(/[^a-zA-Z0-9_-]/g, "");
-        card.innerHTML = `
-          <details class="kid-details">
-            <summary class="kid-summary">
-              <span class="kid-summary-name">🧸 ${esc(entry.Enfant)}</span>
-              <span class="kid-summary-action">Afficher la liste <span aria-hidden="true">⌄</span></span>
-            </summary>
-            <div class="kid-details-content" id="${esc(detailsId)}">
-              <div class="item-sub">Publié par ${esc(entry.Foyer_Publie || "Famille")}</div>
-              ${entry.Note_Prise ? `<div class="kid-taken-pill">✓ ${esc(entry.Note_Prise)}</div>` : ""}
-              ${entry.Liste_Texte ? `<div class="kid-note-box">${esc(entry.Liste_Texte)}</div>` : ""}
-              <div class="kid-bottom">
-                <div class="kid-actions-main">
-                  ${url ? `<a class="btn btn-crimson" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🔗 Ouvrir le lien</a>` : ""}
-                  <button type="button" class="btn btn-cream-soft" onclick="copyKidList('${esc(entry.ID)}')">📋 Copier / partager</button>
-                </div>
-                <div class="item-actions">
-                  <button type="button" class="btn btn-cream-soft" onclick="openEditChild('${esc(entry.ID)}')">Modifier</button>
-                  <button type="button" class="btn btn-cream-soft del-text" onclick="deleteChildList('${esc(entry.ID)}')">Supprimer</button>
-                </div>
+        items.forEach(item => {
+          const isMine = state.currentFoyerId && String(item.foyer_id) === String(state.currentFoyerId);
+          const qty = Number(item.quantite) || 1;
+          html += `
+            <div class="item-card ${isMine ? "mine" : ""}">
+              <div>
+                <div class="item-name"><span class="qty-pill">×${qty}</span>${escapeHtml(item.article)}</div>
+                <div class="item-sub">Par ${escapeHtml(item.foyer_nom || "Un foyer")}</div>
+              </div>
+              <div class="item-actions">
+                <button type="button" class="btn-icon" title="Modifier" onclick="openEditContrib('${escapeHtml(item.id)}')">✏️</button>
+                <button type="button" class="btn-icon del" title="Supprimer" onclick="deleteContribution('${escapeHtml(item.id)}')">🗑️</button>
               </div>
             </div>
-          </details>`;
-        container.appendChild(card);
+          `;
+        });
+
+        html += `</div>`;
       });
+
+      container.innerHTML = html;
     }
 
-    (function initSnowfall() {
+    function renderPresences() {
+      let totalSeatsNeeded = 0;
+      let totalChairs = 0;
+      const tags = [];
+
+      state.foyers.forEach(f => {
+        const ad = Number(f.adultes || 0);
+        const enf = Number(f.enfants || 0);
+        const ch = Number(f.chaises || 0);
+        if (f.statut === "Présent") {
+          totalSeatsNeeded += ad + enf;
+        }
+        totalChairs += ch;
+        if (ch > 0) {
+          tags.push(`<span class="chair-tag">🪑 ${escapeHtml(f.nom)} : ${ch}</span>`);
+        }
+      });
+
+      const missing = Math.max(0, totalSeatsNeeded - totalChairs);
+      const banner = document.getElementById("chairsBanner");
+      if (missing === 0) {
+        banner.className = "chairs-banner ok";
+        banner.textContent = `✅ Compte bon : ${totalChairs} chaise(s) prévue(s) pour ${totalSeatsNeeded} convive(s) présent(s).`;
+      } else {
+        banner.className = "chairs-banner warn";
+        banner.textContent = `⚠️ Il manque ${missing} chaise(s) (${totalChairs} prévue(s) / ${totalSeatsNeeded} convive(s)).`;
+      }
+
+      document.getElementById("chairsByFoyer").innerHTML = tags.length
+        ? tags.join("")
+        : '<span class="item-sub">Aucune chaise annoncée pour l’instant.</span>';
+
+      const listEl = document.getElementById("foyersList");
+      listEl.innerHTML = state.foyers.map(f => {
+        const st = String(f.statut || "").trim();
+        let badgeClass = "st-wait";
+        let badgeLabel = "⏳ En attente";
+        if (st === "Présent") { badgeClass = "st-yes"; badgeLabel = "✅ Présent"; }
+        else if (st === "Peut-être") { badgeClass = "st-maybe"; badgeLabel = "🤔 Peut-être"; }
+        else if (st === "Absent") { badgeClass = "st-no"; badgeLabel = "❌ Absent"; }
+
+        const parts = [];
+        const ad = Number(f.adultes || 0);
+        const enf = Number(f.enfants || 0);
+        const ch = Number(f.chaises || 0);
+        if (ad || enf) parts.push(`${ad} ad.${enf ? ` • ${enf} enf.` : ""}`);
+        if (ch) parts.push(`${ch} chaise(s)`);
+        if (f.commentaire) parts.push(`« ${f.commentaire} »`);
+
+        return `
+          <div class="foyer-row">
+            <div>
+              <div class="foyer-name">${escapeHtml(f.nom)}</div>
+              <div class="foyer-meta">${escapeHtml(parts.join(" • ") || "Pas encore renseigné")}</div>
+            </div>
+            <span class="badge-status ${badgeClass}">${escapeHtml(badgeLabel)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderKids() {
+      const container = document.getElementById("kidsList");
+      if (!state.enfants.length) {
+        container.innerHTML = '<div class="cream-card empty-msg">Aucune liste enfant enregistrée pour le moment.</div>';
+        return;
+      }
+
+      container.innerHTML = state.enfants.map(kid => {
+        const ageText = kid.age ? ` (${kid.age})` : "";
+        const isTaken = Boolean(kid.pris_par && String(kid.pris_par).trim());
+        const takenHtml = isTaken
+          ? `<div class="kid-taken-pill">🎁 Pris en charge par ${escapeHtml(kid.pris_par)}${kid.note_prise ? ` — ${escapeHtml(kid.note_prise)}` : ""}</div>`
+          : "";
+
+        const claimBtnHtml = isTaken
+          ? `<button type="button" class="btn btn-cream-soft" onclick="unclaimKid('${escapeHtml(kid.id)}')">↩️ Libérer</button>`
+          : `<button type="button" class="btn btn-crimson" onclick="openClaimModal('${escapeHtml(kid.id)}')">🎁 Je m’en occupe</button>`;
+
+        return `
+          <details class="kid-box kid-details">
+            <summary class="kid-summary">
+              <span class="kid-summary-name">🧸 ${escapeHtml(kid.prenom)}${escapeHtml(ageText)}</span>
+              <span class="kid-summary-action">${isTaken ? "Réservé" : "Voir la liste"} <span>▾</span></span>
+            </summary>
+            <div class="kid-details-content">
+              <div class="item-sub">Proposé par ${escapeHtml(kid.foyer_nom || "Un parent")}</div>
+              <div class="kid-note-box">${escapeHtml(kid.idees || "Aucune idée renseignée.")}</div>
+              ${takenHtml}
+              <div class="kid-bottom">
+                <div class="kid-actions-main">
+                  ${claimBtnHtml}
+                  <button type="button" class="btn btn-cream-soft" onclick="openKidModal('${escapeHtml(kid.id)}')">✏️ Modifier</button>
+                </div>
+                <button type="button" class="btn-icon del" title="Supprimer" onclick="deleteKid('${escapeHtml(kid.id)}')">🗑️</button>
+              </div>
+            </div>
+          </details>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderContributions();
+      renderPresences();
+      renderKids();
+      updateLockStates();
+    }
+
+    async function apiGet(action) {
+      const sep = API_URL.includes("?") ? "&" : "?";
+      const url = `${API_URL}${sep}action=${encodeURIComponent(action)}&_t=${Date.now()}`;
+      const res = await fetch(url, { method: "GET", cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    function applySnapshotData(data) {
+      state.foyers = Array.isArray(data.foyers) ? data.foyers : [];
+      state.contributions = Array.isArray(data.contributions) ? data.contributions : [];
+      state.enfants = Array.isArray(data.enfants) ? data.enfants : [];
+      renderFoyerSelect();
+      syncPresenceFormFromFoyer();
+      renderAll();
+    }
+
+    async function loadData(showFeedback) {
+      if (state.isSyncing) return;
+      state.isSyncing = true;
+      const btn = document.getElementById("refreshBtn");
+      if (btn) btn.disabled = true;
+
+      try {
+        const data = await apiGet("getAll");
+        if (data && data.ok !== false) {
+          applySnapshotData(data);
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({
+              foyers: state.foyers,
+              contributions: state.contributions,
+              enfants: state.enfants
+            }));
+          } catch (e) {}
+          if (showFeedback) showToast("Données synchronisées.");
+        } else {
+          if (showFeedback) showToast("Erreur de synchronisation.");
+        }
+      } catch (err) {
+        if (showFeedback) showToast("Hors ligne ou synchronisation impossible.");
+      } finally {
+        state.isSyncing = false;
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function addContribution() {
+      if (!requireConfirmedPresence("Vous devez d’abord renseigner et enregistrer votre présence avant d’ajouter une contribution.")) {
+        return;
+      }
+
+      const foyer = getCurrentFoyer();
+      const cat = document.getElementById("catSelect").value;
+      const articleInput = document.getElementById("articleInput");
+      const qtyInput = document.getElementById("qtyInput");
+      const article = articleInput.value.trim();
+      const quantite = Math.min(100, Math.max(1, parseInt(qtyInput.value, 10) || 1));
+
+      if (!article) {
+        showToast("Merci d’indiquer ce que vous apportez.");
+        articleInput.focus();
+        return;
+      }
+
+      const tempId = "tmp_" + Date.now();
+      const newItem = {
+        id: tempId,
+        foyer_id: foyer.id,
+        foyer_nom: foyer.nom,
+        categorie: cat,
+        article: article,
+        quantite: quantite
+      };
+
+      state.contributions.unshift(newItem);
+      articleInput.value = "";
+      qtyInput.value = "1";
+      renderAll();
+      showToast("Contribution ajoutée.");
+
+      try {
+        const res = await apiPost({
+          action: "addContribution",
+          foyer_id: foyer.id,
+          foyer_nom: foyer.nom,
+          categorie: cat,
+          article: article,
+          quantite: quantite
+        });
+        if (res && res.id) {
+          newItem.id = res.id;
+        }
+        await loadData(false);
+      } catch (e) {
+        showToast("Ajout enregistré localement, vérifiez la connexion.");
+      }
+    }
+
+    function openEditContrib(id) {
+      if (!requireConfirmedPresence("Vous devez d’abord renseigner et enregistrer votre présence.")) {
+        return;
+      }
+      const item = state.contributions.find(c => String(c.id) === String(id));
+      if (!item) return;
+      document.getElementById("editContribId").value = item.id;
+      document.getElementById("editContribCat").value = item.categorie || CATEGORIES[0];
+      document.getElementById("editContribQty").value = Number(item.quantite) || 1;
+      document.getElementById("editContribItem").value = item.article || "";
+      document.getElementById("editContribModal").classList.add("open");
+    }
+
+    async function saveEditContribution() {
+      if (!requireConfirmedPresence("Vous devez d’abord renseigner et enregistrer votre présence.")) {
+        return;
+      }
+      const id = document.getElementById("editContribId").value;
+      const categorie = document.getElementById("editContribCat").value;
+      const quantite = Math.min(100, Math.max(1, parseInt(document.getElementById("editContribQty").value, 10) || 1));
+      const article = document.getElementById("editContribItem").value.trim();
+
+      if (!article) {
+        showToast("L’article ne peut pas être vide.");
+        return;
+      }
+
+      const item = state.contributions.find(c => String(c.id) === String(id));
+      if (item) {
+        item.categorie = categorie;
+        item.quantite = quantite;
+        item.article = article;
+      }
+
+      closeModal("editContribModal");
+      renderAll();
+      showToast("Modification enregistrée.");
+
+      try {
+        await apiPost({
+          action: "updateContribution",
+          id: id,
+          categorie: categorie,
+          article: article,
+          quantite: quantite
+        });
+        await loadData(false);
+      } catch (e) {
+        showToast("Erreur lors de la mise à jour.");
+      }
+    }
+
+    async function deleteContribution(id) {
+      if (!requireConfirmedPresence("Vous devez d’abord renseigner et enregistrer votre présence.")) {
+        return;
+      }
+      state.contributions = state.contributions.filter(c => String(c.id) !== String(id));
+      renderAll();
+      showToast("Article supprimé.");
+
+      try {
+        await apiPost({
+          action: "deleteContribution",
+          id: id
+        });
+        await loadData(false);
+      } catch (e) {
+        showToast("Erreur lors de la suppression.");
+      }
+    }
+
+    async function saveMyPresence() {
+      if (!state.currentFoyerId) {
+        showPresenceAlert("Veuillez d’abord sélectionner votre foyer dans la liste déroulante.");
+        return;
+      }
+
+      if (!state.draftStatus) {
+        showPresenceAlert("Veuillez choisir un statut de présence (Présent, Peut-être ou Absent) avant d’enregistrer.");
+        return;
+      }
+
+      const foyer = getCurrentFoyer();
+      const adultes = Math.max(0, parseInt(document.getElementById("myAdults").value, 10) || 0);
+      const enfants = Math.max(0, parseInt(document.getElementById("myKids").value, 10) || 0);
+      const chaises = Math.max(0, parseInt(document.getElementById("myChairs").value, 10) || 0);
+      const commentaire = document.getElementById("myComment").value.trim();
+
+      const btn = document.getElementById("savePresenceBtn");
+      btn.disabled = true;
+
+      if (foyer) {
+        foyer.statut = state.draftStatus;
+        foyer.adultes = adultes;
+        foyer.enfants = enfants;
+        foyer.chaises = chaises;
+        foyer.commentaire = commentaire;
+      }
+
+      renderFoyerSelect();
+      syncPresenceFormFromFoyer();
+      renderAll();
+
+      try {
+        await apiPost({
+          action: "updatePresence",
+          foyer_id: state.currentFoyerId,
+          statut: state.draftStatus,
+          adultes: adultes,
+          enfants: enfants,
+          chaises: chaises,
+          commentaire: commentaire
+        });
+        await loadData(false);
+        showToast("Présence enregistrée et accès déverrouillé.");
+        if (isPresenceConfirmed()) {
+          switchTab("contrib");
+        }
+      } catch (e) {
+        showToast("Présence enregistrée localement ; vérifiez la synchronisation.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openKidModal(id) {
+      if (!requireConfirmedPresence("Vous devez d’abord renseigner et enregistrer votre présence avant d’accéder aux listes enfants.")) {
+        return;
+      }
+
+      if (id) {
+        const kid = state.enfants.find(k => String(k.id) === String(id));
+        if (!kid) return;
+        document.getElementById("kidModalTitle").textContent = "Modifier la liste de " + (kid.prenom || "l’enfant");
+        document.getElementById("kidEditId").value = kid.id;
+        document.getElementById("kidNameInput").value = kid.prenom || "";
+        document.getElementById("kidAgeInput").value = kid.age || "";
+        document.getElementById("kidIdeasInput").value = kid.idees || "";
+      } else {
+        document.getElementById("kidModalTitle").textContent = "Ajouter un enfant";
+        document.getElementById("kidEditId").value = "";
+        document.getElementById("kidNameInput").value = "";
+        document.getElementById("kidAgeInput").value = "";
+        document.getElementById("kidIdeasInput").value = "";
+      }
+
+      document.getElementById("kidModal").classList.add("open");
+    }
+
+    async function saveKid() {
+      if (!requireConfirmedPresence("Vous devez d’abord renseigner et enregistrer votre présence.")) {
+        return;
+      }
+
+      const foyer = getCurrentFoyer();
+      const id = document.getElementById("kidEditId").value.trim();
+      const prenom = document.getElementById("kidNameInput").value.trim();
+      const age = document.getElementById("kidAgeInput").value.trim();
+      const idees = document.getElementById("kidIdeasInput").value.trim();
+
+      if (!prenom) {
+        showToast("Merci d’indiquer le prénom de l’enfant.");
+        return;
+      }
+
+      closeModal("kidModal");
+
+      if (id) {
+        const existing = state.enfants.find(k => String(k.id) === String(id));
+        if (existing) {
+          existing.prenom = prenom;
+          existing.age = age;
+          existing.idees = idees;
+        }
+        renderKids();
+        showToast("Liste enfant mise à jour.");
+        try {
+          await apiPost({
+            action: "updateKid",
+            id: id,
+            prenom: prenom,
+            age: age,
+            idees: idees
+          });
+          await loadData(false);
+        } catch (e) {
+          showToast("Erreur lors de la mise à jour.");
+        }
+      } else {
+        const newKid = {
+          id: "kid_" + Date.now(),
+          foyer_id: foyer.id,
+          foyer_nom: foyer.nom,
+          prenom: prenom,
+          age: age,
+          idees: idees,
+          pris_par: "",
+          note_prise: ""
+        };
+        state.enfants.push(newKid);
+        renderKids();
+        showToast("Enfant ajouté.");
+        try {
+          const res = await apiPost({
+            action: "addKid",
+            foyer_id: foyer.id,
+            foyer_nom: foyer.nom,
+            prenom: prenom,
+            age: age,
+            idees: idees
+          });
+          if (res && res.id) newKid.id = res.id;
+          await loadData(false);
+        } catch (e) {
+          showToast("Erreur lors de l’ajout.");
+        }
+      }
+    }
+
+    function openClaimModal(id) {
+      if (!requireConfirmedPresence("Vous devez d’abord renseigner et enregistrer votre présence.")) {
+        return;
+      }
+      const kid = state.enfants.find(k => String(k.id) === String(id));
+      if (!kid) return;
+      document.getElementById("claimModalTitle").textContent = "Je m’en occupe — " + (kid.prenom || "");
+      document.getElementById("claimKidId").value = kid.id;
+      document.getElementById("claimNoteInput").value = kid.note_prise || "";
+      document.getElementById("claimModal").classList.add("open");
+    }
+
+    async function confirmClaimKid() {
+      if (!requireConfirmedPresence("Vous devez d’abord renseigner et enregistrer votre présence.")) {
+        return;
+      }
+      const foyer = getCurrentFoyer();
+      const id = document.getElementById("claimKidId").value;
+      const note = document.getElementById("claimNoteInput").value.trim();
+
+      const kid = state.enfants.find(k => String(k.id) === String(id));
+      if (kid) {
+        kid.pris_par = foyer.nom;
+        kid.note_prise = note;
+      }
+
+      closeModal("claimModal");
+      renderKids();
+      showToast("Cadeau réservé.");
+
+      try {
+        await apiPost({
+          action: "claimKid",
+          id: id,
+          pris_par: foyer.nom,
+          note_prise: note
+        });
+        await loadData(false);
+      } catch (e) {
+        showToast("Erreur lors de la réservation.");
+      }
+    }
+
+    async function unclaimKid(id) {
+      if (!requireConfirmedPresence("Vous devez d’abord renseigner et enregistrer votre présence.")) {
+        return;
+      }
+      const kid = state.enfants.find(k => String(k.id) === String(id));
+      if (kid) {
+        kid.pris_par = "";
+        kid.note_prise = "";
+      }
+      renderKids();
+      showToast("Réservation libérée.");
+
+      try {
+        await apiPost({
+          action: "unclaimKid",
+          id: id
+        });
+        await loadData(false);
+      } catch (e) {
+        showToast("Erreur lors de la mise à jour.");
+      }
+    }
+
+    async function deleteKid(id) {
+      if (!requireConfirmedPresence("Vous devez d’abord renseigner et enregistrer votre présence.")) {
+        return;
+      }
+      state.enfants = state.enfants.filter(k => String(k.id) !== String(id));
+      renderKids();
+      showToast("Liste enfant supprimée.");
+
+      try {
+        await apiPost({
+          action: "deleteKid",
+          id: id
+        });
+        await loadData(false);
+      } catch (e) {
+        showToast("Erreur lors de la suppression.");
+      }
+    }
+
+    function initSnowfall() {
       const layer = document.getElementById("snowfallLayer");
       if (!layer) return;
-      const glyphs = ["❄", "✦", "•", "❅"];
-      const count = 24;
+      const glyphs = ["❄", "✦", "·", "❅"];
+      const count = 18;
       for (let i = 0; i < count; i++) {
-        const span = document.createElement("span");
-        span.className = "flake";
-        span.textContent = glyphs[i % glyphs.length];
-        const left = ((i * 37) % 97) + 1;
-        const size = 9 + (i % 6) * 2.2;
-        const duration = 9 + (i % 7) * 2.1;
-        const delay = -((i * 1.7) % 12);
-        const drift = (i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 8) + "px";
-        span.style.left = left + "%";
-        span.style.fontSize = size + "px";
-        span.style.animationDuration = duration + "s";
-        span.style.animationDelay = delay + "s";
-        span.style.setProperty("--drift", drift);
-        layer.appendChild(span);
+        const flake = document.createElement("span");
+        flake.className = "flake";
+        flake.textContent = glyphs[i % glyphs.length];
+        const left = ((i * 5.7) + (i % 3) * 2.1) % 98;
+        const size = 10 + (i % 4) * 4;
+        const duration = 11 + (i % 6) * 2.4;
+        const delay = -((i * 1.9) % 12);
+        const drift = (i % 2 === 0 ? 1 : -1) * (12 + (i % 4) * 9);
+        flake.style.left = `${left}%`;
+        flake.style.fontSize = `${size}px`;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${delay}s`;
+        flake.style.setProperty("--drift", `${drift}px`);
+        layer.appendChild(flake);
       }
-    })();
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      initSnowfall();
+
+      try {
+        const savedId = localStorage.getItem(STORAGE_KEY);
+        if (savedId) state.currentFoyerId = String(savedId);
+      } catch (e) {}
+
+      try {
+        const cachedRaw = localStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && typeof cached === "object") {
+            state.foyers = Array.isArray(cached.foyers) ? cached.foyers : [];
+            state.contributions = Array.isArray(cached.contributions) ? cached.contributions : [];
+            state.enfants = Array.isArray(cached.enfants) ? cached.enfants : [];
+            renderFoyerSelect();
+            syncPresenceFormFromFoyer();
+            renderAll();
+          }
+        }
+      } catch (e) {}
+
+      applyEntryLandingRule();
+      await loadData(false);
+      applyEntryLandingRule();
+    });
   </script>
 </body>
 </html>
