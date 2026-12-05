@@ -898,7 +898,7 @@
     .identity-label { font-size: .78rem; }
     .identity-row select { min-height: 42px; padding: 8px 10px; font-size: .9rem; }
     .btn-sync { min-height: 42px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 9px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 9px; }
     .kpi-box { display: grid; grid-template-columns: 30px 1fr; grid-template-rows: auto auto; align-items: center; text-align: left; gap: 0 8px; padding: 7px 10px; min-height: 58px; }
     .kpi-icon { grid-row: 1 / span 2; width: 30px; height: 30px; margin: 0; }
     .kpi-num { font-size: 1.12rem; }
@@ -1003,6 +1003,24 @@
       #panelPresence > .compact-details:last-child { grid-column:2; grid-row:1 / span 2; }
       #panelPresence > .compact-details:nth-of-type(2) { grid-column:2; }
     }
+
+    .identity-gate {
+      position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(5, 20, 13, .88); backdrop-filter: blur(7px);
+    }
+    .identity-gate-card {
+      width: min(100%, 420px); padding: 28px 22px; border: 1.5px solid var(--gold); border-radius: 22px;
+      background: var(--cream-paper); color: var(--ink-dark); box-shadow: 0 20px 60px rgba(0,0,0,.4); text-align: center;
+    }
+    .identity-gate-icon { font-size: 2rem; margin-bottom: 8px; }
+    .identity-gate-card h2 { color: var(--card-crimson); font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; margin-bottom: 5px; }
+    .identity-gate-card p { color: var(--ink-muted); margin-bottom: 18px; font-size: .92rem; }
+    .identity-gate-card label { display: block; text-align: left; font-weight: 700; margin-bottom: 6px; }
+    .identity-gate-card select { width: 100%; min-height: 50px; border: 1px solid var(--line-cream); border-radius: 12px; padding: 10px 12px; background: white; color: var(--ink-dark); font: inherit; margin-bottom: 12px; }
+    .identity-gate-card .btn { width: 100%; min-height: 48px; }
+    .identity-gate-card .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .identity-gate-card small { display: block; color: var(--ink-muted); margin-top: 13px; font-size: .72rem; }
+    body.identity-required { overflow: hidden; }
   </style>
 </head>
 <body>
@@ -1015,7 +1033,7 @@
       <header class="hero-card">
         <div class="edition-pill">✨ 24 Décembre • Ingré</div>
         <h1 class="hero-title">Réveillon de Noël</h1>
-        <p class="hero-subtitle">Organisation familiale • Présences • Contributions • Cadeaux</p>
+        <p class="hero-subtitle">Organisation familiale • Présences • Contributions • Listes enfants</p>
 
         <div class="forest-banner">
           <div class="identity-top">
@@ -1038,12 +1056,6 @@
           <div class="kpi-num" id="kpiConvives">0</div>
           <div class="kpi-title">Convives</div>
           <div class="kpi-meta" id="kpiConvivesDetail">0 ad. • 0 enf.</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-icon">🎁</div>
-          <div class="kpi-num" id="kpiCadeaux">0</div>
-          <div class="kpi-title">Cadeaux ~10 €</div>
-          <div class="kpi-meta">Adultes présents</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-icon">🪑</div>
@@ -1076,7 +1088,6 @@
             <button type="button" class="filter-chip" onclick="setFilter('🥂 À boire', this)">🥂 Boissons</button>
             <button type="button" class="filter-chip" onclick="setFilter('🍢 Salé (apéro)', this)">🍢 Salé</button>
             <button type="button" class="filter-chip" onclick="setFilter('🍰 Sucré / Dessert', this)">🍰 Sucré</button>
-            <button type="button" class="filter-chip" onclick="setFilter('🪑 Mobilier (chaises…)', this)">🪑 Mobilier</button>
             <button type="button" class="filter-chip" onclick="setFilter('✨ Accessoires & Déco', this)">✨ Déco</button>
           </div>
         </div>
@@ -1087,9 +1098,7 @@
       <section id="panelPresence" class="hidden">
         <div class="cream-card">
           <div class="card-heading">Ma réponse &amp; mes chaises</div>
-          <p class="card-desc">
-            Cadeau surprise (~10 €) : <strong>1 par adulte présent</strong>.
-          </p>
+          <p class="card-desc">Indiquez votre présence et les effectifs de votre foyer.</p>
 
           <div class="status-choices">
             <button type="button" class="status-choice" id="btnYes" onclick="setStatusChoice('Présent')">✅ Présent</button>
@@ -1167,9 +1176,6 @@
             <button type="button" class="contribution-category" aria-pressed="false" data-category="🍰 Sucré / Dessert" onclick="chooseCategory('🍰 Sucré / Dessert', this)">
               <span class="contribution-category-icon">🍰</span><span>Sucré</span>
             </button>
-            <button type="button" class="contribution-category" aria-pressed="false" data-category="🪑 Mobilier (chaises…)" onclick="chooseCategory('🪑 Mobilier (chaises…)', this)">
-              <span class="contribution-category-icon">🪑</span><span>Chaises</span>
-            </button>
             <button type="button" class="contribution-category" aria-pressed="false" data-category="✨ Accessoires & Déco" onclick="chooseCategory('✨ Accessoires & Déco', this)">
               <span class="contribution-category-icon">✨</span><span>Décoration</span>
             </button>
@@ -1178,7 +1184,6 @@
             <option value="🥂 À boire" selected>🥂 À boire</option>
             <option value="🍢 Salé (apéro)">🍢 Salé (apéro)</option>
             <option value="🍰 Sucré / Dessert">🍰 Sucré / Dessert</option>
-            <option value="🪑 Mobilier (chaises…)">🪑 Mobilier (chaises…)</option>
             <option value="✨ Accessoires & Déco">✨ Accessoires &amp; Déco</option>
           </select>
 
@@ -1290,7 +1295,6 @@
             <option value="🥂 À boire">🥂 À boire</option>
             <option value="🍢 Salé (apéro)">🍢 Salé (apéro)</option>
             <option value="🍰 Sucré / Dessert">🍰 Sucré / Dessert</option>
-            <option value="🪑 Mobilier (chaises…)">🪑 Mobilier (chaises…)</option>
             <option value="✨ Accessoires & Déco">✨ Accessoires &amp; Déco</option>
           </select>
         </div>
@@ -1337,12 +1341,25 @@
     </div>
   </div>
 
+  <div id="identityGate" class="identity-gate" role="dialog" aria-modal="true" aria-labelledby="identityGateTitle">
+    <div class="identity-gate-card">
+      <div class="identity-gate-icon" aria-hidden="true">🎄</div>
+      <h2 id="identityGateTitle">Bienvenue au réveillon</h2>
+      <p>Pour commencer, sélectionnez votre nom ou votre foyer.</p>
+      <label for="startFoyerSelect">Qui êtes-vous ?</label>
+      <select id="startFoyerSelect" autocomplete="off">
+        <option value="">-- Sélectionner mon nom --</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="startAppBtn" onclick="confirmIdentity()" disabled>Accéder à l’application</button>
+      <small>Ce choix sera demandé à chaque nouvelle ouverture de l’application.</small>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzW2emyVwaX6LRehD8gFv1qaspFJLy5kAaipExGdBDJthALb6Fyos5zr7klEzsnvFj-PA/exec";
     const CACHE_KEY = "noel24_ingre_cache_v5";
-    const FOYER_KEY = "noel24_ingre_foyer";
 
     const INITIAL_FOYERS = [
       { Foyer: "Charlotte & Mathieu", Statut: "Présent", Adultes: 2, Enfants: 0, Chaises_Apportees: 0, Note: "Hôtes à Ingré" },
@@ -1365,7 +1382,6 @@
       "🥂 À boire",
       "🍢 Salé (apéro)",
       "🍰 Sucré / Dessert",
-      "🪑 Mobilier (chaises…)",
       "✨ Accessoires & Déco"
     ];
 
@@ -1373,7 +1389,7 @@
     let lastConfirmedData = null;
 
     const appState = {
-      selectedFoyer: localStorage.getItem(FOYER_KEY) || "",
+      selectedFoyer: "",
       filter: "ALL",
       search: "",
       statusChoice: "",
@@ -1394,17 +1410,41 @@
         if (Array.isArray(cached.listesEnfants)) appState.listesEnfants = cached.listesEnfants;
       }
       renderFoyerSelectors();
+      const startSelect = document.getElementById("startFoyerSelect");
+      startSelect.addEventListener("change", () => {
+        document.getElementById("startAppBtn").disabled = !startSelect.value;
+      });
+      document.body.classList.add("identity-required");
       syncFoyerBadge();
       syncPresenceInputs();
       renderAll();
-      if (appState.selectedFoyer) {
-        const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
-        switchTab(foyer && foyer.Statut === "En attente" ? "presence" : "contrib");
-      } else {
-        switchTab("contrib");
-      }
+      switchTab("contrib");
+      showIdentityGate();
       loadData(false);
     });
+
+    function showIdentityGate() {
+      const gate = document.getElementById("identityGate");
+      if (gate) gate.style.display = "flex";
+      document.body.classList.add("identity-required");
+    }
+
+    function confirmIdentity() {
+      const selected = document.getElementById("startFoyerSelect").value;
+      if (!selected || !appState.foyers.some(f => f.Foyer === selected)) {
+        notify("Sélectionnez votre nom pour continuer.");
+        return;
+      }
+      appState.selectedFoyer = selected;
+      document.getElementById("foyerSelect").value = selected;
+      document.getElementById("identityGate").style.display = "none";
+      document.body.classList.remove("identity-required");
+      syncFoyerBadge();
+      syncPresenceInputs();
+      renderAll();
+      const foyer = appState.foyers.find(f => f.Foyer === selected);
+      switchTab(foyer && foyer.Statut === "En attente" ? "presence" : "contrib");
+    }
 
     function readCache() {
       try {
@@ -1450,9 +1490,11 @@
     function renderFoyerSelectors() {
       const mainSel = document.getElementById("foyerSelect");
       const editSel = document.getElementById("editContribFoyer");
+      const startSel = document.getElementById("startFoyerSelect");
       const cur = appState.selectedFoyer;
 
       mainSel.innerHTML = '<option value="">-- Choisir mon foyer --</option>';
+      if (startSel) startSel.innerHTML = '<option value="">-- Sélectionner mon nom --</option>';
       editSel.innerHTML = "";
 
       appState.foyers.forEach(f => {
@@ -1460,6 +1502,12 @@
         o1.value = f.Foyer;
         o1.textContent = f.Foyer;
         mainSel.appendChild(o1);
+        if (startSel) {
+          const os = document.createElement("option");
+          os.value = f.Foyer;
+          os.textContent = f.Foyer;
+          startSel.appendChild(os);
+        }
 
         const o2 = document.createElement("option");
         o2.value = f.Foyer;
@@ -1469,9 +1517,9 @@
 
       if (cur && appState.foyers.some(f => f.Foyer === cur)) {
         mainSel.value = cur;
+        if (startSel) startSel.value = cur;
       } else if (cur) {
         appState.selectedFoyer = "";
-        localStorage.removeItem(FOYER_KEY);
       }
     }
 
@@ -1482,8 +1530,6 @@
 
     function onSelectFoyer() {
       appState.selectedFoyer = document.getElementById("foyerSelect").value;
-      if (appState.selectedFoyer) localStorage.setItem(FOYER_KEY, appState.selectedFoyer);
-      else localStorage.removeItem(FOYER_KEY);
       syncFoyerBadge();
       syncPresenceInputs();
       renderAll();
@@ -1558,6 +1604,8 @@
       if (appState.selectedFoyer) {
         const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
         switchTab(foyer && foyer.Statut === "En attente" ? "presence" : "contrib");
+      } else {
+        showIdentityGate();
       }
     }
 
@@ -1990,14 +2038,12 @@
       });
 
       const convivesConfirmes = adultesPresents + enfantsPresents;
-      const cadeauxAdultes = adultesPresents;
       const chaisesManquantes = Math.max(0, convivesConfirmes - chaisesApportees);
 
       return {
         adultesPresents,
         enfantsPresents,
         convivesConfirmes,
-        cadeauxAdultes,
         chaisesApportees,
         chaisesManquantes,
         chairContributors
@@ -2016,7 +2062,6 @@
     function renderKpis(m) {
       document.getElementById("kpiConvives").textContent = m.convivesConfirmes;
       document.getElementById("kpiConvivesDetail").textContent = `${m.adultesPresents} ad. • ${m.enfantsPresents} enf.`;
-      document.getElementById("kpiCadeaux").textContent = m.cadeauxAdultes;
 
       const chEl = document.getElementById("kpiChaisesManquantes");
       chEl.textContent = m.chaisesManquantes;
@@ -2062,7 +2107,7 @@
 
         const parts = [];
         if (st !== "Absent") {
-          parts.push(`${ad} ad. (${ad} cadeau${ad > 1 ? "x" : ""})`);
+          parts.push(`${ad} adulte${ad > 1 ? "s" : ""}`);
           if (enf > 0) parts.push(`${enf} enf.`);
         } else {
           parts.push("Absent");
