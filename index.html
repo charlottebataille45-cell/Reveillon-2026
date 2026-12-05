@@ -879,8 +879,130 @@
     .kid-actions-main { display: flex; flex-wrap: wrap; gap: 8px; }
     .del-text { color: #7d1820; }
     button:disabled { opacity: 0.65; cursor: wait; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid #9a5b0c; outline-offset:2px; }
     .icon-action { border-radius: 12px; border: 1px solid var(--line-cream); background: var(--cream-soft); font-size: 1.1rem; cursor: pointer; }
     @media (max-width: 390px) { .tabs-bar { gap: 4px; } .tab-btn { font-size: 0.88rem; padding: 8px 4px; } .grid-3 { gap: 6px; } }
+
+    body.modal-open { overflow:hidden; }
+    /* Refonte compacte : priorité au contenu utile et limitation des scrolls */
+    body { font-size: 16px; padding: 8px 10px 92px; }
+    .outer-advent-frame { max-width: 1120px; padding: 10px 12px 18px; overflow: visible; border-radius: 22px; }
+    .app-frame { max-width: 1040px; }
+    .hero-card { padding: 10px 14px; margin-bottom: 10px; text-align: left; display: grid; grid-template-columns: minmax(0,1fr) minmax(270px,420px); align-items: center; gap: 2px 16px; }
+    .hero-card::before { inset: 4px; }
+    .edition-pill { margin: 0 0 3px; padding: 3px 10px; font-size: .65rem; }
+    .hero-title { font-size: 1.65rem; margin: 0; }
+    .hero-subtitle { font-size: .76rem; margin: 0; }
+    .forest-banner { grid-column: 2; grid-row: 1 / span 3; padding: 8px 10px; }
+    .identity-top { margin-bottom: 5px; }
+    .identity-label { font-size: .78rem; }
+    .identity-row select { min-height: 42px; padding: 8px 10px; font-size: .9rem; }
+    .btn-sync { min-height: 42px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 9px; }
+    .kpi-box { display: grid; grid-template-columns: 30px 1fr; grid-template-rows: auto auto; align-items: center; text-align: left; gap: 0 8px; padding: 7px 10px; min-height: 58px; }
+    .kpi-icon { grid-row: 1 / span 2; width: 30px; height: 30px; margin: 0; }
+    .kpi-num { font-size: 1.12rem; }
+    .kpi-title { font-size: .72rem; margin: 0; }
+    .kpi-meta { display: none; }
+    .tabs-bar.bottom-tabs { position: fixed; z-index: 90; left: 50%; transform: translateX(-50%); bottom: max(8px, env(safe-area-inset-bottom)); width: min(680px, calc(100vw - 20px)); margin: 0; padding: 5px; box-shadow: 0 8px 28px rgba(0,0,0,.32); backdrop-filter: blur(12px); }
+    .tab-btn { min-height: 48px; font-size: .88rem; padding: 7px 5px; }
+    .cream-card { padding: 12px; margin-bottom: 9px; }
+    .card-heading { font-size: 1.18rem; }
+    .card-desc { font-size: .78rem; margin-bottom: 8px; }
+    .section-intro { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--cream-paper); border:1px solid var(--line-cream); border-radius:var(--radius-lg); padding:12px 14px; margin-bottom:10px; box-shadow:var(--shadow-soft); }
+    .section-intro .card-desc { margin:2px 0 0; }
+    .add-main-btn { width:auto; min-width:138px; flex-shrink:0; min-height:46px; }
+    .contrib-toolbar { background:var(--cream-paper); border:1px solid var(--line-cream); border-radius:var(--radius-lg); padding:10px 12px 6px; margin-bottom:10px; }
+    .contribution-search { min-height:40px !important; margin:0 0 7px; background:#fff; }
+    .list-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; color:var(--ink-dark); }
+    .count-pill { border-radius:99px; padding:2px 9px; background:var(--cream-soft); border:1px solid var(--line-cream); font-weight:800; font-size:.78rem; }
+    .chips-scroll { flex-wrap:wrap; overflow:visible; padding:0; margin:0; gap:5px; }
+    .filter-chip { min-height:36px; padding:6px 10px; font-size:.74rem; }
+    .group-block { margin-bottom:8px; }
+    .group-title { margin:7px 2px 4px; font-size:.82rem; }
+    .item-card { padding:8px 10px; margin-bottom:5px; align-items:center; }
+    .item-name { font-size:.86rem; }
+    .item-sub { font-size:.72rem; }
+    .btn-icon, .icon-action { min-width:42px; min-height:42px; width:42px; height:42px; }
+    .status-choices { gap:6px; margin-bottom:9px; }
+    .status-choice { min-height:46px; padding:7px 4px; font-size:.82rem; }
+    .grid-3 { gap:8px; margin-bottom:8px; }
+    label { font-size:.84rem; margin-bottom:4px; }
+    select, input[type="text"], input[type="number"], input[type="url"], textarea { min-height:44px; padding:9px 11px; font-size:.94rem; }
+    textarea { min-height:90px; }
+    .btn { min-height:44px; font-size:.9rem; padding:9px 12px; }
+    .btn-gold { padding:10px 12px; }
+    .compact-details { padding:0 12px; }
+    .details-summary { list-style:none; display:flex; align-items:center; justify-content:space-between; min-height:48px; cursor:pointer; font-weight:800; }
+    .details-summary::-webkit-details-marker { display:none; }
+    .summary-hint { color:var(--card-crimson); font-size:.78rem; }
+    .compact-details[open] .details-summary { margin-bottom:8px; }
+    .guest-cta-card { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .guest-cta-card .card-desc { margin:2px 0 0; }
+    .foyer-row { padding:7px 0; }
+    .foyer-name { font-size:.84rem; }
+    .kid-box { padding:9px 12px; margin-bottom:7px; }
+    .kid-summary { min-height:48px; }
+    .kid-summary-name { font-size:1rem; }
+    .kid-summary-action { font-size:.8rem; }
+    .modal-wrap { align-items:center; padding:12px; }
+    .modal-card { max-width:560px; border:1px solid var(--gold); border-radius:20px; padding:14px; max-height:min(86vh,760px); box-shadow:0 18px 60px rgba(0,0,0,.35); }
+    .modal-top { margin-bottom:9px; }
+    .modal-x { width:42px; height:42px; min-width:42px; min-height:42px; }
+    .contribution-simple { padding:10px; margin:0; box-shadow:none; border:0; }
+    .contribution-simple > .card-heading, .contribution-simple > .card-desc { display:none; }
+    .contribution-categories { grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:6px 0 10px; }
+    .contribution-category { min-height:60px; font-size:.78rem; padding:6px 3px; }
+    .contribution-category-icon { font-size:1.25rem; }
+    .contribution-category:last-child { grid-column:auto; flex-direction:column; min-height:60px; }
+    .contribution-article label { font-size:.9rem; margin-bottom:5px; }
+    .contribution-article input { min-height:48px; font-size:1rem; }
+    .contribution-quantity { margin-bottom:9px; }
+    .contribution-submit { min-height:48px; font-size:1rem; }
+    .contribution-footnote { font-size:.76rem; margin-top:6px; }
+    .toast { bottom:84px; font-size:.78rem; }
+    @media (max-width:700px) {
+      body { padding:6px 6px 88px; }
+      .outer-advent-frame { padding:7px 7px 12px; border-radius:17px; }
+      .hero-card { grid-template-columns:1fr; text-align:center; gap:4px; padding:9px 10px; }
+      .forest-banner { grid-column:auto; grid-row:auto; padding:7px 9px; }
+      .hero-title { font-size:1.48rem; }
+      .hero-subtitle { font-size:.7rem; }
+      .edition-pill { margin:0 auto 2px; }
+      .identity-top { margin-bottom:4px; }
+      .foyer-pill { max-width:52%; }
+      .btn-sync { padding:0 9px; }
+      .kpi-grid { gap:5px; }
+      .kpi-box { padding:6px 5px; grid-template-columns:24px 1fr; gap:0 5px; min-height:54px; }
+      .kpi-icon { width:24px; height:24px; font-size:.8rem; }
+      .kpi-num { font-size:1rem; }
+      .kpi-title { font-size:.62rem; line-height:1.15; }
+      .tab-btn { font-size:.72rem; min-height:48px; }
+      .section-intro { padding:10px; gap:8px; }
+      .section-intro .card-heading { font-size:1.05rem; }
+      .section-intro .card-desc { font-size:.7rem; }
+      .add-main-btn { min-width:112px; font-size:.8rem; padding:8px; }
+      .filter-chip { font-size:.68rem; min-height:34px; padding:5px 8px; }
+      .contribution-categories { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .contribution-category:last-child { grid-column:auto; }
+      .guest-cta-card { align-items:flex-start; flex-direction:column; }
+      .guest-cta-card .btn { width:100%; }
+      .grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .grid-2 { gap:7px; }
+      .item-card { gap:5px; }
+      .item-actions { gap:3px; }
+      .btn-icon, .icon-action { min-width:38px; min-height:38px; width:38px; height:38px; }
+      .modal-wrap { align-items:flex-end; padding:0; }
+      .modal-card { width:100%; max-width:none; border-radius:20px 20px 0 0; max-height:88dvh; padding:14px 12px calc(18px + env(safe-area-inset-bottom)); }
+      .toast { bottom:82px; }
+    }
+    @media (min-width:900px) {
+      #panelPresence:not(.hidden) { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start; }
+      #panelPresence > .cream-card:first-child { grid-column:1; }
+      #panelPresence > .guest-cta-card { grid-column:1; }
+      #panelPresence > .compact-details:last-child { grid-column:2; grid-row:1 / span 2; }
+      #panelPresence > .compact-details:nth-of-type(2) { grid-column:2; }
+    }
   </style>
 </head>
 <body>
@@ -893,7 +1015,7 @@
       <header class="hero-card">
         <div class="edition-pill">✨ 24 Décembre • Ingré</div>
         <h1 class="hero-title">Réveillon de Noël</h1>
-        <p class="hero-subtitle">Présences, chaises, cadeaux adultes (~10 €) &amp; listes enfants</p>
+        <p class="hero-subtitle">Organisation familiale • Présences • Contributions • Cadeaux</p>
 
         <div class="forest-banner">
           <div class="identity-top">
@@ -932,7 +1054,7 @@
       </section>
 
       <!-- Navigation -->
-      <nav class="tabs-bar" role="tablist">
+      <nav class="tabs-bar bottom-tabs" role="tablist" aria-label="Navigation principale">
         <button type="button" class="tab-btn active" id="tabContrib" role="tab" aria-selected="true" aria-controls="panelContrib" onclick="switchTab('contrib')">🍽️ Apéro &amp; Déco</button>
         <button type="button" class="tab-btn" id="tabPresence" role="tab" aria-selected="false" aria-controls="panelPresence" onclick="switchTab('presence')">✅ Présences</button>
         <button type="button" class="tab-btn" id="tabEnfants" role="tab" aria-selected="false" aria-controls="panelEnfants" onclick="switchTab('enfants')">🧸 Listes Enfants</button>
@@ -940,6 +1062,97 @@
 
       <!-- ONGLET 1 : CONTRIBUTIONS -->
       <section id="panelContrib">
+        <div class="section-intro compact-intro">
+          <div><div class="card-heading">Les contributions</div><p class="card-desc">Qui apporte quoi ? Retrouvez ici toute l’organisation des apports.</p></div>
+          <button type="button" class="btn btn-gold add-main-btn" onclick="openModal('modalAddContrib')">＋ Ajouter</button>
+        </div>
+
+        <div class="contrib-toolbar">
+          <div class="list-heading"><strong>Liste des contributions</strong><span id="contribCount" class="count-pill">0</span></div>
+          <input type="search" id="contributionSearch" class="contribution-search" placeholder="🔎 Rechercher un article ou un foyer…" oninput="setContributionSearch(this.value)" aria-label="Rechercher dans les contributions" />
+          <div class="chips-scroll" id="filterStrip">
+            <button type="button" class="filter-chip active" onclick="setFilter('ALL', this)">Tout</button>
+            <button type="button" class="filter-chip" onclick="setFilter('MINE', this)">⭐ Mon foyer</button>
+            <button type="button" class="filter-chip" onclick="setFilter('🥂 À boire', this)">🥂 Boissons</button>
+            <button type="button" class="filter-chip" onclick="setFilter('🍢 Salé (apéro)', this)">🍢 Salé</button>
+            <button type="button" class="filter-chip" onclick="setFilter('🍰 Sucré / Dessert', this)">🍰 Sucré</button>
+            <button type="button" class="filter-chip" onclick="setFilter('🪑 Mobilier (chaises…)', this)">🪑 Mobilier</button>
+            <button type="button" class="filter-chip" onclick="setFilter('✨ Accessoires & Déco', this)">✨ Déco</button>
+          </div>
+        </div>
+        <div id="contributionsList"></div>
+      </section>
+
+      <!-- ONGLET 2 : PRÉSENCES, CHAISES & NOUVEL INVITÉ -->
+      <section id="panelPresence" class="hidden">
+        <div class="cream-card">
+          <div class="card-heading">Ma réponse &amp; mes chaises</div>
+          <p class="card-desc">
+            Cadeau surprise (~10 €) : <strong>1 par adulte présent</strong>.
+          </p>
+
+          <div class="status-choices">
+            <button type="button" class="status-choice" id="btnYes" onclick="setStatusChoice('Présent')">✅ Présent</button>
+            <button type="button" class="status-choice" id="btnMaybe" onclick="setStatusChoice('À confirmer')">❓ À confirmer</button>
+            <button type="button" class="status-choice" id="btnNo" onclick="setStatusChoice('Absent')">❌ Absent</button>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label for="adultesInput">Adultes</label>
+              <input type="number" id="adultesInput" min="0" max="15" value="1" />
+            </div>
+            <div>
+              <label for="enfantsInput">Enfants</label>
+              <input type="number" id="enfantsInput" min="0" max="15" value="0" />
+            </div>
+            <div>
+              <label for="chaisesInput">Chaises</label>
+              <input type="number" id="chaisesInput" min="0" max="30" value="0" />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label for="noteInput">Remarque (optionnel)</label>
+            <input type="text" id="noteInput" maxlength="500" placeholder="Ex : arrivée vers 19h30, 2 chaises pliantes..." />
+          </div>
+
+          <button type="button" class="btn btn-gold" onclick="savePresence()">Enregistrer ma réponse</button>
+        </div>
+
+        <details class="cream-card compact-details">
+          <summary class="details-summary"><span>🪑 Bilan des chaises</span><span class="summary-hint">Détails</span></summary>
+          <div id="chairsAlert" class="chairs-banner warn">Calcul en cours…</div>
+          <div id="chairsContributors" class="chair-tags"></div>
+        </details>
+
+        <div class="cream-card guest-cta-card">
+          <div><div class="card-heading">Un invité à ajouter ?</div><p class="card-desc">Créer un nouveau foyer dans la liste familiale.</p></div>
+          <button type="button" class="btn btn-crimson" onclick="openModal('modalGuest')">＋ Ajouter un invité</button>
+        </div>
+
+
+        <details class="cream-card compact-details">
+          <summary class="details-summary"><span>👨‍👩‍👧‍👦 Tous les foyers</span><span class="summary-hint">Afficher la liste</span></summary>
+          <div id="foyersSummary"></div>
+        </details>
+      </section>
+
+      <!-- ONGLET 3 : LISTES DES ENFANTS -->
+      <section id="panelEnfants" class="hidden">
+        <div class="section-intro compact-intro">
+          <div><div class="card-heading">🎁 Listes des enfants</div><p class="card-desc">Consultez et partagez les idées cadeaux de chacun.</p></div>
+          <button type="button" class="btn btn-gold add-main-btn" onclick="openModal('modalAddChild')">＋ Ajouter une liste</button>
+        </div>
+        <div id="childListsContainer"></div>
+      </section>
+    </main>
+  </div>
+
+
+  <div class="modal-wrap" id="modalAddContrib" role="dialog" aria-modal="true" aria-labelledby="addContribTitle">
+    <div class="modal-card">
+      <div class="modal-top"><strong class="card-heading" id="addContribTitle">Ajouter une contribution</strong><button type="button" class="modal-x" onclick="closeModal('modalAddContrib')" aria-label="Fermer">✕</button></div>
         <div class="cream-card contribution-simple">
           <div class="card-heading">Qu’apportez-vous ?</div>
           <p class="card-desc">Choisissez une catégorie, écrivez votre article, puis ajoutez-le.</p>
@@ -986,65 +1199,12 @@
           <button type="button" class="btn btn-gold contribution-submit" onclick="addContribution()">Ajouter</button>
           <p class="contribution-footnote">Votre contribution sera ajoutée à la liste commune.</p>
         </div>
+    </div>
+  </div>
 
-        <div class="chips-scroll" id="filterStrip">
-          <button type="button" class="filter-chip active" onclick="setFilter('ALL', this)">Tout</button>
-          <button type="button" class="filter-chip" onclick="setFilter('MINE', this)">⭐ Mon foyer</button>
-          <button type="button" class="filter-chip" onclick="setFilter('🥂 À boire', this)">🥂 Boissons</button>
-          <button type="button" class="filter-chip" onclick="setFilter('🍢 Salé (apéro)', this)">🍢 Salé</button>
-          <button type="button" class="filter-chip" onclick="setFilter('🍰 Sucré / Dessert', this)">🍰 Sucré</button>
-          <button type="button" class="filter-chip" onclick="setFilter('🪑 Mobilier (chaises…)', this)">🪑 Mobilier</button>
-          <button type="button" class="filter-chip" onclick="setFilter('✨ Accessoires & Déco', this)">✨ Déco</button>
-        </div>
-
-        <div id="contributionsList"></div>
-      </section>
-
-      <!-- ONGLET 2 : PRÉSENCES, CHAISES & NOUVEL INVITÉ -->
-      <section id="panelPresence" class="hidden">
-        <div class="cream-card">
-          <div class="card-heading">Ma réponse &amp; mes chaises</div>
-          <p class="card-desc">
-            Cadeau surprise (~10 €) : <strong>1 par adulte présent</strong>.
-          </p>
-
-          <div class="status-choices">
-            <button type="button" class="status-choice" id="btnYes" onclick="setStatusChoice('Présent')">✅ Présent</button>
-            <button type="button" class="status-choice" id="btnMaybe" onclick="setStatusChoice('À confirmer')">❓ À confirmer</button>
-            <button type="button" class="status-choice" id="btnNo" onclick="setStatusChoice('Absent')">❌ Absent</button>
-          </div>
-
-          <div class="grid-3">
-            <div>
-              <label for="adultesInput">Adultes</label>
-              <input type="number" id="adultesInput" min="0" max="15" value="1" />
-            </div>
-            <div>
-              <label for="enfantsInput">Enfants</label>
-              <input type="number" id="enfantsInput" min="0" max="15" value="0" />
-            </div>
-            <div>
-              <label for="chaisesInput">Chaises</label>
-              <input type="number" id="chaisesInput" min="0" max="30" value="0" />
-            </div>
-          </div>
-
-          <div style="margin-bottom: 12px;">
-            <label for="noteInput">Remarque (optionnel)</label>
-            <input type="text" id="noteInput" maxlength="500" placeholder="Ex : arrivée vers 19h30, 2 chaises pliantes..." />
-          </div>
-
-          <button type="button" class="btn btn-gold" onclick="savePresence()">Enregistrer ma réponse</button>
-        </div>
-
-        <div class="cream-card">
-          <div class="card-heading">Bilan des chaises</div>
-          <div id="chairsAlert" class="chairs-banner warn">Calcul en cours…</div>
-          <div id="chairsContributors" class="chair-tags"></div>
-        </div>
-
-        <div class="cream-card">
-          <div class="card-heading">Ajouter un nouvel invité</div>
+  <div class="modal-wrap" id="modalGuest" role="dialog" aria-modal="true" aria-labelledby="guestModalTitle">
+    <div class="modal-card">
+      <div class="modal-top"><strong class="card-heading" id="guestModalTitle">Ajouter un invité</strong><button type="button" class="modal-x" onclick="closeModal('modalGuest')" aria-label="Fermer">✕</button></div>
           <p class="card-desc">Ajoutez un foyer solo ou en couple, avec ou sans enfant.</p>
           <div class="grid-2">
             <div>
@@ -1074,20 +1234,15 @@
           <button type="button" class="btn btn-crimson" style="width:100%; padding:11px;" onclick="addGuest()">
             Ajouter cet invité
           </button>
-        </div>
 
-        <div class="cream-card">
-          <div class="card-heading">Tous les foyers</div>
-          <div id="foyersSummary"></div>
-        </div>
-      </section>
+    </div>
+  </div>
 
-      <!-- ONGLET 3 : LISTES DES ENFANTS -->
-      <section id="panelEnfants" class="hidden">
-        <div class="cream-card">
-          <div class="card-heading">Publier ou partager une liste d'enfant</div>
+  <div class="modal-wrap" id="modalAddChild" role="dialog" aria-modal="true" aria-labelledby="addChildTitle">
+    <div class="modal-card">
+      <div class="modal-top"><strong class="card-heading" id="addChildTitle">Publier une liste enfant</strong><button type="button" class="modal-x" onclick="closeModal('modalAddChild')" aria-label="Fermer">✕</button></div>
           <p class="card-desc">
-            Accès libre : chacun peut publier, compléter ou mettre à jour une liste (texte et/ou lien).
+            Partagez les idées cadeaux des enfants, en texte et/ou avec un lien.
           </p>
 
           <div style="margin-bottom: 10px;">
@@ -1112,11 +1267,8 @@
           </div>
 
           <button type="button" class="btn btn-gold" onclick="addChildList()">Publier la liste</button>
-        </div>
 
-        <div id="childListsContainer"></div>
-      </section>
-    </main>
+    </div>
   </div>
 
   <!-- MODALE CONTRIBUTION -->
@@ -1185,7 +1337,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzW2emyVwaX6LRehD8gFv1qaspFJLy5kAaipExGdBDJthALb6Fyos5zr7klEzsnvFj-PA/exec";
@@ -1223,6 +1375,7 @@
     const appState = {
       selectedFoyer: localStorage.getItem(FOYER_KEY) || "",
       filter: "ALL",
+      search: "",
       statusChoice: "",
       foyers: cloneData(INITIAL_FOYERS),
       contributions: [],
@@ -1284,7 +1437,8 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function cleanUrl(raw) {
@@ -1335,6 +1489,25 @@
       renderAll();
       const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
       switchTab(foyer && foyer.Statut === "En attente" ? "presence" : "contrib");
+    }
+
+    function hasValidatedPresence() {
+      const foyer = appState.foyers.find(f => f.Foyer === appState.selectedFoyer);
+      return !!foyer && ["Présent", "À confirmer", "Absent"].includes(foyer.Statut);
+    }
+
+    function requireValidatedPresence() {
+      if (!appState.selectedFoyer) {
+        notify("👆 Choisissez votre foyer avant de continuer");
+        document.getElementById("foyerSelect").focus();
+        return false;
+      }
+      if (!hasValidatedPresence()) {
+        notify("✅ Déclarez d’abord vos présences pour continuer");
+        switchTab("presence");
+        return false;
+      }
+      return true;
     }
 
     function switchTab(tab) {
@@ -1586,6 +1759,7 @@
     }
 
     async function addGuest() {
+      if (!requireValidatedPresence()) return;
       const prenomPrincipal = document.getElementById("guestPrenom").value.trim();
       const prenomConjoint = document.getElementById("guestConjoint").value.trim();
       const nbEnfants = Number(document.getElementById("guestEnfants").value || 0);
@@ -1598,11 +1772,11 @@
       appState.foyers.push({ ID_Foyer: "FOY_" + Date.now(), Foyer: label, Statut: statut, Adultes: prenomConjoint ? 2 : 1, Enfants: nbEnfants, Chaises_Apportees: 0, Note: "" });
       renderFoyerSelectors(); syncFoyerBadge(); renderAll();
       const ok = await sendAction({ action: "add_foyer", prenomPrincipal, prenomConjoint, nbEnfants, statut, chaisesApportees: 0, note: "" }, baseline);
-      if (ok) { document.getElementById("guestPrenom").value = ""; document.getElementById("guestConjoint").value = ""; document.getElementById("guestEnfants").value = "0"; }
+      if (ok) { closeModal("modalGuest"); document.getElementById("guestPrenom").value = ""; document.getElementById("guestConjoint").value = ""; document.getElementById("guestEnfants").value = "0"; }
     }
 
     async function addContribution() {
-      if (!appState.selectedFoyer) { notify("👆 Sélectionnez votre foyer en haut"); document.getElementById("foyerSelect").focus(); return; }
+      if (!requireValidatedPresence()) return;
       const categorie = document.getElementById("catSelect").value;
       const quantityPanel = document.querySelector(".contribution-quantity");
       const quantite = quantityPanel && quantityPanel.open ? Number(document.getElementById("qtyInput").value || 1) : 1;
@@ -1614,6 +1788,7 @@
       renderAll();
       const ok = await sendAction({ action: "add_item", foyer: appState.selectedFoyer, categorie, article, quantite }, baseline);
       if (ok) {
+        closeModal("modalAddContrib");
         document.getElementById("articleInput").value = "";
         document.getElementById("qtyInput").value = "1";
         const quantityPanel = document.querySelector(".contribution-quantity");
@@ -1623,6 +1798,7 @@
     }
 
     function openEditContrib(id) {
+      if (!requireValidatedPresence()) return;
       const item = appState.contributions.find(x => String(x.ID) === String(id));
       if (!item) return;
       document.getElementById("editContribId").value = item.ID;
@@ -1634,6 +1810,7 @@
     }
 
     async function saveEditContrib() {
+      if (!requireValidatedPresence()) return;
       const id = document.getElementById("editContribId").value;
       const foyer = document.getElementById("editContribFoyer").value;
       const categorie = document.getElementById("editContribCat").value;
@@ -1651,12 +1828,18 @@
     }
 
     async function deleteContrib(id) {
+      if (!requireValidatedPresence()) return;
       if (!confirm("Supprimer cette contribution ?")) return;
       const before = cloneData(appState.contributions);
       appState.contributions = appState.contributions.filter(x => String(x.ID) !== String(id));
       renderAll();
       const ok = await sendAction({ action: "delete_item", id });
       if (!ok) { appState.contributions = before; renderAll(); }
+    }
+
+    function setContributionSearch(value) {
+      appState.search = String(value || "").trim().toLocaleLowerCase("fr");
+      renderContributions();
     }
 
     function setFilter(key, btn) {
@@ -1667,6 +1850,7 @@
     }
 
     async function addChildList() {
+      if (!requireValidatedPresence()) return;
       const enfant = document.getElementById("kidNameInput").value.trim();
       const listeTexte = document.getElementById("kidTextInput").value.trim();
       const rawUrl = document.getElementById("kidLinkInput").value.trim();
@@ -1680,10 +1864,11 @@
       appState.listesEnfants.push({ ID: "TEMP_LIST_" + Date.now(), Enfant: enfant, Foyer_Publie: foyerPublie, Liste_Texte: listeTexte, Lien_Web: lienWeb, Note_Prise: notePrise });
       renderChildLists();
       const ok = await sendAction({ action: "add_child_list", enfant, foyerPublie, listeTexte, lienWeb, notePrise }, baseline);
-      if (ok) { document.getElementById("kidNameInput").value = ""; document.getElementById("kidTextInput").value = ""; document.getElementById("kidLinkInput").value = ""; document.getElementById("kidTakenInput").value = ""; }
+      if (ok) { closeModal("modalAddChild"); document.getElementById("kidNameInput").value = ""; document.getElementById("kidTextInput").value = ""; document.getElementById("kidLinkInput").value = ""; document.getElementById("kidTakenInput").value = ""; }
     }
 
     function openEditChild(id) {
+      if (!requireValidatedPresence()) return;
       const entry = appState.listesEnfants.find(x => String(x.ID) === String(id));
       if (!entry) return;
       document.getElementById("editChildId").value = entry.ID;
@@ -1695,6 +1880,7 @@
     }
 
     async function saveEditChild() {
+      if (!requireValidatedPresence()) return;
       const id = document.getElementById("editChildId").value;
       const enfant = document.getElementById("editChildName").value.trim();
       const listeTexte = document.getElementById("editChildText").value.trim();
@@ -1713,6 +1899,7 @@
     }
 
     async function deleteChildList(id) {
+      if (!requireValidatedPresence()) return;
       if (!confirm("Supprimer cette liste enfant ?")) return;
       const before = cloneData(appState.listesEnfants);
       appState.listesEnfants = appState.listesEnfants.filter(x => String(x.ID) !== String(id));
@@ -1747,13 +1934,39 @@
       document.body.removeChild(ta);
     }
 
+    let activeModalId = null;
+    let modalReturnFocus = null;
+
     function openModal(id) {
-      document.getElementById(id).classList.add("open");
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modalReturnFocus = document.activeElement;
+      activeModalId = id;
+      modal.classList.add("open");
+      document.body.classList.add("modal-open");
+      const target = modal.querySelector("input:not([type=hidden]), select:not(.visually-hidden), textarea, button");
+      if (target) setTimeout(() => target.focus(), 30);
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove("open");
+      if (activeModalId === id) {
+        activeModalId = null;
+        document.body.classList.remove("modal-open");
+        if (modalReturnFocus && typeof modalReturnFocus.focus === "function") modalReturnFocus.focus();
+      }
     }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && activeModalId) closeModal(activeModalId);
+    });
+    document.querySelectorAll(".modal-wrap").forEach(modal => {
+      modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal(modal.id);
+      });
+    });
 
     function computeMetrics() {
       let adultesPresents = 0;
@@ -1770,7 +1983,7 @@
           adultesPresents += ad;
           enfantsPresents += enf;
         }
-        if (ch > 0) {
+        if (f.Statut === "Présent" && ch > 0) {
           chaisesApportees += ch;
           chairContributors.push(`${f.Foyer} (${ch})`);
         }
@@ -1874,10 +2087,12 @@
       const container = document.getElementById("contributionsList");
       container.innerHTML = "";
 
+      const countEl = document.getElementById("contribCount");
+      if (countEl) countEl.textContent = appState.contributions.length;
       const filtered = appState.contributions.filter(it => {
-        if (appState.filter === "ALL") return true;
-        if (appState.filter === "MINE") return it.Foyer === appState.selectedFoyer;
-        return it.Categorie === appState.filter;
+        const categoryMatch = appState.filter === "ALL" || (appState.filter === "MINE" ? it.Foyer === appState.selectedFoyer : it.Categorie === appState.filter);
+        const searchText = `${it.Article || ""} ${it.Foyer || ""} ${it.Categorie || ""}`.toLocaleLowerCase("fr");
+        return categoryMatch && (!appState.search || searchText.includes(appState.search));
       });
 
       if (!filtered.length) {
